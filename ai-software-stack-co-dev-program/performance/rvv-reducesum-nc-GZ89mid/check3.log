@@ -1,0 +1,2 @@
+X100 core=2 capacity=64 PASS upstream_bits=773104 overlap=4352 scalar_bits=28965
+A100 core=8 capacity=256 PASS upstream_bits=773104 overlap=4352 scalar_bits=28965

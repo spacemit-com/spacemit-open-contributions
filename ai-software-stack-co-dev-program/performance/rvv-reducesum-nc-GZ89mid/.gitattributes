@@ -1,0 +1,15 @@
+# Keep the measured source and scripts byte-identical on Windows and Linux.
+*.sh text eol=lf
+*.cc text eol=lf
+*.py text eol=lf
+# A blank context line in a unified diff must retain its space prefix.
+*.patch text eol=lf whitespace=-blank-at-eol
+*.log text eol=lf
+*.txt text eol=lf
+run*.csv text eol=lf
+shapes.csv text eol=crlf
+
+slam/*.csv text eol=lf
+slam/data/*.csv text eol=lf
+slam/**/*.json text eol=lf
+*.md text eol=lf

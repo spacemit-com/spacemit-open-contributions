@@ -1,0 +1,131 @@
+{
+  "bag": "mid360_03_0.db3",
+  "controls": {
+    "K3_A100_CORES": "8",
+    "K3_A100_IDLE_MS": "0",
+    "K3_A100_STAGES": "match,deskew,jacobian,classify,gain",
+    "K3_FRONT_CORES": "8",
+    "K3_MATCH_HOSTS": "3",
+    "K3_MATCH_HYBRID": "1",
+    "K3_POSE_DELAY_MS": "65",
+    "K3_RT_INPUT": "1",
+    "K3_RT_MATCH": "1",
+    "K3_RT_POSE": "1",
+    "K3_RT_TREE": "1",
+    "K3_SHARED_ROWS": "1",
+    "K3_TRACE": "1",
+    "K3_TREE_LIMIT": "256",
+    "OMP_NUM_THREADS": "4",
+    "OMP_WAIT_POLICY": "PASSIVE"
+  },
+  "fp64_pair": {
+    "calls": 2060,
+    "rvv_ns": 4324807,
+    "scalar_ns": 11800126
+  },
+  "gain_a_ns": 18505291,
+  "id": "mid_diagnostic_check_pool",
+  "kind": "diagnostic",
+  "missed_slots": 0,
+  "mode": "pool",
+  "peak_pending": 1,
+  "reduce": {
+    "calls": 1030,
+    "elements": 5286780,
+    "ns": 0
+  },
+  "route": "check",
+  "sensor_times_sha256": "5829fa9b22c0b5c22a1c32cda9cb60579a6be8bf658bce79de01e52ba1badc9e",
+  "source": "ncscheck_mid_check_pool_8",
+  "spine": {
+    "calls": 515,
+    "compact": 515,
+    "dispatched": 20
+  },
+  "stats": {
+    "a": "8",
+    "ai_s": 5.941831388000001,
+    "continuous": true,
+    "cpu_end_s": 8.06,
+    "cpu_s": 7.87,
+    "cpu_start_s": 0.19,
+    "elapsed_s": 17.97201747300278,
+    "imu": 3592,
+    "lidar": 180,
+    "map_sha": "ca90d970a68ea7739e82ccc02a4d1e769df4362520f533bfd01c025c3f54d220",
+    "mean_x100": 0.10728726560033994,
+    "odom_sha": "30413ae2f4f8d49a9840bae222374db2fad5f481b77924d967b75d2121c4941e",
+    "p100_ms": 69.922708,
+    "p50_ms": 68.07303,
+    "p95_ms": 69.43078,
+    "p99_ms": 69.861524,
+    "peak_mib": 103.61328125,
+    "poses": 169,
+    "queue_errors": 0,
+    "received": [
+      180,
+      3592,
+      180,
+      0
+    ],
+    "stages": "match,deskew,jacobian,classify,gain",
+    "tf": 169,
+    "valid": true,
+    "x": 4,
+    "x100_s": 1.9281686119999994
+  },
+  "strict": true,
+  "strict_issues": [],
+  "widths": {
+    "classify": [
+      0,
+      0,
+      8,
+      2,
+      1,
+      5,
+      41,
+      111
+    ],
+    "deskew": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      169
+    ],
+    "gain": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20
+    ],
+    "jacobian": [
+      0,
+      0,
+      28,
+      11,
+      7,
+      13,
+      260,
+      196
+    ],
+    "match": [
+      0,
+      0,
+      0,
+      0,
+      16,
+      12,
+      3,
+      484
+    ]
+  }
+}

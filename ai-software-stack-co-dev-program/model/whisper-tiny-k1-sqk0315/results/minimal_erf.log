@@ -1,0 +1,8 @@
+[0;93m2026-12-30 20:00:24.468732398 [W:onnxruntime:Default, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-30 20:00:24.641759870 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 20:00:24.641934000 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[0;93m2026-12-30 20:00:24.654171548 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 20:00:24.654350262 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+erf {'model': 'erf', 'max_abs': 0.0, 'mean_abs': 0.0}
+gelu {'model': 'gelu', 'max_abs': 0.0, 'mean_abs': 0.0}
+wrote results/minimal_erf.json

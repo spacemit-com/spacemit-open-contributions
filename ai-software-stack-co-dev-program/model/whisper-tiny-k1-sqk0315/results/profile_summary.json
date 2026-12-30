@@ -1,0 +1,608 @@
+[
+  {
+    "file": "results/profile_host/jfk_decoder_2026-12-30_19-22-48_068.json",
+    "by_provider": {
+      "CPUExecutionProvider": {
+        "nodes": 74,
+        "total_ms": 4.63
+      },
+      "SpacemiTExecutionProvider": {
+        "nodes": 22,
+        "total_ms": 260.56
+      }
+    },
+    "by_provider_op": {
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_43": {
+        "nodes": 1,
+        "total_ms": 56.527
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_32": {
+        "nodes": 1,
+        "total_ms": 17.192
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_25": {
+        "nodes": 1,
+        "total_ms": 16.473
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_24": {
+        "nodes": 1,
+        "total_ms": 16.465
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_23": {
+        "nodes": 1,
+        "total_ms": 16.439
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_35": {
+        "nodes": 1,
+        "total_ms": 16.38
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_22": {
+        "nodes": 1,
+        "total_ms": 16.352
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_40": {
+        "nodes": 1,
+        "total_ms": 16.216
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_36": {
+        "nodes": 1,
+        "total_ms": 16.212
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_26": {
+        "nodes": 1,
+        "total_ms": 15.604
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_37": {
+        "nodes": 1,
+        "total_ms": 15.267
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_27": {
+        "nodes": 1,
+        "total_ms": 15.229
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_28": {
+        "nodes": 1,
+        "total_ms": 4.433
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_34": {
+        "nodes": 1,
+        "total_ms": 4.205
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_31": {
+        "nodes": 1,
+        "total_ms": 4.1
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_42": {
+        "nodes": 1,
+        "total_ms": 3.891
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_39": {
+        "nodes": 1,
+        "total_ms": 3.871
+      },
+      "CPUExecutionProvider::Reshape": {
+        "nodes": 34,
+        "total_ms": 2.114
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_30": {
+        "nodes": 1,
+        "total_ms": 1.714
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_33": {
+        "nodes": 1,
+        "total_ms": 1.019
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_29": {
+        "nodes": 1,
+        "total_ms": 1.016
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_41": {
+        "nodes": 1,
+        "total_ms": 0.989
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_38": {
+        "nodes": 1,
+        "total_ms": 0.966
+      },
+      "CPUExecutionProvider::Concat": {
+        "nodes": 8,
+        "total_ms": 0.567
+      },
+      "CPUExecutionProvider::Gather": {
+        "nodes": 6,
+        "total_ms": 0.384
+      },
+      "CPUExecutionProvider::Add": {
+        "nodes": 5,
+        "total_ms": 0.329
+      },
+      "CPUExecutionProvider::Shape": {
+        "nodes": 6,
+        "total_ms": 0.327
+      },
+      "CPUExecutionProvider::Unsqueeze": {
+        "nodes": 7,
+        "total_ms": 0.322
+      },
+      "CPUExecutionProvider::Slice": {
+        "nodes": 2,
+        "total_ms": 0.186
+      },
+      "CPUExecutionProvider::Less": {
+        "nodes": 1,
+        "total_ms": 0.094
+      },
+      "CPUExecutionProvider::ConstantOfShape": {
+        "nodes": 1,
+        "total_ms": 0.077
+      },
+      "CPUExecutionProvider::Where": {
+        "nodes": 1,
+        "total_ms": 0.074
+      },
+      "CPUExecutionProvider::Range": {
+        "nodes": 1,
+        "total_ms": 0.057
+      },
+      "CPUExecutionProvider::Expand": {
+        "nodes": 1,
+        "total_ms": 0.054
+      },
+      "CPUExecutionProvider::Squeeze": {
+        "nodes": 1,
+        "total_ms": 0.045
+      }
+    }
+  },
+  {
+    "file": "results/profile_host/jfk_decoder_with_past_2026-12-30_19-22-50_938.json",
+    "by_provider": {
+      "CPUExecutionProvider": {
+        "nodes": 68,
+        "total_ms": 3.972
+      },
+      "SpacemiTExecutionProvider": {
+        "nodes": 18,
+        "total_ms": 240.679
+      }
+    },
+    "by_provider_op": {
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_17": {
+        "nodes": 2,
+        "total_ms": 105.876
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_11": {
+        "nodes": 2,
+        "total_ms": 30.865
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_13": {
+        "nodes": 2,
+        "total_ms": 30.801
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_15": {
+        "nodes": 2,
+        "total_ms": 30.515
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_9": {
+        "nodes": 2,
+        "total_ms": 8.893
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_14": {
+        "nodes": 2,
+        "total_ms": 8.662
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_10": {
+        "nodes": 2,
+        "total_ms": 8.427
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_12": {
+        "nodes": 2,
+        "total_ms": 8.35
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_16": {
+        "nodes": 2,
+        "total_ms": 8.29
+      },
+      "CPUExecutionProvider::Reshape": {
+        "nodes": 50,
+        "total_ms": 3.03
+      },
+      "CPUExecutionProvider::Gather": {
+        "nodes": 6,
+        "total_ms": 0.293
+      },
+      "CPUExecutionProvider::Shape": {
+        "nodes": 4,
+        "total_ms": 0.212
+      },
+      "CPUExecutionProvider::Slice": {
+        "nodes": 2,
+        "total_ms": 0.183
+      },
+      "CPUExecutionProvider::Unsqueeze": {
+        "nodes": 4,
+        "total_ms": 0.153
+      },
+      "CPUExecutionProvider::Add": {
+        "nodes": 2,
+        "total_ms": 0.101
+      }
+    }
+  },
+  {
+    "file": "results/profile_host/jfk_encoder_2026-12-30_19-22-47_325.json",
+    "by_provider": {
+      "SpacemiTExecutionProvider": {
+        "nodes": 5,
+        "total_ms": 2413.505
+      },
+      "CPUExecutionProvider": {
+        "nodes": 12,
+        "total_ms": 0.731
+      }
+    },
+    "by_provider_op": {
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_1386614278029862854_8": {
+        "nodes": 1,
+        "total_ms": 561.839
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_1386614278029862854_6": {
+        "nodes": 1,
+        "total_ms": 554.294
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_1386614278029862854_7": {
+        "nodes": 1,
+        "total_ms": 551.61
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_1386614278029862854_9": {
+        "nodes": 1,
+        "total_ms": 496.811
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_1386614278029862854_5": {
+        "nodes": 1,
+        "total_ms": 248.951
+      },
+      "CPUExecutionProvider::Reshape": {
+        "nodes": 12,
+        "total_ms": 0.731
+      }
+    }
+  },
+  {
+    "file": "results/profile_erf_host/jfk_decoder_2026-12-30_20-00-26_791.json",
+    "by_provider": {
+      "CPUExecutionProvider": {
+        "nodes": 78,
+        "total_ms": 5.579
+      },
+      "SpacemiTExecutionProvider": {
+        "nodes": 26,
+        "total_ms": 255.712
+      }
+    },
+    "by_provider_op": {
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_51": {
+        "nodes": 1,
+        "total_ms": 44.478
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_29": {
+        "nodes": 1,
+        "total_ms": 16.048
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_26": {
+        "nodes": 1,
+        "total_ms": 15.942
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_28": {
+        "nodes": 1,
+        "total_ms": 15.874
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_40": {
+        "nodes": 1,
+        "total_ms": 15.763
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_27": {
+        "nodes": 1,
+        "total_ms": 15.724
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_42": {
+        "nodes": 1,
+        "total_ms": 15.323
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_30": {
+        "nodes": 1,
+        "total_ms": 15.05
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_31": {
+        "nodes": 1,
+        "total_ms": 15.01
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_41": {
+        "nodes": 1,
+        "total_ms": 11.022
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_36": {
+        "nodes": 1,
+        "total_ms": 10.947
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_50": {
+        "nodes": 1,
+        "total_ms": 10.782
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_46": {
+        "nodes": 1,
+        "total_ms": 10.738
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_37": {
+        "nodes": 1,
+        "total_ms": 6.055
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_47": {
+        "nodes": 1,
+        "total_ms": 5.891
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_43": {
+        "nodes": 1,
+        "total_ms": 5.871
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_32": {
+        "nodes": 1,
+        "total_ms": 4.27
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_35": {
+        "nodes": 1,
+        "total_ms": 3.962
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_49": {
+        "nodes": 1,
+        "total_ms": 3.821
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_45": {
+        "nodes": 1,
+        "total_ms": 3.808
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_39": {
+        "nodes": 1,
+        "total_ms": 3.765
+      },
+      "CPUExecutionProvider::Reshape": {
+        "nodes": 34,
+        "total_ms": 2.052
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_34": {
+        "nodes": 1,
+        "total_ms": 1.615
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_44": {
+        "nodes": 1,
+        "total_ms": 1.044
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_33": {
+        "nodes": 1,
+        "total_ms": 0.997
+      },
+      "CPUExecutionProvider::Erf": {
+        "nodes": 4,
+        "total_ms": 0.984
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_48": {
+        "nodes": 1,
+        "total_ms": 0.958
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_5578655953888994896_38": {
+        "nodes": 1,
+        "total_ms": 0.954
+      },
+      "CPUExecutionProvider::Concat": {
+        "nodes": 8,
+        "total_ms": 0.6
+      },
+      "CPUExecutionProvider::Gather": {
+        "nodes": 6,
+        "total_ms": 0.394
+      },
+      "CPUExecutionProvider::Add": {
+        "nodes": 5,
+        "total_ms": 0.317
+      },
+      "CPUExecutionProvider::Shape": {
+        "nodes": 6,
+        "total_ms": 0.315
+      },
+      "CPUExecutionProvider::Unsqueeze": {
+        "nodes": 7,
+        "total_ms": 0.308
+      },
+      "CPUExecutionProvider::Slice": {
+        "nodes": 2,
+        "total_ms": 0.18
+      },
+      "CPUExecutionProvider::Where": {
+        "nodes": 1,
+        "total_ms": 0.119
+      },
+      "CPUExecutionProvider::Less": {
+        "nodes": 1,
+        "total_ms": 0.09
+      },
+      "CPUExecutionProvider::ConstantOfShape": {
+        "nodes": 1,
+        "total_ms": 0.072
+      },
+      "CPUExecutionProvider::Range": {
+        "nodes": 1,
+        "total_ms": 0.053
+      },
+      "CPUExecutionProvider::Expand": {
+        "nodes": 1,
+        "total_ms": 0.052
+      },
+      "CPUExecutionProvider::Squeeze": {
+        "nodes": 1,
+        "total_ms": 0.043
+      }
+    }
+  },
+  {
+    "file": "results/profile_erf_host/jfk_decoder_with_past_2026-12-30_20-00-29_652.json",
+    "by_provider": {
+      "CPUExecutionProvider": {
+        "nodes": 76,
+        "total_ms": 5.101
+      },
+      "SpacemiTExecutionProvider": {
+        "nodes": 26,
+        "total_ms": 236.431
+      }
+    },
+    "by_provider_op": {
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_25": {
+        "nodes": 2,
+        "total_ms": 86.497
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_18": {
+        "nodes": 2,
+        "total_ms": 18.245
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_15": {
+        "nodes": 2,
+        "total_ms": 18.126
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_24": {
+        "nodes": 2,
+        "total_ms": 17.973
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_21": {
+        "nodes": 2,
+        "total_ms": 17.909
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_16": {
+        "nodes": 2,
+        "total_ms": 12.195
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_19": {
+        "nodes": 2,
+        "total_ms": 12.142
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_22": {
+        "nodes": 2,
+        "total_ms": 11.998
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_13": {
+        "nodes": 2,
+        "total_ms": 8.76
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_14": {
+        "nodes": 2,
+        "total_ms": 8.301
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_17": {
+        "nodes": 2,
+        "total_ms": 8.284
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_20": {
+        "nodes": 2,
+        "total_ms": 8.066
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_11222598276722417653_23": {
+        "nodes": 2,
+        "total_ms": 7.935
+      },
+      "CPUExecutionProvider::Reshape": {
+        "nodes": 50,
+        "total_ms": 2.974
+      },
+      "CPUExecutionProvider::Erf": {
+        "nodes": 8,
+        "total_ms": 1.085
+      },
+      "CPUExecutionProvider::Gather": {
+        "nodes": 6,
+        "total_ms": 0.328
+      },
+      "CPUExecutionProvider::Shape": {
+        "nodes": 4,
+        "total_ms": 0.264
+      },
+      "CPUExecutionProvider::Slice": {
+        "nodes": 2,
+        "total_ms": 0.194
+      },
+      "CPUExecutionProvider::Unsqueeze": {
+        "nodes": 4,
+        "total_ms": 0.152
+      },
+      "CPUExecutionProvider::Add": {
+        "nodes": 2,
+        "total_ms": 0.104
+      }
+    }
+  },
+  {
+    "file": "results/profile_erf_host/jfk_encoder_2026-12-30_20-00-26_052.json",
+    "by_provider": {
+      "SpacemiTExecutionProvider": {
+        "nodes": 11,
+        "total_ms": 2431.631
+      },
+      "CPUExecutionProvider": {
+        "nodes": 18,
+        "total_ms": 285.325
+      }
+    },
+    "by_provider_op": {
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_1386614278029862854_14": {
+        "nodes": 1,
+        "total_ms": 322.763
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_1386614278029862854_16": {
+        "nodes": 1,
+        "total_ms": 316.416
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_1386614278029862854_18": {
+        "nodes": 1,
+        "total_ms": 313.349
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_1386614278029862854_20": {
+        "nodes": 1,
+        "total_ms": 313.197
+      },
+      "CPUExecutionProvider::Erf": {
+        "nodes": 6,
+        "total_ms": 284.619
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_1386614278029862854_15": {
+        "nodes": 1,
+        "total_ms": 234.696
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_1386614278029862854_17": {
+        "nodes": 1,
+        "total_ms": 226.47
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_1386614278029862854_19": {
+        "nodes": 1,
+        "total_ms": 226.046
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_1386614278029862854_12": {
+        "nodes": 1,
+        "total_ms": 196.014
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_1386614278029862854_21": {
+        "nodes": 1,
+        "total_ms": 187.084
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_1386614278029862854_13": {
+        "nodes": 1,
+        "total_ms": 51.845
+      },
+      "SpacemiTExecutionProvider::SpacemiTExecutionProvider_1386614278029862854_11": {
+        "nodes": 1,
+        "total_ms": 43.751
+      },
+      "CPUExecutionProvider::Reshape": {
+        "nodes": 12,
+        "total_ms": 0.706
+      }
+    }
+  }
+]

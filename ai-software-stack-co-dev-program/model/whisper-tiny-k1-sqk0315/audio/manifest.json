@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "id": "jfk",
+      "path": "audio/jfk_16k.wav",
+      "lang": "en"
+    },
+    {
+      "id": "zh_0",
+      "path": "audio/zh_0.wav",
+      "lang": "zh"
+    },
+    {
+      "id": "zh_1",
+      "path": "audio/zh_1.wav",
+      "lang": "zh"
+    },
+    {
+      "id": "zh_2",
+      "path": "audio/zh_2.wav",
+      "lang": "zh"
+    },
+    {
+      "id": "long_zh",
+      "path": "audio/long_zh.wav",
+      "lang": "zh"
+    }
+  ]
+}

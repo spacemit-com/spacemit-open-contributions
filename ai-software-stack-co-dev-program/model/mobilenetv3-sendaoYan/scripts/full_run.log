@@ -1,0 +1,97 @@
+wrote /home/deepin/spacemit-task/mbtest/test_data_set_0/input_0.npy shape (1, 3, 224, 224) elems 150528
+== CPU reference ==
+[0;93m2026-12-30 22:06:43.896223084 [W:onnxruntime:onnx_test_runner, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+Execution provider: cpu
+Inference-only mode: golden outputs are NOT compared
+Load Test Case: mbtest in /home/deepin/spacemit-task/mbtest
+result:
+	Models: 1
+	Total test cases: 1
+		Succeeded: 1
+		Not implemented: 0
+		Failed: 0
+	Model errors: 0
+	Completed runs: 1
+	Unchecked outputs: 1
+== EP ==
+[0;93m2026-12-30 22:06:44.975186591 [W:onnxruntime:onnx_test_runner, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-30 22:06:45.035487732 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+Execution provider: SpacemiTExecutionProvider
+Inference-only mode: golden outputs are NOT compared
+Load Test Case: mbtest in /home/deepin/spacemit-task/mbtest
+result:
+	Models: 1
+	Total test cases: 1
+		Succeeded: 1
+		Not implemented: 0
+		Failed: 0
+	Model errors: 0
+	Completed runs: 1
+	Unchecked outputs: 1
+== EP with HardSigmoid disabled ==
+[0;93m2026-12-30 22:06:45.704614519 [W:onnxruntime:onnx_test_runner, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-30 22:06:45.760747795 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[0;93m2026-12-30 22:06:46.322611911 [W:onnxruntime:, session_state.cc:1598 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2026-12-30 22:06:46.322796196 [W:onnxruntime:, session_state.cc:1600 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+Execution provider: SpacemiTExecutionProvider
+Inference-only mode: golden outputs are NOT compared
+Load Test Case: mbtest in /home/deepin/spacemit-task/mbtest
+result:
+	Models: 1
+	Total test cases: 1
+		Succeeded: 1
+		Not implemented: 0
+		Failed: 0
+	Model errors: 0
+	Completed runs: 1
+	Unchecked outputs: 1
+== compare ==
+count=1000 max_abs=1.396221e-02 (idx=325, 0.5187526345252991 vs 0.53271484375) max_rel=9.310534e-01 (idx=27)
+count=1000 max_abs=8.818507e-03 (idx=20, 0.665497899055481 vs 0.67431640625) max_rel=1.046706e+00 (idx=647)
+== latency: CPU 4 threads ==
+[0;93m2026-12-30 22:06:46.952783494 [W:onnxruntime:Default, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+Setting intra_op_num_threads to 4
+Session creation time cost: 0.390831 s
+First inference time cost: 146 ms
+Total inference time cost: 7.77582 s
+Total inference requests: 50
+Average inference time cost total: 155.516401 ms
+Total inference run time: 7.77651 s
+Number of inferences per second: 6.42962 
+Avg CPU usage: 99 %
+Peak working set size: 69234688 bytes
+Avg CPU usage:99
+Peak working set size:69234688
+Runs:50
+Min Latency: 0.144356 s
+Max Latency: 0.171057 s
+P50 Latency: 0.155637 s
+P90 Latency: 0.169242 s
+P95 Latency: 0.169476 s
+P99 Latency: 0.171057 s
+P999 Latency: 0.171057 s
+== latency: EP 4 threads ==
+[0;93m2026-12-30 22:06:55.496082731 [W:onnxruntime:Default, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-30 22:06:55.602276895 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 22:06:55.602461972 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[Plugin EP] EP Device [Index: 1, Name: SpacemiTExecutionProvider] has been added to session.
+Setting intra_op_num_threads to 1
+Session creation time cost: 0.463433 s
+First inference time cost: 49 ms
+Total inference time cost: 1.36145 s
+Total inference requests: 50
+Average inference time cost total: 27.229047 ms
+Total inference run time: 1.36212 s
+Number of inferences per second: 36.7075 
+Avg CPU usage: 123 %
+Peak working set size: 74211328 bytes
+Avg CPU usage:123
+Peak working set size:74211328
+Runs:50
+Min Latency: 0.0253537 s
+Max Latency: 0.0521519 s
+P50 Latency: 0.0265227 s
+P90 Latency: 0.0287562 s
+P95 Latency: 0.0318261 s
+P99 Latency: 0.0521519 s
+P999 Latency: 0.0521519 s

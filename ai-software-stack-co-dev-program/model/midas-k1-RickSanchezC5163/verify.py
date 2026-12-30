@@ -36,14 +36,24 @@ def evaluate(run, image):
     return run.run(None, {run.get_inputs()[0].name: image})[0].squeeze()
 
 
-def compare(ref, actual):
+def compare(ref, actual, *, sample=False):
     a, b = ref.astype(np.float64), actual.astype(np.float64)
     if a.shape != b.shape or not np.all(np.isfinite([a, b])) or min(a.std(), b.std()) == 0:
         raise ValueError("shape, finite value or flat output check failed")
     d = abs(a - b)
-    return dict(mae=float(d.mean()), max_abs=float(d.max()),
-                relative_l2=float(np.linalg.norm(d) / np.linalg.norm(a)),
-                corr=float(np.corrcoef(a.ravel(), b.ravel())[0, 1]))
+    result = dict(mae=float(d.mean()), max_abs=float(d.max()),
+                  relative_l2=float(np.linalg.norm(d) / np.linalg.norm(a)),
+                  corr=float(np.corrcoef(a.ravel(), b.ravel())[0, 1]))
+    if not sample:
+        return result
+    # A fixed diagonal at 1/4, 1/2 and 3/4 of each output dimension.
+    h, w = a.shape
+    points = []
+    for k in (1, 2, 3):
+        y, x = k * h // 4, k * w // 4
+        points.append(dict(y=y, x=x, reference=float(a[y, x]),
+                           observed=float(b[y, x]), abs_diff=float(d[y, x])))
+    return dict(**result, samples=points)
 
 
 def patterns(w, h):
@@ -79,7 +89,7 @@ def main():
             x = np.ascontiguousarray(img[:, :, ::-1].transpose(2, 0, 1)[None], dtype=np.float32) / 255
             row["archived"] = dict(source_sha256=digest(source), prediction_sha256=digest(target),
                                    cv2=cv2.__version__,
-                                   **compare(evaluate(ref, x), np.load(target, allow_pickle=False)))
+                                   **compare(evaluate(ref, x), np.load(target, allow_pickle=False), sample=True))
         if args.ep:
             device = session(model, True)
             row["providers"] = device.get_providers()
@@ -92,7 +102,7 @@ def main():
                 item["opset10_vs_11"] = compare(evaluate(session(original), image), a)
             if args.ep:
                 b = evaluate(device, image)
-                item["cpu_vs_ep"] = compare(a, b)
+                item["cpu_vs_ep"] = compare(a, b, sample=True)
                 if item["cpu_vs_ep"]["relative_l2"] > 0.01:
                     raise RuntimeError(f"review output mismatch before timing: {item}")
                 for _ in range(4):

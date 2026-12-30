@@ -1,0 +1,98 @@
+[0;93m2026-12-30 19:37:30.012277602 [W:onnxruntime:Default, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[cpu_t1] session init 5251 ms
+  jfk      rep0 total=31763.4ms enc=27064.1 dec=4522.9 rtf=2.888
+  jfk      rep1 total=31696.9ms enc=27016.5 dec=4511.3 rtf=2.882
+  jfk      rep2 total=31656.7ms enc=26969.2 dec=4510.9 rtf=2.878
+[cpu_t2] session init 4942 ms
+  jfk      rep0 total=16635.6ms enc=13885.6 dec=2588.1 rtf=1.512
+  jfk      rep1 total=16514.0ms enc=13775.0 dec=2585.3 rtf=1.501
+  jfk      rep2 total=16497.7ms enc=13749.2 dec=2597.2 rtf=1.500
+[cpu_t4] session init 5042 ms
+  jfk      rep0 total=9736.6ms enc=7908.2 dec=1665.4 rtf=0.885
+  jfk      rep1 total=9668.5ms enc=7856.8 dec=1657.3 rtf=0.879
+  jfk      rep2 total=9650.7ms enc=7843.7 dec=1655.6 rtf=0.877
+[cpu_t8] session init 5034 ms
+  jfk      rep0 total=6499.9ms enc=4758.0 dec=1577.2 rtf=0.591
+  jfk      rep1 total=6149.5ms enc=4620.7 dec=1371.8 rtf=0.559
+  jfk      rep2 total=5805.3ms enc=4278.8 dec=1373.5 rtf=0.528
+[0;93m2026-12-30 19:42:12.736622854 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:42:12.736806609 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[0;93m2026-12-30 19:42:13.329636285 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:42:13.329820291 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[0;93m2026-12-30 19:42:16.151509284 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:42:16.151703706 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[ep_t1] session init 5991 ms
+  jfk      rep0 total=7381.3ms enc=4072.0 dec=3148.2 rtf=0.671
+  jfk      rep1 total=7332.5ms enc=4015.9 dec=3163.0 rtf=0.667
+  jfk      rep2 total=7380.0ms enc=4075.5 dec=3150.3 rtf=0.671
+[0;93m2026-12-30 19:42:50.455891540 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:42:50.456104963 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[0;93m2026-12-30 19:42:51.091447121 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:42:51.091628501 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[0;93m2026-12-30 19:42:53.958956845 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:42:53.959149684 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[ep_t2] session init 6032 ms
+  jfk      rep0 total=4886.7ms enc=2279.9 dec=2452.9 rtf=0.444
+  jfk      rep1 total=4884.0ms enc=2282.6 dec=2448.6 rtf=0.444
+  jfk      rep2 total=4894.9ms enc=2286.4 dec=2454.7 rtf=0.445
+[0;93m2026-12-30 19:43:18.180673965 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:43:18.180871512 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[0;93m2026-12-30 19:43:18.840935637 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:43:18.841128851 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[0;93m2026-12-30 19:43:21.745513080 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:43:21.745706252 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[ep_t4] session init 6101 ms
+  jfk      rep0 total=5005.9ms enc=2155.2 dec=2697.0 rtf=0.455
+  jfk      rep1 total=5000.9ms enc=2146.5 dec=2695.4 rtf=0.455
+  jfk      rep2 total=5023.3ms enc=2170.2 dec=2697.9 rtf=0.457
+[0;93m2026-12-30 19:43:46.245563346 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:43:46.245762686 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[SpacemiT-EP] intra thread num 8 exceeds SpeRT CC cores 4; clamping to the CC count.[SpacemiT-EP] intra thread num 8 exceeds SpeRT CC cores 4; clamping to the CC count.[0;93m2026-12-30 19:43:46.926946008 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:43:46.927138555 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[SpacemiT-EP] intra thread num 8 exceeds SpeRT CC cores 4; clamping to the CC count.[SpacemiT-EP] intra thread num 8 exceeds SpeRT CC cores 4; clamping to the CC count.[0;93m2026-12-30 19:43:49.868243825 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:43:49.868435122 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[SpacemiT-EP] intra thread num 8 exceeds SpeRT CC cores 4; clamping to the CC count.[SpacemiT-EP] intra thread num 8 exceeds SpeRT CC cores 4; clamping to the CC count.[ep_t8] session init 6187 ms
+  jfk      rep0 total=5016.9ms enc=2184.5 dec=2679.0 rtf=0.456
+  jfk      rep1 total=4998.9ms enc=2160.1 dec=2685.1 rtf=0.454
+  jfk      rep2 total=5024.1ms enc=2185.0 dec=2685.4 rtf=0.457
+[0;93m2026-12-30 19:44:14.483857088 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:44:14.484057218 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[0;93m2026-12-30 19:44:15.206469109 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:44:15.206676323 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[0;93m2026-12-30 19:44:18.173253976 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:44:18.173446523 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[ep_erf_t1] session init 6284 ms
+  jfk      rep0 total=7856.6ms enc=4418.0 dec=3283.0 rtf=0.714
+  jfk      rep1 total=7791.6ms enc=4366.0 dec=3271.5 rtf=0.708
+  jfk      rep2 total=7753.8ms enc=4289.2 dec=3310.0 rtf=0.705
+[0;93m2026-12-30 19:44:54.531877064 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:44:54.532076278 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[0;93m2026-12-30 19:44:55.254506094 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:44:55.254705849 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[0;93m2026-12-30 19:44:58.251623576 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:44:58.251835833 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[ep_erf_t2] session init 6319 ms
+  jfk      rep0 total=5330.1ms enc=2617.2 dec=2549.6 rtf=0.485
+  jfk      rep1 total=5299.4ms enc=2587.0 dec=2560.3 rtf=0.482
+  jfk      rep2 total=5291.9ms enc=2581.8 dec=2557.9 rtf=0.481
+[0;93m2026-12-30 19:45:24.393331633 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:45:24.393537889 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[0;93m2026-12-30 19:45:25.131816934 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:45:25.132015689 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[0;93m2026-12-30 19:45:28.125198414 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:45:28.125488505 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[ep_erf_t4] session init 6351 ms
+  jfk      rep0 total=5445.3ms enc=2520.2 dec=2771.9 rtf=0.495
+  jfk      rep1 total=5364.9ms enc=2438.7 dec=2773.2 rtf=0.488
+  jfk      rep2 total=5415.9ms enc=2487.6 dec=2775.2 rtf=0.492
+[0;93m2026-12-30 19:45:54.455759111 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:45:54.455981158 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[SpacemiT-EP] intra thread num 8 exceeds SpeRT CC cores 4; clamping to the CC count.[SpacemiT-EP] intra thread num 8 exceeds SpeRT CC cores 4; clamping to the CC count.[0;93m2026-12-30 19:45:55.218060900 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:45:55.218262238 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[SpacemiT-EP] intra thread num 8 exceeds SpeRT CC cores 4; clamping to the CC count.[SpacemiT-EP] intra thread num 8 exceeds SpeRT CC cores 4; clamping to the CC count.[0;93m2026-12-30 19:45:58.223864157 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-30 19:45:58.224072829 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[SpacemiT-EP] intra thread num 8 exceeds SpeRT CC cores 4; clamping to the CC count.[SpacemiT-EP] intra thread num 8 exceeds SpeRT CC cores 4; clamping to the CC count.[ep_erf_t8] session init 6393 ms
+  jfk      rep0 total=5402.6ms enc=2458.9 dec=2790.0 rtf=0.491
+  jfk      rep1 total=5381.0ms enc=2435.2 dec=2793.3 rtf=0.489
+  jfk      rep2 total=5415.9ms enc=2481.4 dec=2780.8 rtf=0.492
+wrote results/bench_sweep_summary.csv

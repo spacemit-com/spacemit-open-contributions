@@ -1,0 +1,97 @@
+{
+  "audio": "/home/kun/whisper-k1/audio/jfk_16k.wav",
+  "threads": 4,
+  "cpu_encoder_ms": 7922.698353999294,
+  "cpu_output": {
+    "shape": [
+      1,
+      1500,
+      384
+    ],
+    "norm": 1004.7011108398438,
+    "min": -17.420930862426758,
+    "max": 17.378803253173828
+  },
+  "cases": [
+    {
+      "case": "ep_default",
+      "excluded_op_type": null,
+      "encoder_ms": 2293.995504034683,
+      "max_abs": 13.724610328674316,
+      "mean_abs": 0.18496132086869252,
+      "p99_abs": 0.9082836818695073,
+      "cosine": 0.9798766947269418,
+      "relative_l2": 0.20601965299077946
+    },
+    {
+      "case": "exclude_Erf",
+      "excluded_op_type": "Erf",
+      "encoder_ms": 2639.1018319991417,
+      "max_abs": 0.010619163513183594,
+      "mean_abs": 3.613018865672757e-05,
+      "p99_abs": 0.00017991751432418907,
+      "cosine": 0.9999999986439801,
+      "relative_l2": 5.207575636513076e-05
+    },
+    {
+      "case": "exclude_Add",
+      "excluded_op_type": "Add",
+      "encoder_ms": 3040.16638599569,
+      "max_abs": 0.009540557861328125,
+      "mean_abs": 3.625246563412235e-05,
+      "p99_abs": 0.00018090009689331055,
+      "cosine": 0.9999999986700985,
+      "relative_l2": 5.157246828294367e-05
+    },
+    {
+      "case": "exclude_Mul",
+      "excluded_op_type": "Mul",
+      "encoder_ms": 2997.5088670034893,
+      "max_abs": 0.0094451904296875,
+      "mean_abs": 3.6229716700625484e-05,
+      "p99_abs": 0.00018095970153808594,
+      "cosine": 0.9999999986844288,
+      "relative_l2": 5.1294960719139077e-05
+    },
+    {
+      "case": "exclude_Div",
+      "excluded_op_type": "Div",
+      "encoder_ms": 2896.897030004766,
+      "max_abs": 0.010385513305664062,
+      "mean_abs": 3.630593853907587e-05,
+      "p99_abs": 0.00018012523651123047,
+      "cosine": 0.9999999986112106,
+      "relative_l2": 5.270330502803354e-05
+    },
+    {
+      "case": "exclude_Softmax",
+      "excluded_op_type": "Softmax",
+      "encoder_ms": 2980.8140990207903,
+      "max_abs": 13.727704048156738,
+      "mean_abs": 0.18495932247243363,
+      "p99_abs": 0.9082787466049197,
+      "cosine": 0.979876849728553,
+      "relative_l2": 0.20601882322496012
+    },
+    {
+      "case": "exclude_MatMul",
+      "excluded_op_type": "MatMul",
+      "encoder_ms": 25615.57843995979,
+      "max_abs": 6.105252742767334,
+      "mean_abs": 0.06859857126632499,
+      "p99_abs": 0.3007189200399445,
+      "cosine": 0.9972295093732837,
+      "relative_l2": 0.07442778481285092
+    },
+    {
+      "case": "exclude_Conv",
+      "excluded_op_type": "Conv",
+      "encoder_ms": 3688.7384399888106,
+      "max_abs": 15.082188129425049,
+      "mean_abs": 0.17536178414327594,
+      "p99_abs": 0.8693169963359836,
+      "cosine": 0.9816719133083907,
+      "relative_l2": 0.19624198498777515
+    }
+  ]
+}

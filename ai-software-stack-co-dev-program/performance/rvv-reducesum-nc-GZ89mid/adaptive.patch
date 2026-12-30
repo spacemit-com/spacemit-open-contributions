@@ -1,0 +1,43 @@
+diff --git a/src/rvv/spe_reduce_sum_nc.cc b/src/rvv/spe_reduce_sum_nc.cc
+index 1a6f233..7dec4f9 100644
+--- a/src/rvv/spe_reduce_sum_nc.cc
++++ b/src/rvv/spe_reduce_sum_nc.cc
+@@ -38,6 +38,38 @@ void spe_reduce_sum_nc<float, float, EPILOGUE_TYPE_MINMAXCLIP>(
+     auto * input_raw  = reinterpret_cast<int8_t *>(in) + in_offset;
+     auto * output_raw = reinterpret_cast<int8_t *>(out) + out_offset;
+ 
++#if defined(__riscv_vector) && defined(__riscv_v_intrinsic)
++    // For a single vector, ordered reduction of the active lanes preserves
++    // the m8 accumulation order. Smaller groups avoid processing padding.
++    const size_t vl = static_cast<size_t>(c);
++    const size_t lanes = __riscv_vsetvlmax_e32m1();
++    auto sum_rows = [&](auto load, auto reduce) {
++        const auto zero = __riscv_vfmv_v_f_f32m1(0.0f, 1);
++        for (int64_t ni = 0; ni < n; ++ni) {
++            const auto * row = reinterpret_cast<const float *>(input_raw + ni * in_stride[0]);
++            const auto sum = reduce(load(row, vl), zero, vl);
++            const float value = __riscv_vfmv_f_s_f32m1_f32(sum);
++            reinterpret_cast<float *>(output_raw)[ni] = std::min(std::max(value, min_value), max_value);
++        }
++    };
++    if (vl <= 1 * lanes) {
++        return sum_rows([](const float * p, size_t len) { return __riscv_vle32_v_f32m1(p, len); },
++                        [](auto x, auto z, size_t len) { return __riscv_vfredosum_vs_f32m1_f32m1(x, z, len); });
++    }
++    if (vl <= 2 * lanes) {
++        return sum_rows([](const float * p, size_t len) { return __riscv_vle32_v_f32m2(p, len); },
++                        [](auto x, auto z, size_t len) { return __riscv_vfredosum_vs_f32m2_f32m1(x, z, len); });
++    }
++    if (vl <= 4 * lanes) {
++        return sum_rows([](const float * p, size_t len) { return __riscv_vle32_v_f32m4(p, len); },
++                        [](auto x, auto z, size_t len) { return __riscv_vfredosum_vs_f32m4_f32m1(x, z, len); });
++    }
++    if (vl <= 8 * lanes) {
++        return sum_rows([](const float * p, size_t len) { return __riscv_vle32_v_f32m8(p, len); },
++                        [](auto x, auto z, size_t len) { return __riscv_vfredosum_vs_f32m8_f32m1(x, z, len); });
++    }
++#endif
++
+     for (int64_t ni = 0; ni < n; ++ni) {
+         float out_val = 0.0f;
+         spe_reduce<float, float, spe_reduce_op::ReduceSum>(input_raw + ni * in_stride[0], 0, sizeof(float), &out_val, 0, sizeof(float), c);

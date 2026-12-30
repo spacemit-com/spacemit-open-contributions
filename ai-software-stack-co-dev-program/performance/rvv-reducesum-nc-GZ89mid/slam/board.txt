@@ -1,0 +1,75 @@
+[spinec01.log]
+4f74fece487d8aba6a368fb55aff97d6f1cef825261617a1b7da27c9c9394ef0  odometry_node
+7b2d625620bb2064b6cfb2bfd659fe738053182a1235f097a74ec372ff2dc929  libk3_pool.so
+2026-12-30T19:40:51+08:00
+results/spinec01_1_off
+2026-12-30T19:42:52+08:00
+results/spinec01_2_pool
+2026-12-30T19:44:53+08:00
+results/spinec01_3_host
+[a.log]
+4f74fece487d8aba6a368fb55aff97d6f1cef825261617a1b7da27c9c9394ef0  odometry_node
+7b2d625620bb2064b6cfb2bfd659fe738053182a1235f097a74ec372ff2dc929  libk3_pool.so
+START results/ncsa_mid_native_off_8 2026-12-30T21:20:20+08:00
+[a2.log]
+4f74fece487d8aba6a368fb55aff97d6f1cef825261617a1b7da27c9c9394ef0  odometry_node
+7b2d625620bb2064b6cfb2bfd659fe738053182a1235f097a74ec372ff2dc929  libk3_pool.so
+START results/ncsa_mid_native_pool_8 2026-12-30T21:24:14+08:00
+DONE results/ncsa_mid_native_pool_8 2026-12-30T21:26:41+08:00
+START results/ncsa_mid_native_host_8 2026-12-30T21:26:41+08:00
+DONE results/ncsa_mid_native_host_8 2026-12-30T21:29:07+08:00
+[build.log]
+4e297fdaaee62c1eaf564afd209f5be2fd87b00c7943d8c6e02e403f78de9568  fastlio2rv-reducesum.patch
+eda18fbe9e3286194a4549164dc09001cb23fbfe26212ed2ec2c01863a9284d9  spe_reduce_sum_nc.cc
+782076d30415dc3296b39a9cc33735b31195bcb048f5d28308b6d12bbc5e56b4  candidate.cc
+2f3aadaaacbaba418e5d0770729a1ec3243b4d1b563a1462c9e9cfeaa6c56ca7  spe_reduce_absmax_nc_f64.cc
+1/7 Test #1: spine_host .......................   Passed    0.04 sec
+2/7 Test #2: spine_pool .......................   Passed    0.07 sec
+3/7 Test #3: fast_tree_test ...................   Passed    0.04 sec
+4/7 Test #4: input_pipeline_test ..............   Passed    0.04 sec
+5/7 Test #5: zupt_test ........................   Passed    0.00 sec
+6/7 Test #6: gravity_initializer_test .........   Passed    0.00 sec
+7/7 Test #7: pool_hardware ....................   Passed    0.42 sec
+100% tests passed, 0 tests failed out of 7
+66ce518a69db8fd2ecc3877f3403b811952ed8110c49376deb154c8cda04e3b1  odometry_node
+[check.log]
+66ce518a69db8fd2ecc3877f3403b811952ed8110c49376deb154c8cda04e3b1  odometry_node
+7b2d625620bb2064b6cfb2bfd659fe738053182a1235f097a74ec372ff2dc929  libk3_pool.so
+START results/ncscheck_c01_check_pool_8 2026-12-30T21:32:34+08:00
+DONE results/ncscheck_c01_check_pool_8 2026-12-30T21:32:55+08:00
+START results/ncscheck_mid_check_pool_8 2026-12-30T21:32:55+08:00
+DONE results/ncscheck_mid_check_pool_8 2026-12-30T21:33:17+08:00
+[b.log]
+66ce518a69db8fd2ecc3877f3403b811952ed8110c49376deb154c8cda04e3b1  odometry_node
+7b2d625620bb2064b6cfb2bfd659fe738053182a1235f097a74ec372ff2dc929  libk3_pool.so
+START results/ncsb_c01_native_pool_8 2026-12-30T21:33:18+08:00
+DONE results/ncsb_c01_native_pool_8 2026-12-30T21:35:18+08:00
+START results/ncsb_c01_base_pool_8 2026-12-30T21:35:19+08:00
+DONE results/ncsb_c01_base_pool_8 2026-12-30T21:37:19+08:00
+START results/ncsb_c01_k3_pool_8 2026-12-30T21:37:19+08:00
+DONE results/ncsb_c01_k3_pool_8 2026-12-30T21:39:20+08:00
+START results/ncsb_mid_k3_pool_8 2026-12-30T21:39:20+08:00
+DONE results/ncsb_mid_k3_pool_8 2026-12-30T21:41:47+08:00
+START results/ncsb_mid_base_pool_8 2026-12-30T21:41:47+08:00
+DONE results/ncsb_mid_base_pool_8 2026-12-30T21:44:14+08:00
+START results/ncsb_mid_native_pool_8 2026-12-30T21:44:14+08:00
+DONE results/ncsb_mid_native_pool_8 2026-12-30T21:46:40+08:00
+[verify.py / real recordings and simulation]
+PASS spinec01_1_off scans=1154 poses=1143 odom=710c040ab2f94dc4af575884db78db2fedd4ba3c19478ac0b04e606cb5f7e2f5 map=e68497991589d80639b8b4ccb84be57742390b9e79cff700609108fd4bf44741
+PASS spinec01_2_pool scans=1154 poses=1143 odom=710c040ab2f94dc4af575884db78db2fedd4ba3c19478ac0b04e606cb5f7e2f5 map=e68497991589d80639b8b4ccb84be57742390b9e79cff700609108fd4bf44741
+PASS spinec01_3_host scans=1154 poses=1143 odom=710c040ab2f94dc4af575884db78db2fedd4ba3c19478ac0b04e606cb5f7e2f5 map=e68497991589d80639b8b4ccb84be57742390b9e79cff700609108fd4bf44741
+PASS ncsa_mid_native_off_8 scans=1425 poses=1414 odom=6bf050f8f815142284231da99ed211798d28c73eca1f2a0fc838e74fc6a0b829 map=30d26cecd4c1af9a50287885a41088b441669042db060481fbf67751d4a0defe
+PASS ncsa_mid_native_pool_8 scans=1425 poses=1414 odom=6bf050f8f815142284231da99ed211798d28c73eca1f2a0fc838e74fc6a0b829 map=30d26cecd4c1af9a50287885a41088b441669042db060481fbf67751d4a0defe
+PASS ncsa_mid_native_host_8 scans=1425 poses=1414 odom=6bf050f8f815142284231da99ed211798d28c73eca1f2a0fc838e74fc6a0b829 map=30d26cecd4c1af9a50287885a41088b441669042db060481fbf67751d4a0defe
+PASS ncscheck_c01_check_pool_8 scans=180 poses=169 odom=d568c02bfa86ab02be7f111e451d73b3ca34f7b50dac35494e0f94a1b0d48c25 map=3b03d882dff6884b9d64e83b0850c7d4afe52a6d88512d574855c0a04bad13c9
+PASS ncscheck_mid_check_pool_8 scans=180 poses=169 odom=30413ae2f4f8d49a9840bae222374db2fad5f481b77924d967b75d2121c4941e map=ca90d970a68ea7739e82ccc02a4d1e769df4362520f533bfd01c025c3f54d220
+PASS ncsb_c01_native_pool_8 scans=1154 poses=1143 odom=710c040ab2f94dc4af575884db78db2fedd4ba3c19478ac0b04e606cb5f7e2f5 map=e68497991589d80639b8b4ccb84be57742390b9e79cff700609108fd4bf44741
+PASS ncsb_c01_base_pool_8 scans=1154 poses=1143 odom=710c040ab2f94dc4af575884db78db2fedd4ba3c19478ac0b04e606cb5f7e2f5 map=e68497991589d80639b8b4ccb84be57742390b9e79cff700609108fd4bf44741
+PASS ncsb_c01_k3_pool_8 scans=1154 poses=1143 odom=710c040ab2f94dc4af575884db78db2fedd4ba3c19478ac0b04e606cb5f7e2f5 map=e68497991589d80639b8b4ccb84be57742390b9e79cff700609108fd4bf44741
+PASS ncsb_mid_k3_pool_8 scans=1425 poses=1414 odom=6bf050f8f815142284231da99ed211798d28c73eca1f2a0fc838e74fc6a0b829 map=30d26cecd4c1af9a50287885a41088b441669042db060481fbf67751d4a0defe
+PASS ncsb_mid_base_pool_8 scans=1425 poses=1414 odom=6bf050f8f815142284231da99ed211798d28c73eca1f2a0fc838e74fc6a0b829 map=30d26cecd4c1af9a50287885a41088b441669042db060481fbf67751d4a0defe
+PASS ncsb_mid_native_pool_8 scans=1425 poses=1414 odom=6bf050f8f815142284231da99ed211798d28c73eca1f2a0fc838e74fc6a0b829 map=30d26cecd4c1af9a50287885a41088b441669042db060481fbf67751d4a0defe
+PASS sim_c01_native_pool_8 scans=120 poses=109 odom=462cb3ecf56ac8e3b579920338255d4345dfc67640b35aee137507cf7fb431e0 map=16bf21a0f6136d9fdc83f125aa51d2db1dc3ab93823206982dbcc3c8e864c95f
+PASS sim_c01_base_pool_8 scans=120 poses=109 odom=462cb3ecf56ac8e3b579920338255d4345dfc67640b35aee137507cf7fb431e0 map=16bf21a0f6136d9fdc83f125aa51d2db1dc3ab93823206982dbcc3c8e864c95f
+PASS sim_c01_k3_pool_8 scans=120 poses=109 odom=462cb3ecf56ac8e3b579920338255d4345dfc67640b35aee137507cf7fb431e0 map=16bf21a0f6136d9fdc83f125aa51d2db1dc3ab93823206982dbcc3c8e864c95f
+PASS sim_c01_check_pool_8 scans=120 poses=109 odom=462cb3ecf56ac8e3b579920338255d4345dfc67640b35aee137507cf7fb431e0 map=16bf21a0f6136d9fdc83f125aa51d2db1dc3ab93823206982dbcc3c8e864c95f

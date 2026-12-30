@@ -1,0 +1,190 @@
+Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = *RvvReduceSumNcf32f32_clip*
+[==========] Running 90 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 90 tests from SPINETEST/RvvReduceSumNcf32f32_clip
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N8_i0
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N8_i0 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N8_i1
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N8_i1 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N8_i2
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N8_i2 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N8_i3
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N8_i3 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N8_i4
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N8_i4 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N8_i5
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N8_i5 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N8_i6
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N8_i6 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N8_i7
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N8_i7 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N8_i8
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N8_i8 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N9_i9
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N9_i9 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N9_i10
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N9_i10 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N9_i11
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N9_i11 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N9_i12
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N9_i12 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N9_i13
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N9_i13 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N9_i14
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N9_i14 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N9_i15
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N9_i15 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N9_i16
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N9_i16 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N9_i17
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N9_i17 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N16_i18
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N16_i18 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N16_i19
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N16_i19 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N16_i20
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N16_i20 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N16_i21
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N16_i21 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N16_i22
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N16_i22 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N16_i23
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N16_i23 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N16_i24
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N16_i24 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N16_i25
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N16_i25 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N16_i26
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N16_i26 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N17_i27
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N17_i27 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N17_i28
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N17_i28 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N17_i29
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N17_i29 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N17_i30
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N17_i30 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N17_i31
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N17_i31 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N17_i32
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N17_i32 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N17_i33
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N17_i33 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N17_i34
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N17_i34 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N17_i35
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N17_i35 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N32_i36
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N32_i36 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N32_i37
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N32_i37 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N32_i38
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N32_i38 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N32_i39
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N32_i39 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N32_i40
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N32_i40 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N32_i41
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N32_i41 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N32_i42
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N32_i42 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N32_i43
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N32_i43 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N32_i44
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N32_i44 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N33_i45
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N33_i45 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N33_i46
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N33_i46 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N33_i47
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N33_i47 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N33_i48
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N33_i48 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N33_i49
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N33_i49 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N33_i50
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N33_i50 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N33_i51
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N33_i51 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N33_i52
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N33_i52 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N33_i53
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N33_i53 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N128_i54
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N128_i54 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N128_i55
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N128_i55 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N128_i56
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N128_i56 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N128_i57
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N128_i57 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N128_i58
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N128_i58 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N128_i59
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N128_i59 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N128_i60
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N128_i60 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N128_i61
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N128_i61 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N128_i62
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N128_i62 (3 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N256_i63
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N256_i63 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N256_i64
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N256_i64 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N256_i65
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N256_i65 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N256_i66
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N256_i66 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N256_i67
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N256_i67 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N256_i68
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N256_i68 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N256_i69
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N256_i69 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N256_i70
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N256_i70 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N256_i71
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N256_i71 (7 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N1024_i72
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N1024_i72 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N1024_i73
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N1024_i73 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N1024_i74
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N1024_i74 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N1024_i75
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N1024_i75 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N1024_i76
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N1024_i76 (0 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N1024_i77
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N1024_i77 (1 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N1024_i78
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N1024_i78 (1 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N1024_i79
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N1024_i79 (3 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N1024_i80
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N1024_i80 (28 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N2048_i81
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C16_N2048_i81 (1 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N2048_i82
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C17_N2048_i82 (1 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N2048_i83
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C21_N2048_i83 (1 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N2048_i84
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C32_N2048_i84 (1 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N2048_i85
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C33_N2048_i85 (1 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N2048_i86
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C53_N2048_i86 (2 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N2048_i87
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C64_N2048_i87 (3 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N2048_i88
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C128_N2048_i88 (6 ms)
+[ RUN      ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N2048_i89
+[       OK ] SPINETEST/RvvReduceSumNcf32f32_clip._/_C1024_N2048_i89 (57 ms)
+[----------] 90 tests from SPINETEST/RvvReduceSumNcf32f32_clip (137 ms total)
+
+[----------] Global test environment tear-down
+[==========] 90 tests from 1 test suite ran. (137 ms total)
+[  PASSED  ] 90 tests.

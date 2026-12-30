@@ -1,0 +1,286 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -48,6 +48,21 @@
+     target_compile_definitions(fastlio2rv_core PUBLIC FASTLIO_SPINE_FILTER=1)
+     target_include_directories(fastlio2rv_core PRIVATE "${FASTLIO_SPINE_ROOT}/src/rvv")
+   endif()
++endif()
++# Optional experiment. Both implementations are built from one SpineKernel revision.
++if(DEFINED ENV{FASTLIO_SUM_ROOT} AND FASTLIO_K3_FRONT)
++  set(nc "$ENV{FASTLIO_SUM_ROOT}")
++  set(optimized "$ENV{FASTLIO_SUM_K3}")
++  set(original "${nc}/src/rvv/spe_reduce_sum_nc.cc")
++  add_library(range_sum STATIC src/range_reduce.cpp "${original}" "${optimized}" "${nc}/src/rvv/spe_reduce.cc")
++  set_source_files_properties("${original}" PROPERTIES COMPILE_DEFINITIONS
++    "spe_reduce_sum_nc=base_nc;get_spe_reduce_sum_nc_function=get_base")
++  target_include_directories(range_sum PRIVATE "${nc}/inc" "${nc}/src" "${nc}/src/rvv"
++    "${nc}/src/rvv/inner-kernel" "${nc}/src/rvv/micro-kernel" "${nc}/utils"
++    "$ENV{FASTLIO_SUM_TYPES}" "$ENV{FASTLIO_SUM_SDK}")
++  target_compile_options(range_sum PRIVATE -O3 -march=rv64gcv_zfh_zvfh_zba_zbb -ffunction-sections -fdata-sections)
++  set_property(SOURCE src/lio_builder/lio_builder.cpp APPEND PROPERTY COMPILE_DEFINITIONS FASTLIO_RANGE_SUM=1)
++  target_link_libraries(fastlio2rv_core range_sum)
+ endif()
+ if(FASTLIO_PARALLEL_MATCH)
+   set_property(SOURCE src/lio_builder/lio_builder.cpp APPEND PROPERTY COMPILE_DEFINITIONS FASTLIO_PARALLEL_MATCH)
+diff --git a/src/lio_builder/lio_builder.cpp b/src/lio_builder/lio_builder.cpp
+--- a/src/lio_builder/lio_builder.cpp
++++ b/src/lio_builder/lio_builder.cpp
+@@ -1,4 +1,7 @@
+ #include "lio_builder/lio_builder.h"
++#ifdef FASTLIO_RANGE_SUM
++#include "range_nc.hpp"
++#endif
+ #ifdef FASTLIO_K3_FRONT
+ #include "k3_front_pool.hpp"
+ #include "lio_builder/k3_stage_trace.hpp"
+@@ -240,8 +243,12 @@
+         {
+             PointCloudXYZI::Ptr near_cloud(new PointCloudXYZI), far_cloud(new PointCloudXYZI);
+             const double r2 = params_.near_range * params_.near_range;
++#ifdef FASTLIO_RANGE_SUM
++            range_nc::split(*cloud_undistorted_lidar_, *near_cloud, *far_cloud, r2, meas.synced);
++#else
+             for (const auto &p : *cloud_undistorted_lidar_)
+                 (p.x*p.x + p.y*p.y + p.z*p.z < r2 ? near_cloud : far_cloud)->push_back(p);
++#endif
+             down_size_filter_.setInputCloud(far_cloud);
+             down_size_filter_.filter(*cloud_down_lidar_);
+             if (!near_cloud->empty())
+diff --git a/src/spine_filter.cpp b/src/spine_filter.cpp
+--- a/src/spine_filter.cpp
++++ b/src/spine_filter.cpp
+@@ -5,6 +5,8 @@
+ #include <Eigen/Core>
+ #include <sys/auxv.h>
+ #include <cmath>
++#include <cstdint>
++#include <time.h>
+ #include <cstdio>
+ #include <cstring>
+ namespace spine_filter {
+@@ -12,15 +14,39 @@
+ using Jacobian = Matrix<double, Dynamic, 12>;
+ using Cov = Matrix<double, 23, 23>;
+ using Product = Matrix<double,23,Dynamic>;
++static long long tick() {
++    timespec ts{};
++    clock_gettime(CLOCK_MONOTONIC_RAW, &ts);
++    return ts.tv_sec*1000000000LL+ts.tv_nsec;
++}
++static double scalar_absmax(const double* p, std::ptrdiff_t n) {
++    std::uint64_t peak = 0;
++    for (std::ptrdiff_t i=0; i<n; ++i) {
++        std::uint64_t bits;
++        std::memcpy(&bits,p+i,sizeof bits);
++        bits <<= 1;
++        if (peak < bits) peak = bits;
++    }
++    peak >>= 1;
++    if (peak > 0x7ff0000000000000ULL) peak = 0x7ff0000000000000ULL;
++    double out;
++    std::memcpy(&out,&peak,sizeof out);
++    return out;
++}
+ struct Counts {
++    unsigned long long elements=0,reduce_ns=0,scans=0,scalar_ns=0,rvv_ns=0,paired=0;
+     unsigned long long calls=0, hits=0, dispatched=0;
+-    ~Counts(){ if(calls) std::fprintf(stderr,"K3_SPINE calls=%llu compact=%llu dispatched=%llu\n",calls,hits,dispatched); }
++    ~Counts(){
++        if(paired) std::fprintf(stderr,"K3_F64PAIR calls=%llu scalar_ns=%llu rvv_ns=%llu\n",paired,scalar_ns,rvv_ns);
++        if(calls) std::fprintf(stderr,"K3_REDUCE calls=%llu elements=%llu ns=%llu\n",scans,elements,reduce_ns);
++        if(calls) std::fprintf(stderr,"K3_SPINE calls=%llu compact=%llu dispatched=%llu\n",calls,hits,dispatched); }
+ };
+ static thread_local Counts stats;
+ static int mode() {
+     static const int setting=[]{
+         const char* s=std::getenv("K3_SPINE_FILTER");
+         if (!s || !(getauxval(AT_HWCAP)&(1UL<<('V'-'A')))) return 0;
++        if (!std::strcmp(s,"scalar")) return 3;
+         return !std::strcmp(s,"pool") ? 2 : !std::strcmp(s,"host") ? 1 : 0;
+     }();
+     return setting;
+@@ -30,9 +56,41 @@
+     ++stats.calls;
+     double maxima[1];
+     using mlir::speir::spekernel::rvv::spe_reduce_absmax_nc_f64;
+-    spe_reduce_absmax_nc_f64(h+8*rows,maxima,1,4*rows);
++    auto scan = [&](const double *ptr, std::ptrdiff_t n) {
++        static const bool check = []{
++            const auto* m = std::getenv("K3_SLAM_SUM");
++            return m && !std::strcmp(m, "check");
++        }();
++        if (check) {
++            double ref = 0;
++            for (int r=0; r<2; ++r) {
++                for (int j=0; j<2; ++j) {
++                    const auto t = tick();
++                    if (r==j) {
++                        ref = scalar_absmax(ptr,n);
++                        stats.scalar_ns += tick()-t;
++                    } else {
++                        spe_reduce_absmax_nc_f64(ptr,maxima,1,n);
++                        stats.rvv_ns += tick()-t;
++                    }
++                }
++                if (std::memcmp(&ref,maxima,sizeof ref)) std::abort();
++                ++stats.paired;
++            }
++            stats.elements += n;
++            ++stats.scans;
++            return;
++        }
++        const auto t = tick();
++        if (mode()==3) maxima[0] = scalar_absmax(ptr,n);
++        else spe_reduce_absmax_nc_f64(ptr,maxima,1,n);
++        stats.reduce_ns += tick()-t;
++        stats.elements += n;
++        ++stats.scans;
++    };
++    scan(h+8*rows,4*rows);
+     if (maxima[0]!=0) return false;
+-    spe_reduce_absmax_nc_f64(h,maxima,1,8*rows);
++    scan(h,8*rows);
+     if (!std::isfinite(maxima[0])) return false;
+     // Retain eight columns, even when only six are active. Removing two
+     // additional columns changes the Eigen inner-loop rounding on K3.
+diff --git a/src/range_reduce.cpp b/src/range_reduce.cpp
+new file mode 100644
+--- /dev/null
++++ b/src/range_reduce.cpp
+@@ -0,0 +1,22 @@
++// SPDX-License-Identifier: MIT
++// The same concrete SpineKernel API is used for both NC implementations.
++#include "spe_kernel_helper.h"
++#include <stdexcept>
++namespace mlir::speir::spekernel::rvv {
++extern decltype(get_spe_reduce_sum_nc_function) get_base;
++}
++void range_reduce(float* squares, float* out, std::size_t n, bool k3)
++{
++    using namespace mlir::speir::spekernel;
++    auto resolve = [](auto fn) {
++        SpineCoreInfo info{};
++        info.arch_info.fields.vector_info = __riscv_vlenb();
++        info.arch_info.fields.core_ext_info.fields.rvv = 1;
++        return fn(info.arch_info.value, typeid(float), typeid(float), EPILOGUE_TYPE_MINMAXCLIP);
++    };
++    static thread_local auto original = resolve(rvv::get_base);
++    static thread_local auto tuned = resolve(rvv::get_spe_reduce_sum_nc_function);
++    const auto &sum = k3 ? tuned : original;
++    if (!sum) throw std::runtime_error("FP32 ReduceSum NC unavailable");
++    sum(squares, 0, {12,4}, out, 0, {4,4}, 3, n, 0, nullptr);
++}
+diff --git a/src/lio_builder/range_nc.hpp b/src/lio_builder/range_nc.hpp
+new file mode 100644
+--- /dev/null
++++ b/src/lio_builder/range_nc.hpp
+@@ -0,0 +1,108 @@
++// SPDX-License-Identifier: MIT
++// Keep the native decision near the boundary: the original expression may
++// contract into two fused operations, whereas the input here is rounded FP32.
++#pragma once
++#include <algorithm>
++#include <cmath>
++#include <cstdint>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <limits>
++#include <stdexcept>
++#include <time.h>
++
++void range_reduce(float*, float*, std::size_t, bool);
++
++namespace range_nc {
++inline long long ns()
++{
++    timespec ts{};
++    clock_gettime(CLOCK_MONOTONIC_RAW, &ts);
++    return ts.tv_sec * 1000000000LL + ts.tv_nsec;
++}
++enum class Method { Native, Base, K3, Check };
++inline Method mode()
++{
++    static const Method choice = [] {
++        const auto* env = std::getenv("K3_SLAM_SUM");
++        if (!env || !std::strcmp(env, "native")) return Method::Native;
++        if (!std::strcmp(env, "base")) return Method::Base;
++        if (!std::strcmp(env, "k3")) return Method::K3;
++        if (!std::strcmp(env, "check")) return Method::Check;
++        throw std::invalid_argument("invalid K3_SLAM_SUM mode");
++    }();
++    return choice;
++}
++template<class Cloud>
++void split(const Cloud& points, Cloud& near, Cloud& far, double r2, std::size_t frame)
++{
++    constexpr std::size_t tile = 512;
++    const Method route = mode();
++    const bool checked = route == Method::Check;
++    const double band = 16.0 * std::numeric_limits<float>::epsilon() * r2
++                        + 32.0 * std::numeric_limits<float>::min();
++    const auto native = [&](const auto& p) { return p.x*p.x + p.y*p.y + p.z*p.z < r2; };
++    std::size_t guards = 0, calls = 0;
++    std::uint64_t signature = 14695981039346656037ULL;
++    auto emit = [&](const auto& p, bool inside) {
++        signature = (signature ^ std::uint64_t(inside)) * 1099511628211ULL;
++        (inside ? near : far).push_back(p);
++    };
++    long long packed = 0, reduced = 0, base_ns = 0, k3_ns = 0;
++    const auto start = ns();
++    if (route == Method::Native) {
++        for (const auto &p : points) emit(p, native(p));
++    } else {
++        alignas(64) float xyz[tile*3], sums[tile], reference[tile];
++        for (std::size_t i=0; i<points.size(); i+=tile) {
++            const auto count = std::min(tile, points.size()-i);
++            const auto a = ns();
++            for (std::size_t j=0; j<count; ++j) {
++                const auto &p = points[i+j];
++                xyz[j*3] = p.x*p.x;
++                xyz[j*3+1] = p.y*p.y;
++                xyz[j*3+2] = p.z*p.z;
++            }
++            const auto b = ns();
++            packed += b-a;
++            if (checked) {
++                // Diagnostic runs only. The two orders use identical squared coordinates.
++                for (int r=0; r<2; ++r) {
++                    for (int j=0; j<2; ++j) {
++                        const bool use_k3 = (r!=j);
++                        const auto t = ns();
++                        range_reduce(xyz, use_k3 ? sums : reference, count, use_k3);
++                        (use_k3 ? k3_ns : base_ns) += ns()-t;
++                    }
++                    if (std::memcmp(reference, sums, count*sizeof(float)))
++                        throw std::runtime_error("FP32 ReduceSum mismatch");
++                }
++            } else {
++                range_reduce(xyz, sums, count, route != Method::Base);
++                reduced += ns()-b;
++            }
++            ++calls;
++            for (std::size_t j=0; j<count; ++j) {
++                const auto &p = points[i+j];
++                const double d = sums[j];
++                bool inside = d < r2;
++                if (!std::isfinite(d) || d >= std::numeric_limits<float>::max()
++                    || !std::isfinite(r2) || std::abs(d-r2) <= band) {
++                    ++guards;
++                    inside = native(p);
++                }
++                if (checked && inside != native(p))
++                    throw std::runtime_error("near/far decision mismatch");
++                emit(p,inside);
++            }
++        }
++    }
++    const auto elapsed = ns()-start;
++    if (checked)
++        std::fprintf(stderr,"K3_PAIR frame=%zu base_ns=%lld k3_ns=%lld\n",frame,base_ns,k3_ns);
++    std::fprintf(stderr,"K3_SPLIT frame=%zu points=%zu near=%zu guards=%zu calls=%zu pack_ns=%lld sum_ns=%lld split_ns=%lld signature=%016llx\n",
++                 frame,points.size(),near.size(),guards,calls,packed,reduced,elapsed,
++                 static_cast<unsigned long long>(signature));
++}
++} // namespace range_nc

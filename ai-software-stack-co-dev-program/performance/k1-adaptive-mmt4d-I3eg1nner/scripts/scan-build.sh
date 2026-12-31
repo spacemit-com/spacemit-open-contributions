@@ -20,6 +20,10 @@ elif [[ $MODE == diffrq ]]; then
 elif [[ $MODE == formal ]]; then
     output=formal
     extra=(scripts/formal.cc)
+elif [[ $MODE == formalrq ]]; then
+    # Requant counterpart of the formal driver; see notes/v73-prereg.md.
+    output=formal-rq
+    extra=(scripts/formal-rq.cc)
 elif [[ $MODE == fresh ]]; then
     output=fresh
     extra=(-DFRESH scripts/scan.cc)

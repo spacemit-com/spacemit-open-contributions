@@ -28,7 +28,7 @@ I3eg1nner：选题、实验环境与提交。使用 AI 智能体辅助内核实�
 **V7 改动**（`patches/v7.patch`，增加 248 行、删除 7 行）：只改 `src/ime1/inner-kernel/spe_mmt4d_quantize_x8x8_dequant_inner_kernel.h` 的 `_spe_mmt4d_quantize_s8s8f32_m8n16k8_exact_dq_colrow_bias_clip`（**仅 INT8→FP32 实例**；同文件的 f16 实例未改）。
 
 - `mr == 1`：单行流水（门控 `li t0,1; bne %[mr],t0,6f`）。4 深 K 循环、两个交替加载槽（`vle8.v` 读 A、`vl4re8.v` 读 B）、四个累加器 `v16/v18/v20/v22` 上的 `smt.vmadot`，K 余数单独循环；随后一次 colsum / row_sum / scale / bias / min-max 后处理，写回 1 行。
-- `mr ∈ {2,3,4}`（`li t0,4; bgt %[mr],t0,L_v6_m8%=` 之后的分支）：仍按 8 行块累加，但改为逐行提取并只写回有效行，`mr=2`、`mr=3` 提前结束；每行各自做 colsum / row_sum（偏移 0/4/8/12）/ scale / bias / min-max。
+- `mr ∈ {2,3,4}`（`li t0,4; bgt %[mr],t0,L_v6_m8%=` 之后的分支）：只读每个 64 字节 LHS 块的前 32 字节，仅计算前 4 行（4 组累加器保活到最后一行写回）；逐行提取后各自做 colsum / row_sum（偏移 0/4/8/12）/ scale / bias / min-max，`mr=2`、`mr=3` 在第 2、3 行写回后提前结束。
 - `mr ≥ 5`：经过四条前置分派指令后执行原 M8 宏序列，clobber 列表扩展到 `v0–v31`。
 
 **实测结论**（同板配对，每板 5 批 × 6 轮 = 30 轮）：全 76 形状等权几何平均 `K1_R1` **1.0386×**、`K1_R2` **1.0445×**；`M≤4` 的 16 形状 **1.1547× / 1.1644×**；最大格 `(M=1, N=512, K=64)` **1.5407× / 1.5403×**。
@@ -40,9 +40,13 @@ I3eg1nner：选题、实验环境与提交。使用 AI 智能体辅助内核实�
 3. 唯一 <0.95 的格是 `K1_R2` `(127,512,64)` **0.9435**（MAD 0.1284，批间方向 1/5；首轮 `results/v7-formal.csv` 口径）；同组 M=127/128/129 在两板上互相矛盾，MAD 0.07–0.19。
 4. 首轮回退项在完整复测中为 0.9841×。另一个跨日形状集（54 形状，N=384/768、K=96/320/768）五批合并后两板非目标组中位为 1.0012 / 1.0026。仍需考虑分派开销和测量噪声。
 
-**拟合入版本**：[V72](patches/v72.patch) 在 V7 基础上增加注释、统一使用 `%=` 局部标签、规整空格，并将上游单测形状从 4 组扩到 9 组。正式实测版本是 V7，两个版本的正式驱动 `.text` 逐字节一致（`results/v72-text.sha256`）。见[上游说明](submission/UPSTREAM.md)与[复测及自对照](submission/VALIDATION.md)。
+**拟合入版本**：上游 PR **[spacemit-com/spine-kernel#18](https://github.com/spacemit-com/spine-kernel/pull/18)** 提交的是 [V72f](patches/v72f.patch)：在 V7 基础上增加注释、统一使用 `%=` 局部标签、将上游单测形状从 4 组扩到 9 组，并按上游 pre-commit 钩子（clang-format 19.1.6）规整格式；相对 [V72](patches/v72.patch) 只有空白差异。正式实测版本是 V7：V72、V72f 的正式驱动 `.text` 与 V7 逐字节一致（155,780 字节，`results/v72f-text.sha256`），V72f 的正式驱动 ELF 更与 V72 整文件相同；V72f 在两板各通过完整 IME1 单测 2,623 项与差分 9,664 组，基于 main `f9db9eba` 重建的套件两板各 2,888 项通过（`results/K1_R*-full-cmake-main72f-*.txt`）。见[上游说明](submission/UPSTREAM.md)与[复测及自对照](submission/VALIDATION.md)。
 
 **K3 X100 补验（单独列示）**：同一 V72 对原版，X100 单核 CPU7、五批 76 形状：M≤4 的 16 形状 **1.3856×**，全 76 形状 **1.0976×**，最大格 `(M=1, N=512, K=64)` **2.6986×**，最低 0.9698×；两版各通过完整 IME1 测试 2,623 项与差分 9,664 项。单板、单时段、有并行负载、无自对照，不并入上表。复算 `python3 scripts/k3-report.py`（`k3-x100-supplement.zip`），重跑 `K3_SSH=<别名> bash scripts/k3-verify.sh`。
+
+![图 8 K3 X100 与 K1 的加速比对照](figures/fig8_k3_vs_k1.png)
+
+*图 8：K3 X100 与 K1（两板首测几何平均）的逐形状倍率对照，对角线为两者相等。同一改动在 X100 上的倍率更高（M1 N512 K64 为 2.70× 对 1.54×），非目标形状两个平台都在 1.0 附近。*
 
 ## 复现方法 / Reproduction
 
@@ -55,7 +59,8 @@ I3eg1nner：选题、实验环境与提交。使用 AI 智能体辅助内核实�
 - **精度与线程**：INT8×INT8→INT32 累加后 ×0.125 转 FP32；单核 CPU0；两臂共用同一输入与 epilogue 参数。
 - **预热与计时（两臂相同）**：10 × reps 次预热 + 1 个计时块 reps 次调用，`std::chrono::steady_clock`，输出 ns/call；`reps = clamp(4000000/(N·K·⌈M/8⌉), 1, 100)`。
 - **配对与汇总**：每批 24 臂 = `[A B B A B A A B] × 3`（A=`formal-v0` 基线，B=`formal-v7`）；每 4 臂为一轮（ABBA 或 BAAB），轮内两对倍率取几何均值；每板 5 批 × 6 轮 = 30 轮；逐形状报 30 轮中位与 MAD。
-- **命令**：`bash scripts/build.sh v7`（官方单测）、`bash scripts/check.sh K1_R1 test -cmake-v7`、`bash scripts/formal.sh K1_R1 v7`、`python3 scripts/formal_report.py v7`、`python3 scripts/formal_audit.py v7`。
+- **命令**：`bash scripts/build.sh v7`（官方单测）、`bash scripts/check.sh K1_R1 test -cmake-v7`、`bash scripts/formal.sh K1_R1 v7`、`python3 scripts/formal_report.py v7`、`python3 scripts/formal_audit.py v7`；图表 `python3 scripts/figures.py`；离线复算 `python3 scripts/audit_source.py`。
+- **拟合入补丁的机器码核对**：`python3 scripts/v72f.py`（从基线 `00a592a` 生成 V72f 树与补丁，断言相对 V72 仅空白差异）→ `SOURCE=build/src-v72f bash scripts/scan-build.sh formal -v72f` → 对比 `build/formal-v72f` 与 `build/formal-v7` 的 `.text`（`results/v72f-text.sha256`）。
 
 ## 实测结果 / Results
 
@@ -84,6 +89,16 @@ I3eg1nner：选题、实验环境与提交。使用 AI 智能体辅助内核实�
 
 判定规则（`scripts/formal_report.py`）：30 轮中位 <0.95 → regression；> 1+max(3%, 2·MAD) → gain；其余 uncertain。
 
+**图表**：全部由 `scripts/figures.py` 从 `results/*.csv` 与 10 份原始配对日志生成（`python3 scripts/figures.py`），图内数字与上表和 CSV 一致。
+
+![图 9 分组几何平均](figures/fig9_group_summary.png)
+
+*图 9：分组几何平均。各组、各板单独计算，不合并；K3 X100 为单板单时段，单独列示。M1–4 的 K64 组 1.38–1.39×、K512 组 1.11–1.13×、K1024 组 1.05–1.10×、K2048 组 1.04–1.08×；mr≥5 的 40 个形状（余行或整块，走原路径）0.994–1.001×；整块加 1–4 行尾的 20 个形状 1.041–1.043×。*
+
+![图 1 加速比随 M 的变化](figures/fig1_speedup_by_m.png)
+
+*图 1：76 个形状的加速比随 M 的变化（四组 (N,K) 各一面板）。黄色区为 M≤4（mr≤4 专用路径）；实线为首测、虚线为原样复测；× 为首轮 <0.95 的格。M=9/11/17/33/129 的尾块同样走专用路径，但只占一个整块之外的一小部分，倍率在 1.00–1.22× 之间且两板不一致。*
+
 ### 3. M≤4 的 16 形状（30 轮中位倍率；基线→V7 为各版本 60 次进程内批均耗时的中位数，单位 µs/次）
 
 | M | N | K | K1_R1 倍率 | 基线→V7 (µs) | MAD | 判定 | K1_R2 倍率 | 基线→V7 (µs) | MAD | 判定 |
@@ -107,6 +122,14 @@ I3eg1nner：选题、实验环境与提交。使用 AI 智能体辅助内核实�
 
 这 16 形状里 15 个的批间方向为 5/5（6 轮中位 >1 的批次数），`(3,1024,2048)` 为 4/5。全部 152 行（2 板 × 76 形状）见 `results/v7-formal.csv`；每臂每次调用的原始 ns 值在 10 个日志的 `row` 行内。
 
+![图 2 16 个目标形状的加速比](figures/fig2_target16.png)
+
+*图 2：M=1–4 的 16 个目标形状。左：两块 K1 的首测与原样复测；右：K3 X100 补验（单独列示）。柱上数字为 30 轮中位倍率。*
+
+![图 3 两组原始耗时](figures/fig3_raw_time_target.png)
+
+*图 3：同板、同输入下两臂的每次调用耗时（对数轴；60 次进程内批均耗时的中位数，µs/次），柱上为 CSV 的 30 轮中位倍率。原始数值见 CSV 的 `base_us` / `opt_us` 列与日志的 `row` 行。*
+
 ### 4. 其他 gain 形状
 
 | 形状 | K1_R1 | K1_R2 |
@@ -124,6 +147,22 @@ I3eg1nner：选题、实验环境与提交。使用 AI 智能体辅助内核实�
 - **跨日验证**（另一形状集 54 形状）：五批合并下尾块 M∈{1,2,3,4} 组中位 1.1760 / 1.1878，混合 M∈{10,11,12} 1.0448 / 1.0330，非目标 M∈{5,8} 1.0012（0.992–1.029）/ 1.0026（0.996–1.018）。跨日单批 R2 的 (8,768,768) 为 0.948×；五批合并后两板各 54 格均未低于 0.95。
 - **估计量敏感性**（审计诊断，非 CSV 检查项）：若改用「5 批中位」估计量，`K1_R1` 有 10 个、`K1_R2` 有 15 个形状的 verdict 会变化，集中在长 K 与大 M 形状。
 
+![图 4 轮间离散度](figures/fig4_round_ratios.png)
+
+*图 4：轮间离散度。同一形状的 30 轮倍率（点为单轮，箱体为四分位），底部数字为 30 轮中位；虚线为 0.95 与 1.03。`(127,512,64)` 在 R2 的中位 0.944、箱须 0.66–1.31（另有一轮 1.79 的离群值），是唯一 <0.95 的格；同一形状在 R1 为 0.983（箱须 0.67–1.46）。该形状每次调用约 210 µs，单轮波动却明显大于相邻的 M=64（约 106 µs，箱须 0.86–1.13），原因未定位；因此判定用 30 轮中位而不是单轮。*
+
+![图 5 首测 vs 复测](figures/fig5_first_vs_repeat.png)
+
+*图 5：首测 vs 原样复测（逐形状 30 轮中位，对角线为完全一致）。两轮各自重新起进程；唯一首轮 <0.95 的格 `(127,512,64)` 复测为 0.984。*
+
+![图 6 判定图](figures/fig6_verdict_map.png)
+
+*图 6：判定图。横轴为 30 轮中位倍率，纵轴为 MAD；斜线下方的绿色区域为 gain（倍率 > 1 + max(3%, 2·MAD)，即 MAD < (倍率−1)/2），红色为 <0.95 的 regression，其余为 uncertain。*
+
+![图 7 V7 与 A/A 的分布](figures/fig7_aa_ecdf.png)
+
+*图 7：V7 与同二进制 A/A（原版复制为两个角色）各 152 个倍率的累计分布（范围见标题）。A/A 集中在 1.0 附近；V7 的右尾是 M≤4 的目标形状。*
+
 ### 6. 打包成本（单列，不计入耗时列）
 
 打包使用独立的朴素拷贝（8 字节 `memcpy`），每次先预热一次，再记录第二次拷贝；不计分配和补零。RHS 每组 (N,K) 共享一个记录值，LHS 逐形状记录。以 `K1_R1` 为例：RHS 为 24.08 / 215.49 / 2130.81 / 2368.78 µs，分别对应 (512,64) / (512,512) / (2048,1024) / (1024,2048)。完整数据见 CSV 的 `lhs_us` / `rhs_us` 列。
@@ -137,7 +176,9 @@ I3eg1nner：选题、实验环境与提交。使用 AI 智能体辅助内核实�
 | 10 份配对日志（每板 5 批 × 24 臂） | `results/K1_R1-pair-v7-formal-v0-20261231T01{0130,0223,0315,0407,0459}Z.txt`、`results/K1_R2-pair-v7-formal-v0-20261231T01{0130,0223,0319,0410,0503}Z.txt` |
 | 官方单测日志 | `results/K1_R{1,2}-test-cmake-v7-20261231T010620Z.txt` |
 | 跨日批复算 | `scripts/armstate.py`、`results/*-pair-v7-fresh-v0-*.txt` |
-| 补丁 | `patches/v7.patch`（正式实测）、`patches/v72.patch`（拟合入） |
+| 补丁 | `patches/v7.patch`（正式实测）、`patches/v72.patch`、`patches/v72f.patch`（上游 PR 内容，clang-format 19.1.6 规整） |
+| V72f 核对 | `.text` 摘要 `results/v72f-text.sha256`；单测 `results/K1_R*-full-cmake-v72f-*.txt`、`results/K1_R*-full-cmake-main72f-*.txt`（main `f9db9eba` + V72f，2,888 项）；差分 `results/K1_R*-diff-v72f-*.txt` |
+| 图表 | `figures/fig1…fig9*.png`，生成脚本 `scripts/figures.py` |
 | 脚本 | `scripts/{formal.cc,formal.sh,formal_report.py,formal_audit.py,build.sh,pair.sh,check.sh,scan-build.sh,upstream.py}` |
 
 ### 8. 覆盖范围

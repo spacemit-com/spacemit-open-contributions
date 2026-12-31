@@ -23,6 +23,11 @@ import sys
 from pathlib import Path
 import os
 PREFIX = os.environ.get('SERIES','')
+# Binary family for non-default drivers (e.g. FAMILY=formal-rq- BASE=v72 TAG=-rq).
+# Defaults reproduce the original dequant behaviour exactly.
+FAMILY = os.environ.get('FAMILY', 'formal-')
+BASE = os.environ.get('BASE', 'v0')
+TAG = os.environ.get('TAG', '')
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
@@ -261,9 +266,9 @@ def recompute_board(batches, board, version):
                 for first, second in ((round_arms[0], round_arms[1]),
                                       (round_arms[2], round_arms[3])):
                     names = (first[0], second[0])
-                    if sorted(names) != sorted(("formal-v0", f"formal-{version}")):
+                    if sorted(names) != sorted((FAMILY + BASE, FAMILY + version)):
                         raise ValueError(f"unexpected pair arm names {names}")
-                    if first[0] == "formal-v0":
+                    if first[0] == FAMILY + BASE:
                         base_arm, opt_arm = first, second
                     else:
                         base_arm, opt_arm = second, first
@@ -371,7 +376,7 @@ def main(argv):
         print(f"invalid version {version!r}; expected e.g. v7", file=sys.stderr)
         return 2
 
-    a, b = "formal-v0", f"formal-{version}"
+    a, b = FAMILY + BASE, FAMILY + version
     problems = []
     warnings = []
     local_hashes = {name: local_digest(BUILD / name) for name in (a, b)}
@@ -384,14 +389,14 @@ def main(argv):
     log_digests = {a: set(), b: set()}
 
     for board in BOARDS:
-        pattern = f"{PREFIX}{board}-pair-{version}-formal-v0-*.txt"
+        pattern = f"{PREFIX}{board}-pair-{version}-{a}-*.txt"
         files = sorted(RESULTS.glob(pattern))
         if not files:
             problems.append(f"{board}: no raw logs matching {pattern}")
         complete = []
         for path in files:
             if not re.fullmatch(
-                rf"{re.escape(PREFIX)}{board}-pair-{re.escape(version)}-formal-v0-\d{{8}}T\d{{6}}Z\.txt",
+                rf"{re.escape(PREFIX)}{board}-pair-{re.escape(version)}-{re.escape(a)}-\d{{8}}T\d{{6}}Z\.txt",
                 path.name,
             ):
                 warnings.append(f"{board}: non-standard log name {path.name}")
@@ -424,8 +429,8 @@ def main(argv):
                 f"{name}: logs contain multiple different SHA256 values: {sorted(digests)}"
             )
 
-    csv_path = RESULTS / f"{PREFIX}{version}-formal.csv"
-    md_path = RESULTS / f"{PREFIX}{version}-formal.md"
+    csv_path = RESULTS / f"{PREFIX}{version}{TAG}-formal.csv"
+    md_path = RESULTS / f"{PREFIX}{version}{TAG}-formal.md"
 
     recomputed = None
     if all(len(per_board_batches[b]) == 5 for b in BOARDS):

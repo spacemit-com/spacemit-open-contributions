@@ -111,6 +111,8 @@ AUDIT PASSED
 
 V72 与 V7 的正式驱动 `.text` 逐字节一致（`../results/v72-text.sha256`），因此上文 V7 的实测数字即 V72 的机器码；V72 另有注释、局部标签与扩展单测，不影响机器码。
 
+上游 PR 提交的 [V72f](../patches/v72f.patch) 是 V72 按 clang-format 19.1.6 规整后的版本（仅空白差异），正式驱动 ELF 与 V72 整文件相同、`.text` 与 V7 一致（`../results/v72f-text.sha256`）。复现：`python3 ../scripts/v72f.py`（生成 `build/src-v72f` 与补丁）→ `SOURCE=build/src-v72f bash ../scripts/scan-build.sh formal -v72f` → `bash ../scripts/text-check.sh`；单测 `bash ../scripts/build.sh v72f`、`bash ../scripts/check.sh K1_R1 full -cmake-v72f`（两板）；差分 `bash ../scripts/check.sh K1_R1 diff -v72f`。基于 main 的核对：`git -C spine-kernel fetch <upstream> main` 后归档到 `build/src-main72f` 并应用 `patches/v72f.patch`，`TREE=build/src-main72f OUT=dequant-test-cmake-main72f bash ../scripts/build.sh v72f`，两板各 2,888 项通过。图表：`python3 ../scripts/figures.py`（需要 matplotlib；只用归档的 CSV 与日志）。
+
 ## 7. 证据清单
 
 | 内容 | 文件 |
@@ -120,11 +122,12 @@ V72 与 V7 的正式驱动 `.text` 逐字节一致（`../results/v72-text.sha256
 | 10 份配对日志 | `../results/K1_R1-pair-v7-formal-v0-20261231T01{0130,0223,0315,0407,0459}Z.txt`、`../results/K1_R2-pair-v7-formal-v0-20261231T01{0130,0223,0319,0410,0503}Z.txt`（各 24 臂、24 个 `complete`、末行 `done`；首两行为 `formal-v0` / `formal-v7` 的 SHA256） |
 | 官方单测日志 | `../results/K1_R{1,2}-test-cmake-v7-20261231T010620Z.txt` |
 | 跨日批结论（另一形状集 54 形状） | 在项目根目录运行 `python3 scripts/armstate.py tail results/K1_R1-pair-v7-fresh-v0-*.txt`；按需替换为 `mixed`、`non` 或 `K1_R2` |
-| 补丁 | `../patches/v7.patch`（正式实测）、`../patches/v72.patch`（拟合入） |
+| 补丁 | `../patches/v7.patch`（正式实测）、`../patches/v72.patch`（拟合入）、`../patches/v72f.patch`（上游 PR 内容 = V72 + clang-format 19.1.6，仅空白差异） |
+| 图表 | `../figures/fig1…fig9*.png`；生成 `python3 ../scripts/figures.py` |
 | K3 X100 补验（单独列示，不混入双 K1 汇总） | `../notes/k3.md`、`../results/v72-formal.md`、`../results/v72-formal.csv`、`../results/K3_X100-pair-v72-formal-v0-*.txt`；复算 `../scripts/k3-report.py`，重跑 `../scripts/k3-verify.sh`；证据包 `k3-x100-supplement.zip` |
 | K3 A100 专项与配置对照 | `../notes/a100.md`、`../a100/README.md`、`../a100/round2.md`；证据包 `k3-a100-spert.zip`、`k3-a100-rsi.zip` |
 
-`../results/repeat-*` 系列与 V8 等其他候选不在本稿口径内。
+`../results/repeat-*` 系列是原样复测（见 README.md 第 2 节与 VALIDATION.md），V8 是被淘汰的探索候选，仅作对照说明；两者都不并入首轮主表。
 
 ## 8. 脚本版本（本次核对时）
 

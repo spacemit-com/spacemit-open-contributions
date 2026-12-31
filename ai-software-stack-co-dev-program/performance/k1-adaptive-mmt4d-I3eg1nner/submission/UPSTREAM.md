@@ -4,7 +4,9 @@ The 8×16×8 kernel computes two groups of four rows. For one to four valid rows
 
 This change is limited to signed INT8 inputs, FP32 output and `EPILOGUE_TYPE_ADD_BIAS_MINMAXCLIP_DEQUANT`. No packing, ABI, HP, residual-add or quantized-output changes. The two short-row paths duplicate a K loop; an experimental shared-loop version did not pass the performance screen. Full rows still pay dispatch overhead.
 
-Apply [the review patch](../patches/v72.patch) to `spacemit-com/spine-kernel` at `00a592aedc74943edfd7e22deaebedfcbeddd6f2`. The patch includes cases for two, three and four valid rows, multiple K-loop iterations, column tails and a partial second M tile. The original V7 benchmark patch remains separate; do not stack them.
+The upstream pull request ([spacemit-com/spine-kernel#18](https://github.com/spacemit-com/spine-kernel/pull/18)) carries [v72f.patch](../patches/v72f.patch): the review patch with its two files passed through clang-format 19.1.6, which the repository's pre-commit hook enforces. Relative to v72.patch the difference is whitespace only; `python3 scripts/v72f.py` regenerates it and asserts that, and the patch applies unchanged to `main` at `f9db9eba`. The benchmark executable built from V72f is byte-identical to the one built from V72, and its `.text` matches V7 ([digests](../results/v72f-text.sha256)). On `main` (`f9db9eba`) plus V72f the full IME1 target passes 2,888 tests on each K1 board.
+
+Apply [the review patch](../patches/v72.patch) to `spacemit-com/spine-kernel` at `00a592aedc74943edfd7e22deaebedfcbeddd6f2` (or v72f.patch, same code). The patch includes cases for two, three and four valid rows, multiple K-loop iterations, column tails and a partial second M tile. The original V7 benchmark patch remains separate; do not stack them.
 
 ```bash
 git apply --check ../patches/v72.patch
@@ -13,7 +15,7 @@ git apply ../patches/v72.patch
 
 The commands above assume the working directory is a clean `spine-kernel/` clone alongside `patches/`. Use `python3 scripts/stage.py v72` from the archive root for an isolated source tree instead. Run `bash scripts/build.sh v72` and `bash scripts/check.sh K1_R1 full -cmake-v72` (also K1_R2) for the complete IME1 target. For differential tests use `SOURCE="$PWD/build/src-v72" bash scripts/scan-build.sh diff -v72` then `bash scripts/check.sh K1_R1 diff -v72` (also K1_R2).
 
-The review revision adds comments, unique `%=` assembly labels and test coverage. `bash scripts/text-check.sh` compares the `.text` sections of the benchmark executables for V7 and the review revision. See [code digests](../results/v72-text.sha256) and [paired results](../results/summary.md). Performance measurements are for V7. These are single-core operator timings with packed weights; no model-level performance claim is made.
+The review revision adds comments, unique `%=` assembly labels and test coverage. `bash scripts/text-check.sh` compares the `.text` sections of the benchmark executables for V7, the review revision and the formatted revision below. See [code digests](../results/v72-text.sha256) and [paired results](../results/summary.md). Performance measurements are for V7. These are single-core operator timings with packed weights; no model-level performance claim is made.
 
 ### Validation on two K1 boards
 
@@ -24,6 +26,8 @@ The five extra shapes are in a shared test helper also used by IME2. On K1 only 
 | V7 full IME1 target | 2623 passed | 2623 passed |
 | Review patch full IME1 target (including extended shapes) | 2623 passed | 2623 passed |
 | Review patch differential cases | 9664 passed | 9664 passed |
+| Formatted review patch (V72f, clang-format 19.1.6) full IME1 target / differential cases | 2623 / 9664 passed | 2623 / 9664 passed |
+| V72f on `main` `f9db9eba`, full IME1 target | 2888 passed | 2888 passed |
 | V7 / baseline, geometric mean for 16 M=1–4 cases | 1.1547× | 1.1644× |
 | V7 / baseline, geometric mean for all 76 cases | 1.0386× | 1.0445× |
 

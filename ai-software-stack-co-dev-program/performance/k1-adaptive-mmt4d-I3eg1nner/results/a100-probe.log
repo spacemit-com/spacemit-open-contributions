@@ -1,0 +1,10 @@
+6.18.3-generic
+2026年 12月 31日 星期四 06:03:55 UTC
+Cpus_allowed_list:	0-7
+6bcfe4b576065790a91a5e501431041200c5709d3aaa9ee805dd8f0da3533738  libspert.so.1
+1e7678f12067f8de8584ce9eae63fed99cee70b5a40980e103b2387fdb07b030  a100-probe.cc
+913ebb237d124c949e27061701524806ad4da66c9ce0181611dd9279474b4eb0  demo.cpp
+host cpu=3 vlenb=32
+name=spacemit-k3 arch=a064 cores=8 shared=393216 vlen=128
+granted=1 tile_vlenb=128,128,128,128
+SpineRuntime quickstart passed on 8 core(s)

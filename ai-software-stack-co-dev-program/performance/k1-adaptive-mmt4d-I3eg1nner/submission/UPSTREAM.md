@@ -17,7 +17,7 @@ The review revision adds comments, unique `%=` assembly labels and test coverage
 
 ### Validation on two K1 boards
 
-The five extra shapes are in a shared test helper also used by IME2. Only IME1 was built and tested here; IME2 remains unverified.
+The five extra shapes are in a shared test helper also used by IME2. On K1 only IME1 was built and tested. The shared IME2 helper later passed 216 nonempty calls in each of two runs on one K3 A100 core through SpineRuntime 0.7.6; on K3 X100 the IME2 Scalar test passed and Native skipped because it requires VLEN 1024. No full IME2 suite was run and no IME2 production code changed. Details are in `notes/a100.md` of the report tree.
 
 | Check | K1_R1 | K1_R2 |
 |---|---:|---:|
@@ -28,3 +28,7 @@ The five extra shapes are in a shared test helper also used by IME2. Only IME1 w
 | V7 / baseline, geometric mean for all 76 cases | 1.0386× | 1.0445× |
 
 For N=512, K=64 or 512, all eight M=1–4 cases cleared the 3% and twice-MAD thresholds on both boards. Longer K results are inconclusive. M=127, N=512, K=64 on R2 measured 0.9435× in the first run and 0.9841× in the repeat. Non-target group means ranged from 0.9943× to 1.0010× across both boards and runs. The experimental shared-loop variant reached 0.9890× versus V7 across M=1,2,4 on R1 and 1.0026× on R2, so the duplicate K loop is retained pending further investigation.
+
+### Additional K3 X100 validation
+
+One K3 X100 core (CPU7, VLEN 256, Bianbu 4.0.6) ran the original and review builds: each passed all 2,623 IME1 tests and 9,664 differential cases. A separate five-batch comparison of the review build with the original measured 1.3856× across M=1–4 and 1.0976× across all 76 shapes. M=1, N=512, K=64 reached 2.6986× and the minimum was 0.9698×. This board had concurrent CPU load; there was no second campaign and no K3 self-control run, so these numbers are reported separately from the two K1 boards. Recompute with `python3 scripts/k3-report.py` from `k3-x100-supplement.zip`; rerun with `K3_SSH=<alias> bash scripts/k3-verify.sh`.

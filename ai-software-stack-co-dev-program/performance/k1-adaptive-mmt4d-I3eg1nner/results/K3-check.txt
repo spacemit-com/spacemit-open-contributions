@@ -1,0 +1,697 @@
+6.18.3-generic
+PRETTY_NAME="Bianbu 4.0.6"
+Cpus_allowed_list:	0-7
+processor	: 0
+model name	: Spacemit(R) X100
+processor	: 1
+model name	: Spacemit(R) X100
+processor	: 2
+model name	: Spacemit(R) X100
+processor	: 3
+model name	: Spacemit(R) X100
+processor	: 4
+model name	: Spacemit(R) X100
+processor	: 5
+model name	: Spacemit(R) X100
+processor	: 6
+model name	: Spacemit(R) X100
+processor	: 7
+model name	: Spacemit(R) X100
+processor	: 8
+model name	: Spacemit(R) A100
+processor	: 9
+model name	: Spacemit(R) A100
+processor	: 10
+model name	: Spacemit(R) A100
+processor	: 11
+model name	: Spacemit(R) A100
+processor	: 12
+model name	: Spacemit(R) A100
+processor	: 13
+model name	: Spacemit(R) A100
+processor	: 14
+model name	: Spacemit(R) A100
+processor	: 15
+model name	: Spacemit(R) A100
+taskset: 设置 pid 1055912 的亲和力失败unavailable=8
+unavailable=9
+: 无效的参数
+taskset: 设置 pid 1055913 的亲和力失败: 无效的参数
+taskset: 设置 pid 1055914 的亲和力失败unavailable=10
+: 无效的参数
+taskset: 设置 pid 1055915 的亲和力失败unavailable=11
+: 无效的参数
+taskset: 设置 pid 1055916 的亲和力失败unavailable=12
+unavailable=13
+unavailable=14
+unavailable=15
+: 无效的参数
+taskset: 设置 pid 1055917 的亲和力失败: 无效的参数
+taskset: 设置 pid 1055918 的亲和力失败: 无效的参数
+taskset: 设置 pid 1055919 的亲和力失败: 无效的参数
+ef192e762d22c51f55c8d28ee6e228f9201dc7fc31d808e2ad5d6c57d683fe17  dequant-test-cmake-v0
+c4ec024ef2f48682d0ee43bb82065326dcadd1c49e2f06c90e2a321c21ac6149  dequant-test-cmake-v72
+ffcfb920c0ce57f812c74c7f23134bc3f1279ac3ef7231e835e682ba9e454f93  diff-multi0
+4434443d7a4e907f8002514888e192500c9ecc76222b4c8bb49fa4af71e2a081  diff-v72
+4f809d49b20da09787ee0026e6bdfbc3b9fbe452a6e6852f5c4ab679263fd01a  formal-v0
+8711fae67808c89885a23e1b94d3c2f37635eb8f658c4330896a33907b9ec8a5  formal-v72
+dequant-test-cmake-v0
+Running main() from /t/build/deps/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Ime1Mmt4dDequantV2.*
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from Ime1Mmt4dDequantV2
+[ RUN      ] Ime1Mmt4dDequantV2.Scalar
+[       OK ] Ime1Mmt4dDequantV2.Scalar (2 ms)
+[ RUN      ] Ime1Mmt4dDequantV2.Native
+[       OK ] Ime1Mmt4dDequantV2.Native (1 ms)
+[----------] 2 tests from Ime1Mmt4dDequantV2 (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (4 ms total)
+[  PASSED  ] 2 tests.
+dequant-test-cmake-v72
+Running main() from /t/build/deps/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Ime1Mmt4dDequantV2.*
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from Ime1Mmt4dDequantV2
+[ RUN      ] Ime1Mmt4dDequantV2.Scalar
+[       OK ] Ime1Mmt4dDequantV2.Scalar (8 ms)
+[ RUN      ] Ime1Mmt4dDequantV2.Native
+[       OK ] Ime1Mmt4dDequantV2.Native (7 ms)
+[----------] 2 tests from Ime1Mmt4dDequantV2 (16 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (16 ms total)
+[  PASSED  ] 2 tests.
+diff-multi0
+diff ok m=1 n=33 k=25 cfgs=32
+diff ok m=2 n=33 k=25 cfgs=32
+diff ok m=7 n=33 k=25 cfgs=32
+diff ok m=8 n=33 k=25 cfgs=32
+diff ok m=9 n=33 k=25 cfgs=32
+diff ok m=15 n=33 k=25 cfgs=32
+diff ok m=16 n=33 k=25 cfgs=32
+diff ok m=17 n=33 k=25 cfgs=32
+diff ok m=24 n=33 k=25 cfgs=32
+diff ok m=32 n=33 k=25 cfgs=32
+diff ok m=33 n=33 k=25 cfgs=32
+diff ok m=1 n=1 k=25 cfgs=32
+diff ok m=9 n=1 k=25 cfgs=32
+diff ok m=17 n=1 k=25 cfgs=32
+diff ok m=1 n=15 k=25 cfgs=32
+diff ok m=9 n=15 k=25 cfgs=32
+diff ok m=17 n=15 k=25 cfgs=32
+diff ok m=1 n=16 k=25 cfgs=32
+diff ok m=9 n=16 k=25 cfgs=32
+diff ok m=17 n=16 k=25 cfgs=32
+diff ok m=1 n=17 k=25 cfgs=32
+diff ok m=9 n=17 k=25 cfgs=32
+diff ok m=17 n=17 k=25 cfgs=32
+diff ok m=1 n=31 k=25 cfgs=32
+diff ok m=9 n=31 k=25 cfgs=32
+diff ok m=17 n=31 k=25 cfgs=32
+diff ok m=1 n=32 k=25 cfgs=32
+diff ok m=9 n=32 k=25 cfgs=32
+diff ok m=17 n=32 k=25 cfgs=32
+diff ok m=1 n=49 k=25 cfgs=32
+diff ok m=9 n=49 k=25 cfgs=32
+diff ok m=17 n=49 k=25 cfgs=32
+diff ok m=1 n=64 k=25 cfgs=32
+diff ok m=9 n=64 k=25 cfgs=32
+diff ok m=17 n=64 k=25 cfgs=32
+diff ok m=1 n=65 k=25 cfgs=32
+diff ok m=9 n=65 k=25 cfgs=32
+diff ok m=17 n=65 k=25 cfgs=32
+diff ok m=1 n=33 k=1 cfgs=32
+diff ok m=9 n=33 k=1 cfgs=32
+diff ok m=17 n=33 k=1 cfgs=32
+diff ok m=1 n=33 k=7 cfgs=32
+diff ok m=9 n=33 k=7 cfgs=32
+diff ok m=17 n=33 k=7 cfgs=32
+diff ok m=1 n=33 k=8 cfgs=32
+diff ok m=9 n=33 k=8 cfgs=32
+diff ok m=17 n=33 k=8 cfgs=32
+diff ok m=1 n=33 k=9 cfgs=32
+diff ok m=9 n=33 k=9 cfgs=32
+diff ok m=17 n=33 k=9 cfgs=32
+diff ok m=1 n=33 k=15 cfgs=32
+diff ok m=9 n=33 k=15 cfgs=32
+diff ok m=17 n=33 k=15 cfgs=32
+diff ok m=1 n=33 k=16 cfgs=32
+diff ok m=9 n=33 k=16 cfgs=32
+diff ok m=17 n=33 k=16 cfgs=32
+diff ok m=1 n=33 k=17 cfgs=32
+diff ok m=9 n=33 k=17 cfgs=32
+diff ok m=17 n=33 k=17 cfgs=32
+diff ok m=1 n=33 k=24 cfgs=32
+diff ok m=9 n=33 k=24 cfgs=32
+diff ok m=17 n=33 k=24 cfgs=32
+diff ok m=1 n=33 k=32 cfgs=32
+diff ok m=9 n=33 k=32 cfgs=32
+diff ok m=17 n=33 k=32 cfgs=32
+diff ok m=1 n=33 k=33 cfgs=32
+diff ok m=9 n=33 k=33 cfgs=32
+diff ok m=17 n=33 k=33 cfgs=32
+diff ok m=1 n=33 k=64 cfgs=32
+diff ok m=9 n=33 k=64 cfgs=32
+diff ok m=17 n=33 k=64 cfgs=32
+diff ok m=1 n=33 k=65 cfgs=32
+diff ok m=9 n=33 k=65 cfgs=32
+diff ok m=17 n=33 k=65 cfgs=32
+diff ok m=1 n=33 k=127 cfgs=32
+diff ok m=9 n=33 k=127 cfgs=32
+diff ok m=17 n=33 k=127 cfgs=32
+diff ok m=1 n=33 k=128 cfgs=32
+diff ok m=9 n=33 k=128 cfgs=32
+diff ok m=17 n=33 k=128 cfgs=32
+diff ok m=1 n=33 k=129 cfgs=32
+diff ok m=9 n=33 k=129 cfgs=32
+diff ok m=17 n=33 k=129 cfgs=32
+diff ok m=1 n=1 k=1 cfgs=32
+diff ok m=9 n=17 k=9 cfgs=32
+diff ok m=17 n=49 k=127 cfgs=32
+diff ok m=33 n=65 k=129 cfgs=32
+diff ok m=2 n=33 k=1 cfgs=32
+diff ok m=2 n=33 k=7 cfgs=32
+diff ok m=2 n=33 k=8 cfgs=32
+diff ok m=2 n=33 k=9 cfgs=32
+diff ok m=2 n=33 k=15 cfgs=32
+diff ok m=2 n=33 k=16 cfgs=32
+diff ok m=2 n=33 k=17 cfgs=32
+diff ok m=2 n=33 k=24 cfgs=32
+diff ok m=2 n=33 k=32 cfgs=32
+diff ok m=2 n=33 k=33 cfgs=32
+diff ok m=2 n=33 k=64 cfgs=32
+diff ok m=2 n=33 k=65 cfgs=32
+diff ok m=2 n=33 k=127 cfgs=32
+diff ok m=2 n=33 k=128 cfgs=32
+diff ok m=2 n=33 k=129 cfgs=32
+diff ok m=2 n=1 k=72 cfgs=32
+diff ok m=2 n=15 k=72 cfgs=32
+diff ok m=2 n=16 k=72 cfgs=32
+diff ok m=2 n=17 k=72 cfgs=32
+diff ok m=2 n=31 k=72 cfgs=32
+diff ok m=2 n=32 k=72 cfgs=32
+diff ok m=2 n=33 k=72 cfgs=32
+diff ok m=2 n=49 k=72 cfgs=32
+diff ok m=2 n=64 k=72 cfgs=32
+diff ok m=2 n=65 k=72 cfgs=32
+diff ok m=2 n=17 k=1024 cfgs=32
+diff ok m=3 n=33 k=1 cfgs=32
+diff ok m=3 n=33 k=7 cfgs=32
+diff ok m=3 n=33 k=8 cfgs=32
+diff ok m=3 n=33 k=9 cfgs=32
+diff ok m=3 n=33 k=15 cfgs=32
+diff ok m=3 n=33 k=16 cfgs=32
+diff ok m=3 n=33 k=17 cfgs=32
+diff ok m=3 n=33 k=24 cfgs=32
+diff ok m=3 n=33 k=25 cfgs=32
+diff ok m=3 n=33 k=32 cfgs=32
+diff ok m=3 n=33 k=33 cfgs=32
+diff ok m=3 n=33 k=64 cfgs=32
+diff ok m=3 n=33 k=65 cfgs=32
+diff ok m=3 n=33 k=127 cfgs=32
+diff ok m=3 n=33 k=128 cfgs=32
+diff ok m=3 n=33 k=129 cfgs=32
+diff ok m=3 n=1 k=72 cfgs=32
+diff ok m=3 n=15 k=72 cfgs=32
+diff ok m=3 n=16 k=72 cfgs=32
+diff ok m=3 n=17 k=72 cfgs=32
+diff ok m=3 n=31 k=72 cfgs=32
+diff ok m=3 n=32 k=72 cfgs=32
+diff ok m=3 n=33 k=72 cfgs=32
+diff ok m=3 n=49 k=72 cfgs=32
+diff ok m=3 n=64 k=72 cfgs=32
+diff ok m=3 n=65 k=72 cfgs=32
+diff ok m=3 n=17 k=1024 cfgs=32
+diff ok m=4 n=33 k=1 cfgs=32
+diff ok m=4 n=33 k=7 cfgs=32
+diff ok m=4 n=33 k=8 cfgs=32
+diff ok m=4 n=33 k=9 cfgs=32
+diff ok m=4 n=33 k=15 cfgs=32
+diff ok m=4 n=33 k=16 cfgs=32
+diff ok m=4 n=33 k=17 cfgs=32
+diff ok m=4 n=33 k=24 cfgs=32
+diff ok m=4 n=33 k=25 cfgs=32
+diff ok m=4 n=33 k=32 cfgs=32
+diff ok m=4 n=33 k=33 cfgs=32
+diff ok m=4 n=33 k=64 cfgs=32
+diff ok m=4 n=33 k=65 cfgs=32
+diff ok m=4 n=33 k=127 cfgs=32
+diff ok m=4 n=33 k=128 cfgs=32
+diff ok m=4 n=33 k=129 cfgs=32
+diff ok m=4 n=1 k=72 cfgs=32
+diff ok m=4 n=15 k=72 cfgs=32
+diff ok m=4 n=16 k=72 cfgs=32
+diff ok m=4 n=17 k=72 cfgs=32
+diff ok m=4 n=31 k=72 cfgs=32
+diff ok m=4 n=32 k=72 cfgs=32
+diff ok m=4 n=33 k=72 cfgs=32
+diff ok m=4 n=49 k=72 cfgs=32
+diff ok m=4 n=64 k=72 cfgs=32
+diff ok m=4 n=65 k=72 cfgs=32
+diff ok m=4 n=17 k=1024 cfgs=32
+diff ok m=5 n=33 k=1 cfgs=32
+diff ok m=5 n=33 k=7 cfgs=32
+diff ok m=5 n=33 k=8 cfgs=32
+diff ok m=5 n=33 k=9 cfgs=32
+diff ok m=5 n=33 k=15 cfgs=32
+diff ok m=5 n=33 k=16 cfgs=32
+diff ok m=5 n=33 k=17 cfgs=32
+diff ok m=5 n=33 k=24 cfgs=32
+diff ok m=5 n=33 k=25 cfgs=32
+diff ok m=5 n=33 k=32 cfgs=32
+diff ok m=5 n=33 k=33 cfgs=32
+diff ok m=5 n=33 k=64 cfgs=32
+diff ok m=5 n=33 k=65 cfgs=32
+diff ok m=5 n=33 k=127 cfgs=32
+diff ok m=5 n=33 k=128 cfgs=32
+diff ok m=5 n=33 k=129 cfgs=32
+diff ok m=5 n=1 k=72 cfgs=32
+diff ok m=5 n=15 k=72 cfgs=32
+diff ok m=5 n=16 k=72 cfgs=32
+diff ok m=5 n=17 k=72 cfgs=32
+diff ok m=5 n=31 k=72 cfgs=32
+diff ok m=5 n=32 k=72 cfgs=32
+diff ok m=5 n=33 k=72 cfgs=32
+diff ok m=5 n=49 k=72 cfgs=32
+diff ok m=5 n=64 k=72 cfgs=32
+diff ok m=5 n=65 k=72 cfgs=32
+diff ok m=5 n=17 k=1024 cfgs=32
+diff ok m=10 n=33 k=1 cfgs=32
+diff ok m=10 n=33 k=7 cfgs=32
+diff ok m=10 n=33 k=8 cfgs=32
+diff ok m=10 n=33 k=9 cfgs=32
+diff ok m=10 n=33 k=15 cfgs=32
+diff ok m=10 n=33 k=16 cfgs=32
+diff ok m=10 n=33 k=17 cfgs=32
+diff ok m=10 n=33 k=24 cfgs=32
+diff ok m=10 n=33 k=25 cfgs=32
+diff ok m=10 n=33 k=32 cfgs=32
+diff ok m=10 n=33 k=33 cfgs=32
+diff ok m=10 n=33 k=64 cfgs=32
+diff ok m=10 n=33 k=65 cfgs=32
+diff ok m=10 n=33 k=127 cfgs=32
+diff ok m=10 n=33 k=128 cfgs=32
+diff ok m=10 n=33 k=129 cfgs=32
+diff ok m=10 n=1 k=72 cfgs=32
+diff ok m=10 n=15 k=72 cfgs=32
+diff ok m=10 n=16 k=72 cfgs=32
+diff ok m=10 n=17 k=72 cfgs=32
+diff ok m=10 n=31 k=72 cfgs=32
+diff ok m=10 n=32 k=72 cfgs=32
+diff ok m=10 n=33 k=72 cfgs=32
+diff ok m=10 n=49 k=72 cfgs=32
+diff ok m=10 n=64 k=72 cfgs=32
+diff ok m=10 n=65 k=72 cfgs=32
+diff ok m=10 n=17 k=1024 cfgs=32
+diff ok m=11 n=33 k=1 cfgs=32
+diff ok m=11 n=33 k=7 cfgs=32
+diff ok m=11 n=33 k=8 cfgs=32
+diff ok m=11 n=33 k=9 cfgs=32
+diff ok m=11 n=33 k=15 cfgs=32
+diff ok m=11 n=33 k=16 cfgs=32
+diff ok m=11 n=33 k=17 cfgs=32
+diff ok m=11 n=33 k=24 cfgs=32
+diff ok m=11 n=33 k=25 cfgs=32
+diff ok m=11 n=33 k=32 cfgs=32
+diff ok m=11 n=33 k=33 cfgs=32
+diff ok m=11 n=33 k=64 cfgs=32
+diff ok m=11 n=33 k=65 cfgs=32
+diff ok m=11 n=33 k=127 cfgs=32
+diff ok m=11 n=33 k=128 cfgs=32
+diff ok m=11 n=33 k=129 cfgs=32
+diff ok m=11 n=1 k=72 cfgs=32
+diff ok m=11 n=15 k=72 cfgs=32
+diff ok m=11 n=16 k=72 cfgs=32
+diff ok m=11 n=17 k=72 cfgs=32
+diff ok m=11 n=31 k=72 cfgs=32
+diff ok m=11 n=32 k=72 cfgs=32
+diff ok m=11 n=33 k=72 cfgs=32
+diff ok m=11 n=49 k=72 cfgs=32
+diff ok m=11 n=64 k=72 cfgs=32
+diff ok m=11 n=65 k=72 cfgs=32
+diff ok m=11 n=17 k=1024 cfgs=32
+diff ok m=12 n=33 k=1 cfgs=32
+diff ok m=12 n=33 k=7 cfgs=32
+diff ok m=12 n=33 k=8 cfgs=32
+diff ok m=12 n=33 k=9 cfgs=32
+diff ok m=12 n=33 k=15 cfgs=32
+diff ok m=12 n=33 k=16 cfgs=32
+diff ok m=12 n=33 k=17 cfgs=32
+diff ok m=12 n=33 k=24 cfgs=32
+diff ok m=12 n=33 k=25 cfgs=32
+diff ok m=12 n=33 k=32 cfgs=32
+diff ok m=12 n=33 k=33 cfgs=32
+diff ok m=12 n=33 k=64 cfgs=32
+diff ok m=12 n=33 k=65 cfgs=32
+diff ok m=12 n=33 k=127 cfgs=32
+diff ok m=12 n=33 k=128 cfgs=32
+diff ok m=12 n=33 k=129 cfgs=32
+diff ok m=12 n=1 k=72 cfgs=32
+diff ok m=12 n=15 k=72 cfgs=32
+diff ok m=12 n=16 k=72 cfgs=32
+diff ok m=12 n=17 k=72 cfgs=32
+diff ok m=12 n=31 k=72 cfgs=32
+diff ok m=12 n=32 k=72 cfgs=32
+diff ok m=12 n=33 k=72 cfgs=32
+diff ok m=12 n=49 k=72 cfgs=32
+diff ok m=12 n=64 k=72 cfgs=32
+diff ok m=12 n=65 k=72 cfgs=32
+diff ok m=12 n=17 k=1024 cfgs=32
+diff ok m=13 n=33 k=1 cfgs=32
+diff ok m=13 n=33 k=7 cfgs=32
+diff ok m=13 n=33 k=8 cfgs=32
+diff ok m=13 n=33 k=9 cfgs=32
+diff ok m=13 n=33 k=15 cfgs=32
+diff ok m=13 n=33 k=16 cfgs=32
+diff ok m=13 n=33 k=17 cfgs=32
+diff ok m=13 n=33 k=24 cfgs=32
+diff ok m=13 n=33 k=25 cfgs=32
+diff ok m=13 n=33 k=32 cfgs=32
+diff ok m=13 n=33 k=33 cfgs=32
+diff ok m=13 n=33 k=64 cfgs=32
+diff ok m=13 n=33 k=65 cfgs=32
+diff ok m=13 n=33 k=127 cfgs=32
+diff ok m=13 n=33 k=128 cfgs=32
+diff ok m=13 n=33 k=129 cfgs=32
+diff ok m=13 n=1 k=72 cfgs=32
+diff ok m=13 n=15 k=72 cfgs=32
+diff ok m=13 n=16 k=72 cfgs=32
+diff ok m=13 n=17 k=72 cfgs=32
+diff ok m=13 n=31 k=72 cfgs=32
+diff ok m=13 n=32 k=72 cfgs=32
+diff ok m=13 n=33 k=72 cfgs=32
+diff ok m=13 n=49 k=72 cfgs=32
+diff ok m=13 n=64 k=72 cfgs=32
+diff ok m=13 n=65 k=72 cfgs=32
+diff ok m=13 n=17 k=1024 cfgs=32
+diff seed=0x5eedc0de2026 shapes=302 configs=9664
+complete
+diff-v72
+diff ok m=1 n=33 k=25 cfgs=32
+diff ok m=2 n=33 k=25 cfgs=32
+diff ok m=7 n=33 k=25 cfgs=32
+diff ok m=8 n=33 k=25 cfgs=32
+diff ok m=9 n=33 k=25 cfgs=32
+diff ok m=15 n=33 k=25 cfgs=32
+diff ok m=16 n=33 k=25 cfgs=32
+diff ok m=17 n=33 k=25 cfgs=32
+diff ok m=24 n=33 k=25 cfgs=32
+diff ok m=32 n=33 k=25 cfgs=32
+diff ok m=33 n=33 k=25 cfgs=32
+diff ok m=1 n=1 k=25 cfgs=32
+diff ok m=9 n=1 k=25 cfgs=32
+diff ok m=17 n=1 k=25 cfgs=32
+diff ok m=1 n=15 k=25 cfgs=32
+diff ok m=9 n=15 k=25 cfgs=32
+diff ok m=17 n=15 k=25 cfgs=32
+diff ok m=1 n=16 k=25 cfgs=32
+diff ok m=9 n=16 k=25 cfgs=32
+diff ok m=17 n=16 k=25 cfgs=32
+diff ok m=1 n=17 k=25 cfgs=32
+diff ok m=9 n=17 k=25 cfgs=32
+diff ok m=17 n=17 k=25 cfgs=32
+diff ok m=1 n=31 k=25 cfgs=32
+diff ok m=9 n=31 k=25 cfgs=32
+diff ok m=17 n=31 k=25 cfgs=32
+diff ok m=1 n=32 k=25 cfgs=32
+diff ok m=9 n=32 k=25 cfgs=32
+diff ok m=17 n=32 k=25 cfgs=32
+diff ok m=1 n=49 k=25 cfgs=32
+diff ok m=9 n=49 k=25 cfgs=32
+diff ok m=17 n=49 k=25 cfgs=32
+diff ok m=1 n=64 k=25 cfgs=32
+diff ok m=9 n=64 k=25 cfgs=32
+diff ok m=17 n=64 k=25 cfgs=32
+diff ok m=1 n=65 k=25 cfgs=32
+diff ok m=9 n=65 k=25 cfgs=32
+diff ok m=17 n=65 k=25 cfgs=32
+diff ok m=1 n=33 k=1 cfgs=32
+diff ok m=9 n=33 k=1 cfgs=32
+diff ok m=17 n=33 k=1 cfgs=32
+diff ok m=1 n=33 k=7 cfgs=32
+diff ok m=9 n=33 k=7 cfgs=32
+diff ok m=17 n=33 k=7 cfgs=32
+diff ok m=1 n=33 k=8 cfgs=32
+diff ok m=9 n=33 k=8 cfgs=32
+diff ok m=17 n=33 k=8 cfgs=32
+diff ok m=1 n=33 k=9 cfgs=32
+diff ok m=9 n=33 k=9 cfgs=32
+diff ok m=17 n=33 k=9 cfgs=32
+diff ok m=1 n=33 k=15 cfgs=32
+diff ok m=9 n=33 k=15 cfgs=32
+diff ok m=17 n=33 k=15 cfgs=32
+diff ok m=1 n=33 k=16 cfgs=32
+diff ok m=9 n=33 k=16 cfgs=32
+diff ok m=17 n=33 k=16 cfgs=32
+diff ok m=1 n=33 k=17 cfgs=32
+diff ok m=9 n=33 k=17 cfgs=32
+diff ok m=17 n=33 k=17 cfgs=32
+diff ok m=1 n=33 k=24 cfgs=32
+diff ok m=9 n=33 k=24 cfgs=32
+diff ok m=17 n=33 k=24 cfgs=32
+diff ok m=1 n=33 k=32 cfgs=32
+diff ok m=9 n=33 k=32 cfgs=32
+diff ok m=17 n=33 k=32 cfgs=32
+diff ok m=1 n=33 k=33 cfgs=32
+diff ok m=9 n=33 k=33 cfgs=32
+diff ok m=17 n=33 k=33 cfgs=32
+diff ok m=1 n=33 k=64 cfgs=32
+diff ok m=9 n=33 k=64 cfgs=32
+diff ok m=17 n=33 k=64 cfgs=32
+diff ok m=1 n=33 k=65 cfgs=32
+diff ok m=9 n=33 k=65 cfgs=32
+diff ok m=17 n=33 k=65 cfgs=32
+diff ok m=1 n=33 k=127 cfgs=32
+diff ok m=9 n=33 k=127 cfgs=32
+diff ok m=17 n=33 k=127 cfgs=32
+diff ok m=1 n=33 k=128 cfgs=32
+diff ok m=9 n=33 k=128 cfgs=32
+diff ok m=17 n=33 k=128 cfgs=32
+diff ok m=1 n=33 k=129 cfgs=32
+diff ok m=9 n=33 k=129 cfgs=32
+diff ok m=17 n=33 k=129 cfgs=32
+diff ok m=1 n=1 k=1 cfgs=32
+diff ok m=9 n=17 k=9 cfgs=32
+diff ok m=17 n=49 k=127 cfgs=32
+diff ok m=33 n=65 k=129 cfgs=32
+diff ok m=2 n=33 k=1 cfgs=32
+diff ok m=2 n=33 k=7 cfgs=32
+diff ok m=2 n=33 k=8 cfgs=32
+diff ok m=2 n=33 k=9 cfgs=32
+diff ok m=2 n=33 k=15 cfgs=32
+diff ok m=2 n=33 k=16 cfgs=32
+diff ok m=2 n=33 k=17 cfgs=32
+diff ok m=2 n=33 k=24 cfgs=32
+diff ok m=2 n=33 k=32 cfgs=32
+diff ok m=2 n=33 k=33 cfgs=32
+diff ok m=2 n=33 k=64 cfgs=32
+diff ok m=2 n=33 k=65 cfgs=32
+diff ok m=2 n=33 k=127 cfgs=32
+diff ok m=2 n=33 k=128 cfgs=32
+diff ok m=2 n=33 k=129 cfgs=32
+diff ok m=2 n=1 k=72 cfgs=32
+diff ok m=2 n=15 k=72 cfgs=32
+diff ok m=2 n=16 k=72 cfgs=32
+diff ok m=2 n=17 k=72 cfgs=32
+diff ok m=2 n=31 k=72 cfgs=32
+diff ok m=2 n=32 k=72 cfgs=32
+diff ok m=2 n=33 k=72 cfgs=32
+diff ok m=2 n=49 k=72 cfgs=32
+diff ok m=2 n=64 k=72 cfgs=32
+diff ok m=2 n=65 k=72 cfgs=32
+diff ok m=2 n=17 k=1024 cfgs=32
+diff ok m=3 n=33 k=1 cfgs=32
+diff ok m=3 n=33 k=7 cfgs=32
+diff ok m=3 n=33 k=8 cfgs=32
+diff ok m=3 n=33 k=9 cfgs=32
+diff ok m=3 n=33 k=15 cfgs=32
+diff ok m=3 n=33 k=16 cfgs=32
+diff ok m=3 n=33 k=17 cfgs=32
+diff ok m=3 n=33 k=24 cfgs=32
+diff ok m=3 n=33 k=25 cfgs=32
+diff ok m=3 n=33 k=32 cfgs=32
+diff ok m=3 n=33 k=33 cfgs=32
+diff ok m=3 n=33 k=64 cfgs=32
+diff ok m=3 n=33 k=65 cfgs=32
+diff ok m=3 n=33 k=127 cfgs=32
+diff ok m=3 n=33 k=128 cfgs=32
+diff ok m=3 n=33 k=129 cfgs=32
+diff ok m=3 n=1 k=72 cfgs=32
+diff ok m=3 n=15 k=72 cfgs=32
+diff ok m=3 n=16 k=72 cfgs=32
+diff ok m=3 n=17 k=72 cfgs=32
+diff ok m=3 n=31 k=72 cfgs=32
+diff ok m=3 n=32 k=72 cfgs=32
+diff ok m=3 n=33 k=72 cfgs=32
+diff ok m=3 n=49 k=72 cfgs=32
+diff ok m=3 n=64 k=72 cfgs=32
+diff ok m=3 n=65 k=72 cfgs=32
+diff ok m=3 n=17 k=1024 cfgs=32
+diff ok m=4 n=33 k=1 cfgs=32
+diff ok m=4 n=33 k=7 cfgs=32
+diff ok m=4 n=33 k=8 cfgs=32
+diff ok m=4 n=33 k=9 cfgs=32
+diff ok m=4 n=33 k=15 cfgs=32
+diff ok m=4 n=33 k=16 cfgs=32
+diff ok m=4 n=33 k=17 cfgs=32
+diff ok m=4 n=33 k=24 cfgs=32
+diff ok m=4 n=33 k=25 cfgs=32
+diff ok m=4 n=33 k=32 cfgs=32
+diff ok m=4 n=33 k=33 cfgs=32
+diff ok m=4 n=33 k=64 cfgs=32
+diff ok m=4 n=33 k=65 cfgs=32
+diff ok m=4 n=33 k=127 cfgs=32
+diff ok m=4 n=33 k=128 cfgs=32
+diff ok m=4 n=33 k=129 cfgs=32
+diff ok m=4 n=1 k=72 cfgs=32
+diff ok m=4 n=15 k=72 cfgs=32
+diff ok m=4 n=16 k=72 cfgs=32
+diff ok m=4 n=17 k=72 cfgs=32
+diff ok m=4 n=31 k=72 cfgs=32
+diff ok m=4 n=32 k=72 cfgs=32
+diff ok m=4 n=33 k=72 cfgs=32
+diff ok m=4 n=49 k=72 cfgs=32
+diff ok m=4 n=64 k=72 cfgs=32
+diff ok m=4 n=65 k=72 cfgs=32
+diff ok m=4 n=17 k=1024 cfgs=32
+diff ok m=5 n=33 k=1 cfgs=32
+diff ok m=5 n=33 k=7 cfgs=32
+diff ok m=5 n=33 k=8 cfgs=32
+diff ok m=5 n=33 k=9 cfgs=32
+diff ok m=5 n=33 k=15 cfgs=32
+diff ok m=5 n=33 k=16 cfgs=32
+diff ok m=5 n=33 k=17 cfgs=32
+diff ok m=5 n=33 k=24 cfgs=32
+diff ok m=5 n=33 k=25 cfgs=32
+diff ok m=5 n=33 k=32 cfgs=32
+diff ok m=5 n=33 k=33 cfgs=32
+diff ok m=5 n=33 k=64 cfgs=32
+diff ok m=5 n=33 k=65 cfgs=32
+diff ok m=5 n=33 k=127 cfgs=32
+diff ok m=5 n=33 k=128 cfgs=32
+diff ok m=5 n=33 k=129 cfgs=32
+diff ok m=5 n=1 k=72 cfgs=32
+diff ok m=5 n=15 k=72 cfgs=32
+diff ok m=5 n=16 k=72 cfgs=32
+diff ok m=5 n=17 k=72 cfgs=32
+diff ok m=5 n=31 k=72 cfgs=32
+diff ok m=5 n=32 k=72 cfgs=32
+diff ok m=5 n=33 k=72 cfgs=32
+diff ok m=5 n=49 k=72 cfgs=32
+diff ok m=5 n=64 k=72 cfgs=32
+diff ok m=5 n=65 k=72 cfgs=32
+diff ok m=5 n=17 k=1024 cfgs=32
+diff ok m=10 n=33 k=1 cfgs=32
+diff ok m=10 n=33 k=7 cfgs=32
+diff ok m=10 n=33 k=8 cfgs=32
+diff ok m=10 n=33 k=9 cfgs=32
+diff ok m=10 n=33 k=15 cfgs=32
+diff ok m=10 n=33 k=16 cfgs=32
+diff ok m=10 n=33 k=17 cfgs=32
+diff ok m=10 n=33 k=24 cfgs=32
+diff ok m=10 n=33 k=25 cfgs=32
+diff ok m=10 n=33 k=32 cfgs=32
+diff ok m=10 n=33 k=33 cfgs=32
+diff ok m=10 n=33 k=64 cfgs=32
+diff ok m=10 n=33 k=65 cfgs=32
+diff ok m=10 n=33 k=127 cfgs=32
+diff ok m=10 n=33 k=128 cfgs=32
+diff ok m=10 n=33 k=129 cfgs=32
+diff ok m=10 n=1 k=72 cfgs=32
+diff ok m=10 n=15 k=72 cfgs=32
+diff ok m=10 n=16 k=72 cfgs=32
+diff ok m=10 n=17 k=72 cfgs=32
+diff ok m=10 n=31 k=72 cfgs=32
+diff ok m=10 n=32 k=72 cfgs=32
+diff ok m=10 n=33 k=72 cfgs=32
+diff ok m=10 n=49 k=72 cfgs=32
+diff ok m=10 n=64 k=72 cfgs=32
+diff ok m=10 n=65 k=72 cfgs=32
+diff ok m=10 n=17 k=1024 cfgs=32
+diff ok m=11 n=33 k=1 cfgs=32
+diff ok m=11 n=33 k=7 cfgs=32
+diff ok m=11 n=33 k=8 cfgs=32
+diff ok m=11 n=33 k=9 cfgs=32
+diff ok m=11 n=33 k=15 cfgs=32
+diff ok m=11 n=33 k=16 cfgs=32
+diff ok m=11 n=33 k=17 cfgs=32
+diff ok m=11 n=33 k=24 cfgs=32
+diff ok m=11 n=33 k=25 cfgs=32
+diff ok m=11 n=33 k=32 cfgs=32
+diff ok m=11 n=33 k=33 cfgs=32
+diff ok m=11 n=33 k=64 cfgs=32
+diff ok m=11 n=33 k=65 cfgs=32
+diff ok m=11 n=33 k=127 cfgs=32
+diff ok m=11 n=33 k=128 cfgs=32
+diff ok m=11 n=33 k=129 cfgs=32
+diff ok m=11 n=1 k=72 cfgs=32
+diff ok m=11 n=15 k=72 cfgs=32
+diff ok m=11 n=16 k=72 cfgs=32
+diff ok m=11 n=17 k=72 cfgs=32
+diff ok m=11 n=31 k=72 cfgs=32
+diff ok m=11 n=32 k=72 cfgs=32
+diff ok m=11 n=33 k=72 cfgs=32
+diff ok m=11 n=49 k=72 cfgs=32
+diff ok m=11 n=64 k=72 cfgs=32
+diff ok m=11 n=65 k=72 cfgs=32
+diff ok m=11 n=17 k=1024 cfgs=32
+diff ok m=12 n=33 k=1 cfgs=32
+diff ok m=12 n=33 k=7 cfgs=32
+diff ok m=12 n=33 k=8 cfgs=32
+diff ok m=12 n=33 k=9 cfgs=32
+diff ok m=12 n=33 k=15 cfgs=32
+diff ok m=12 n=33 k=16 cfgs=32
+diff ok m=12 n=33 k=17 cfgs=32
+diff ok m=12 n=33 k=24 cfgs=32
+diff ok m=12 n=33 k=25 cfgs=32
+diff ok m=12 n=33 k=32 cfgs=32
+diff ok m=12 n=33 k=33 cfgs=32
+diff ok m=12 n=33 k=64 cfgs=32
+diff ok m=12 n=33 k=65 cfgs=32
+diff ok m=12 n=33 k=127 cfgs=32
+diff ok m=12 n=33 k=128 cfgs=32
+diff ok m=12 n=33 k=129 cfgs=32
+diff ok m=12 n=1 k=72 cfgs=32
+diff ok m=12 n=15 k=72 cfgs=32
+diff ok m=12 n=16 k=72 cfgs=32
+diff ok m=12 n=17 k=72 cfgs=32
+diff ok m=12 n=31 k=72 cfgs=32
+diff ok m=12 n=32 k=72 cfgs=32
+diff ok m=12 n=33 k=72 cfgs=32
+diff ok m=12 n=49 k=72 cfgs=32
+diff ok m=12 n=64 k=72 cfgs=32
+diff ok m=12 n=65 k=72 cfgs=32
+diff ok m=12 n=17 k=1024 cfgs=32
+diff ok m=13 n=33 k=1 cfgs=32
+diff ok m=13 n=33 k=7 cfgs=32
+diff ok m=13 n=33 k=8 cfgs=32
+diff ok m=13 n=33 k=9 cfgs=32
+diff ok m=13 n=33 k=15 cfgs=32
+diff ok m=13 n=33 k=16 cfgs=32
+diff ok m=13 n=33 k=17 cfgs=32
+diff ok m=13 n=33 k=24 cfgs=32
+diff ok m=13 n=33 k=25 cfgs=32
+diff ok m=13 n=33 k=32 cfgs=32
+diff ok m=13 n=33 k=33 cfgs=32
+diff ok m=13 n=33 k=64 cfgs=32
+diff ok m=13 n=33 k=65 cfgs=32
+diff ok m=13 n=33 k=127 cfgs=32
+diff ok m=13 n=33 k=128 cfgs=32
+diff ok m=13 n=33 k=129 cfgs=32
+diff ok m=13 n=1 k=72 cfgs=32
+diff ok m=13 n=15 k=72 cfgs=32
+diff ok m=13 n=16 k=72 cfgs=32
+diff ok m=13 n=17 k=72 cfgs=32
+diff ok m=13 n=31 k=72 cfgs=32
+diff ok m=13 n=32 k=72 cfgs=32
+diff ok m=13 n=33 k=72 cfgs=32
+diff ok m=13 n=49 k=72 cfgs=32
+diff ok m=13 n=64 k=72 cfgs=32
+diff ok m=13 n=65 k=72 cfgs=32
+diff ok m=13 n=17 k=1024 cfgs=32
+diff seed=0x5eedc0de2026 shapes=302 configs=9664
+complete

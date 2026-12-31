@@ -1,0 +1,42 @@
+2026年 12月 31日 星期四 06:22:25 UTC
+4cde1b1996138da68319a3256275b3236d1cb796906e50eed2d7ace10cd993c8  vit/vit_b_16.q.onnx
+e735c219dce1aaf44c12670adb90ce559ae0292432314a7cad9253a54e9191e8  /data/opt/spacemit-ort-2.1.0-a4/spacemit-ort.riscv64.2.1.0-a4/lib/libonnxruntime_ep_spacemit.so
+6bcfe4b576065790a91a5e501431041200c5709d3aaa9ee805dd8f0da3533738  /data/opt/spine-runtime-0.7.6/spine-runtime.riscv64.0.7.6/lib/libspert.so.1
+SPACEMIT_EP_IMPL_BACKEND|default SPACEMIT_EP_INTRA_THREAD_NUM|4 SPACEMIT_EP_INTER_THREAD_NUM|1
+[0;93m2026-12-31 14:22:28.059525269 [W:onnxruntime:onnx_test_runner, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:22:28.083119542 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:22:28.083171955 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+Execution provider: SpacemiTExecutionProvider
+Load Test Case: int8 in /data/opt/modelzoo/classification/vit_b_16/int8
+result:
+	Models: 1
+	Total test cases: 2
+		Succeeded: 2
+		Not implemented: 0
+		Failed: 0
+	Model errors: 0
+	Completed runs: 2
+	Unchecked outputs: 0
+c8c4c9d8bdc2d2d47005c85c52638e995465557541a8e0666604091cd7e4c16b  trace4_20261231_142228.json
+BEGIN 4
+see trace4.json.gz
+END
+SPACEMIT_EP_IMPL_BACKEND|default SPACEMIT_EP_INTRA_THREAD_NUM|8 SPACEMIT_EP_INTER_THREAD_NUM|1
+[0;93m2026-12-31 14:22:29.596470664 [W:onnxruntime:onnx_test_runner, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:22:29.620095602 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:22:29.620161432 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+Execution provider: SpacemiTExecutionProvider
+Load Test Case: int8 in /data/opt/modelzoo/classification/vit_b_16/int8
+result:
+	Models: 1
+	Total test cases: 2
+		Succeeded: 2
+		Not implemented: 0
+		Failed: 0
+	Model errors: 0
+	Completed runs: 2
+	Unchecked outputs: 0
+8b90f0fe941c20661c3b19be8a7dc4fcce9902596a94f40f9c98fb055214e2b3  trace8_20261231_142229.json
+BEGIN 8
+see trace8.json.gz
+END

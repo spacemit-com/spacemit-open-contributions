@@ -1,0 +1,308 @@
+2026年 12月 31日 星期四 06:16:00 UTC
+4cde1b1996138da68319a3256275b3236d1cb796906e50eed2d7ace10cd993c8  vit/vit_b_16.q.onnx
+e735c219dce1aaf44c12670adb90ce559ae0292432314a7cad9253a54e9191e8  /data/opt/spacemit-ort-2.1.0-a4/spacemit-ort.riscv64.2.1.0-a4/lib/libonnxruntime_ep_spacemit.so
+6bcfe4b576065790a91a5e501431041200c5709d3aaa9ee805dd8f0da3533738  /data/opt/spine-runtime-0.7.6/spine-runtime.riscv64.0.7.6/lib/libspert.so.1
+SPACEMIT_EP_IMPL_BACKEND|default SPACEMIT_EP_INTRA_THREAD_NUM|8 SPACEMIT_EP_INTER_THREAD_NUM|1
+[0;93m2026-12-31 14:16:03.007788951 [W:onnxruntime:onnx_test_runner, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:16:03.031683693 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:16:03.031737857 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+Execution provider: SpacemiTExecutionProvider
+Load Test Case: int8 in /data/opt/modelzoo/classification/vit_b_16/int8
+result:
+	Models: 1
+	Total test cases: 2
+		Succeeded: 2
+		Not implemented: 0
+		Failed: 0
+	Model errors: 0
+	Completed runs: 2
+	Unchecked outputs: 0
+[0;93m2026-12-31 14:16:04.514651443 [W:onnxruntime:Default, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:16:04.654379391 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:16:04.654436304 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+[Plugin EP] EP Device [Index: 1, Name: SpacemiTExecutionProvider] has been added to session.
+Session creation time cost: 1.12948 s
+First inference time cost: 22 ms
+Total inference time cost: 0.378524 s
+Total inference requests: 20
+Average inference time cost total: 18.926208 ms
+Total inference run time: 0.378666 s
+Number of inferences per second: 52.817 
+Avg CPU usage: 111 %
+Peak working set size: 249503744 bytes
+Avg CPU usage:111
+Peak working set size:249503744
+Runs:20
+Min Latency: 0.0183242 s
+Max Latency: 0.0197334 s
+P50 Latency: 0.0187705 s
+P90 Latency: 0.0196721 s
+P95 Latency: 0.0197334 s
+P99 Latency: 0.0197334 s
+P999 Latency: 0.0197334 s
+SPACEMIT_EP_IMPL_BACKEND|default SPACEMIT_EP_INTRA_THREAD_NUM|4 SPACEMIT_EP_INTER_THREAD_NUM|1
+[0;93m2026-12-31 14:16:06.432025814 [W:onnxruntime:onnx_test_runner, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:16:06.455822103 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:16:06.455879017 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+Execution provider: SpacemiTExecutionProvider
+Load Test Case: int8 in /data/opt/modelzoo/classification/vit_b_16/int8
+result:
+	Models: 1
+	Total test cases: 2
+		Succeeded: 2
+		Not implemented: 0
+		Failed: 0
+	Model errors: 0
+	Completed runs: 2
+	Unchecked outputs: 0
+[0;93m2026-12-31 14:16:07.940900954 [W:onnxruntime:Default, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:16:08.086307001 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:16:08.086365539 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+[Plugin EP] EP Device [Index: 1, Name: SpacemiTExecutionProvider] has been added to session.
+Session creation time cost: 1.13719 s
+First inference time cost: 30 ms
+Total inference time cost: 0.554445 s
+Total inference requests: 20
+Average inference time cost total: 27.722225 ms
+Total inference run time: 0.554591 s
+Number of inferences per second: 36.0626 
+Avg CPU usage: 62 %
+Peak working set size: 249872384 bytes
+Avg CPU usage:62
+Peak working set size:249872384
+Runs:20
+Min Latency: 0.0270629 s
+Max Latency: 0.0285673 s
+P50 Latency: 0.0276459 s
+P90 Latency: 0.0285146 s
+P95 Latency: 0.0285673 s
+P99 Latency: 0.0285673 s
+P999 Latency: 0.0285673 s
+SPACEMIT_EP_IMPL_BACKEND|default SPACEMIT_EP_INTRA_THREAD_NUM|4 SPACEMIT_EP_INTER_THREAD_NUM|1
+[0;93m2026-12-31 14:16:10.059068861 [W:onnxruntime:onnx_test_runner, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:16:10.083687938 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:16:10.083744684 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+Execution provider: SpacemiTExecutionProvider
+Load Test Case: int8 in /data/opt/modelzoo/classification/vit_b_16/int8
+result:
+	Models: 1
+	Total test cases: 2
+		Succeeded: 2
+		Not implemented: 0
+		Failed: 0
+	Model errors: 0
+	Completed runs: 2
+	Unchecked outputs: 0
+[0;93m2026-12-31 14:16:11.567871184 [W:onnxruntime:Default, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:16:11.710157616 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:16:11.710217695 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+[Plugin EP] EP Device [Index: 1, Name: SpacemiTExecutionProvider] has been added to session.
+Session creation time cost: 1.15039 s
+First inference time cost: 31 ms
+Total inference time cost: 0.560153 s
+Total inference requests: 20
+Average inference time cost total: 28.007655 ms
+Total inference run time: 0.560297 s
+Number of inferences per second: 35.6954 
+Avg CPU usage: 62 %
+Peak working set size: 249876480 bytes
+Avg CPU usage:62
+Peak working set size:249876480
+Runs:20
+Min Latency: 0.0277083 s
+Max Latency: 0.0286173 s
+P50 Latency: 0.0279811 s
+P90 Latency: 0.0285521 s
+P95 Latency: 0.0286173 s
+P99 Latency: 0.0286173 s
+P999 Latency: 0.0286173 s
+SPACEMIT_EP_IMPL_BACKEND|default SPACEMIT_EP_INTRA_THREAD_NUM|8 SPACEMIT_EP_INTER_THREAD_NUM|1
+[0;93m2026-12-31 14:16:13.685715252 [W:onnxruntime:onnx_test_runner, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:16:13.709478127 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:16:13.709530499 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+Execution provider: SpacemiTExecutionProvider
+Load Test Case: int8 in /data/opt/modelzoo/classification/vit_b_16/int8
+result:
+	Models: 1
+	Total test cases: 2
+		Succeeded: 2
+		Not implemented: 0
+		Failed: 0
+	Model errors: 0
+	Completed runs: 2
+	Unchecked outputs: 0
+[0;93m2026-12-31 14:16:15.194294974 [W:onnxruntime:Default, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:16:15.335836907 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:16:15.335899987 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+[Plugin EP] EP Device [Index: 1, Name: SpacemiTExecutionProvider] has been added to session.
+Session creation time cost: 1.10493 s
+First inference time cost: 21 ms
+Total inference time cost: 0.370021 s
+Total inference requests: 20
+Average inference time cost total: 18.501043 ms
+Total inference run time: 0.370149 s
+Number of inferences per second: 54.0323 
+Avg CPU usage: 112 %
+Peak working set size: 249344000 bytes
+Avg CPU usage:112
+Peak working set size:249344000
+Runs:20
+Min Latency: 0.0178592 s
+Max Latency: 0.0192554 s
+P50 Latency: 0.0184291 s
+P90 Latency: 0.0191661 s
+P95 Latency: 0.0192554 s
+P99 Latency: 0.0192554 s
+P999 Latency: 0.0192554 s
+SPACEMIT_EP_IMPL_BACKEND|default SPACEMIT_EP_INTRA_THREAD_NUM|8 SPACEMIT_EP_INTER_THREAD_NUM|1
+[0;93m2026-12-31 14:16:17.012326088 [W:onnxruntime:onnx_test_runner, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:16:17.036191041 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:16:17.036249496 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+Execution provider: SpacemiTExecutionProvider
+Load Test Case: int8 in /data/opt/modelzoo/classification/vit_b_16/int8
+result:
+	Models: 1
+	Total test cases: 2
+		Succeeded: 2
+		Not implemented: 0
+		Failed: 0
+	Model errors: 0
+	Completed runs: 2
+	Unchecked outputs: 0
+[0;93m2026-12-31 14:16:18.520170738 [W:onnxruntime:Default, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:16:18.660491157 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:16:18.660552778 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+[Plugin EP] EP Device [Index: 1, Name: SpacemiTExecutionProvider] has been added to session.
+Session creation time cost: 1.12213 s
+First inference time cost: 22 ms
+Total inference time cost: 0.374671 s
+Total inference requests: 20
+Average inference time cost total: 18.733570 ms
+Total inference run time: 0.374806 s
+Number of inferences per second: 53.3609 
+Avg CPU usage: 113 %
+Peak working set size: 249450496 bytes
+Avg CPU usage:113
+Peak working set size:249450496
+Runs:20
+Min Latency: 0.0181283 s
+Max Latency: 0.0195963 s
+P50 Latency: 0.0186267 s
+P90 Latency: 0.0194453 s
+P95 Latency: 0.0195963 s
+P99 Latency: 0.0195963 s
+P999 Latency: 0.0195963 s
+SPACEMIT_EP_IMPL_BACKEND|default SPACEMIT_EP_INTRA_THREAD_NUM|4 SPACEMIT_EP_INTER_THREAD_NUM|1
+[0;93m2026-12-31 14:16:20.438892591 [W:onnxruntime:onnx_test_runner, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:16:20.462447812 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:16:20.462503767 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+Execution provider: SpacemiTExecutionProvider
+Load Test Case: int8 in /data/opt/modelzoo/classification/vit_b_16/int8
+result:
+	Models: 1
+	Total test cases: 2
+		Succeeded: 2
+		Not implemented: 0
+		Failed: 0
+	Model errors: 0
+	Completed runs: 2
+	Unchecked outputs: 0
+[0;93m2026-12-31 14:16:21.947660491 [W:onnxruntime:Default, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:16:22.087953705 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:16:22.088012368 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+[Plugin EP] EP Device [Index: 1, Name: SpacemiTExecutionProvider] has been added to session.
+Session creation time cost: 1.12129 s
+First inference time cost: 30 ms
+Total inference time cost: 0.561056 s
+Total inference requests: 20
+Average inference time cost total: 28.052824 ms
+Total inference run time: 0.561192 s
+Number of inferences per second: 35.6384 
+Avg CPU usage: 61 %
+Peak working set size: 249860096 bytes
+Avg CPU usage:61
+Peak working set size:249860096
+Runs:20
+Min Latency: 0.0275247 s
+Max Latency: 0.0289093 s
+P50 Latency: 0.0279604 s
+P90 Latency: 0.0286731 s
+P95 Latency: 0.0289093 s
+P99 Latency: 0.0289093 s
+P999 Latency: 0.0289093 s
+SPACEMIT_EP_IMPL_BACKEND|default SPACEMIT_EP_INTRA_THREAD_NUM|4 SPACEMIT_EP_INTER_THREAD_NUM|1
+[0;93m2026-12-31 14:16:23.967690677 [W:onnxruntime:onnx_test_runner, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:16:23.991733161 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:16:23.991784867 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+Execution provider: SpacemiTExecutionProvider
+Load Test Case: int8 in /data/opt/modelzoo/classification/vit_b_16/int8
+result:
+	Models: 1
+	Total test cases: 2
+		Succeeded: 2
+		Not implemented: 0
+		Failed: 0
+	Model errors: 0
+	Completed runs: 2
+	Unchecked outputs: 0
+[0;93m2026-12-31 14:16:25.474217672 [W:onnxruntime:Default, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:16:25.615848395 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:16:25.615909350 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+[Plugin EP] EP Device [Index: 1, Name: SpacemiTExecutionProvider] has been added to session.
+Session creation time cost: 1.12979 s
+First inference time cost: 30 ms
+Total inference time cost: 0.552531 s
+Total inference requests: 20
+Average inference time cost total: 27.626542 ms
+Total inference run time: 0.552666 s
+Number of inferences per second: 36.1882 
+Avg CPU usage: 62 %
+Peak working set size: 249839616 bytes
+Avg CPU usage:62
+Peak working set size:249839616
+Runs:20
+Min Latency: 0.0271935 s
+Max Latency: 0.0283372 s
+P50 Latency: 0.0275782 s
+P90 Latency: 0.0281709 s
+P95 Latency: 0.0283372 s
+P99 Latency: 0.0283372 s
+P999 Latency: 0.0283372 s
+SPACEMIT_EP_IMPL_BACKEND|default SPACEMIT_EP_INTRA_THREAD_NUM|8 SPACEMIT_EP_INTER_THREAD_NUM|1
+[0;93m2026-12-31 14:16:27.592349955 [W:onnxruntime:onnx_test_runner, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:16:27.616156536 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:16:27.616212867 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+Execution provider: SpacemiTExecutionProvider
+Load Test Case: int8 in /data/opt/modelzoo/classification/vit_b_16/int8
+result:
+	Models: 1
+	Total test cases: 2
+		Succeeded: 2
+		Not implemented: 0
+		Failed: 0
+	Model errors: 0
+	Completed runs: 2
+	Unchecked outputs: 0
+[0;93m2026-12-31 14:16:29.100764939 [W:onnxruntime:Default, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:16:29.240281407 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:16:29.240338612 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+[Plugin EP] EP Device [Index: 1, Name: SpacemiTExecutionProvider] has been added to session.
+Session creation time cost: 1.10587 s
+First inference time cost: 22 ms
+Total inference time cost: 0.371737 s
+Total inference requests: 20
+Average inference time cost total: 18.586872 ms
+Total inference run time: 0.371871 s
+Number of inferences per second: 53.7821 
+Avg CPU usage: 109 %
+Peak working set size: 249618432 bytes
+Avg CPU usage:109
+Peak working set size:249618432
+Runs:20
+Min Latency: 0.0183008 s
+Max Latency: 0.0192023 s
+P50 Latency: 0.0185292 s
+P90 Latency: 0.0191922 s
+P95 Latency: 0.0192023 s
+P99 Latency: 0.0192023 s
+P999 Latency: 0.0192023 s

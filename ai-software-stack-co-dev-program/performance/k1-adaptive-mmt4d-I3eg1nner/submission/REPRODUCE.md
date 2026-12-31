@@ -109,6 +109,8 @@ AUDIT PASSED
 | 打包列 | `lhs_us` / `rhs_us`：独立朴素拷贝（8 字节 `memcpy`），不计分配；RHS 每组 (N,K) 打包一次并共享；不计入 `base_us` / `opt_us` |
 | 汇总 | 全 76 形状等权几何平均；`M≤4` 的 16 形状等权几何平均 |
 
+V72 与 V7 的正式驱动 `.text` 逐字节一致（`../results/v72-text.sha256`），因此上文 V7 的实测数字即 V72 的机器码；V72 另有注释、局部标签与扩展单测，不影响机器码。
+
 ## 7. 证据清单
 
 | 内容 | 文件 |
@@ -119,6 +121,8 @@ AUDIT PASSED
 | 官方单测日志 | `../results/K1_R{1,2}-test-cmake-v7-20261231T010620Z.txt` |
 | 跨日批结论（另一形状集 54 形状） | 在项目根目录运行 `python3 scripts/armstate.py tail results/K1_R1-pair-v7-fresh-v0-*.txt`；按需替换为 `mixed`、`non` 或 `K1_R2` |
 | 补丁 | `../patches/v7.patch`（正式实测）、`../patches/v72.patch`（拟合入） |
+| K3 X100 补验（单独列示，不混入双 K1 汇总） | `../notes/k3.md`、`../results/v72-formal.md`、`../results/v72-formal.csv`、`../results/K3_X100-pair-v72-formal-v0-*.txt`；复算 `../scripts/k3-report.py`，重跑 `../scripts/k3-verify.sh`；证据包 `k3-x100-supplement.zip` |
+| K3 A100 专项与配置对照 | `../notes/a100.md`、`../a100/README.md`、`../a100/round2.md`；证据包 `k3-a100-spert.zip`、`k3-a100-rsi.zip` |
 
 `../results/repeat-*` 系列与 V8 等其他候选不在本稿口径内。
 

@@ -1,59 +1,76 @@
-# 在 K1 上适配 MiDaS v2.1 Small 4:3 单目深度，复现 Resize 坐标偏移
+# K1 上的 MiDaS Small 双分辨率适配与 Resize 回归测试
 
-**作者与分工**　@RickSanchezC5163（个人投稿），负责模型转换、板端实验和输出复核。脚本与记录整理使用了 AI 辅助。模型来自 [MiDaS v2.1 发布页](https://github.com/isl-org/MiDaS/releases/tag/v2_1)，未重新训练。
+640×480 相机采集室内画面时，直接拉伸成正方形会改变物体比例，中心裁切又会丢失两侧视野。我们将 [MiDaS v2.1 Small](https://github.com/isl-org/MiDaS/releases/tag/v2_1) 的固定 256×256 输入改为 256×192 和 384×288。在 MUSE Pi Pro 上用 SpacemiT-EP 与 CPU 后备运行，保留 4:3 全画面，输出单目相对深度。没有重新训练或修改学习权重。
 
-**设备与环境**　MUSE Pi Pro / SpacemiT K1，Bianbu 2.3.3，Python 3.12.3，NumPy 1.26.4，OpenCV 4.6.0，ONNX Runtime 1.24.0+spacemit.a3，spacemit_ort。参考机为 macOS ARM64，ORT CPU 1.19.2，ONNX 1.17.0。本次 CPU 复核使用 NumPy 2.3.5、OpenCV 4.10.0。
+**评审快速核对**　运行 `python3 check_records.py` 即可用标准库复算逐帧计时、核对采样值和模型摘要。安装下文三个 Python 包后，`python3 resize_guard.py --micro` 可以在不下载权重的情况下复现采样偏差。
+
+- **适配效果**　3 张实拍图 × 2 档分辨率。对每组直接复用板端输入的 FP32 字节，K1 原始输出与桌面 ORT CPU 参考的相对 L2 最大为 **5.42×10⁻⁷**。[逐图样本与 18 次前向记录](records/frames.json)
+- **容易漏掉的转换细节**　同样的 6 组输入，在桌面 CPU 上只省略 5 处 Resize 坐标属性，模型仍通过 ONNX 检查，输出相对 L2 变化 **11.11%–19.34%**。这是图转换实验，不能归因于 SpacemiT-EP。
+- **板端开销**　独立视频流测试中，前向计算占采集至 Qt 绘制事件平均时延的 **84.82% / 90.37%**。本文按模型适配投稿，未测同板 ORT CPU 单独运行的加速比。
+
+**作者与分工**　@RickSanchezC5163 个人投稿，负责转换、板端实验和复核。脚本及记录整理使用 AI 辅助。
+
+**设备与环境**　MUSE Pi Pro / SpacemiT K1-X，Bianbu 2.3.3。12 月 19 日视频流环境为 Python 3.12.3、NumPy 1.26.4、OpenCV 4.6.0、ONNX Runtime 1.24.0+spacemit.a3、spacemit_ort。12 月 20 日固定输入实验单独记录，见下文。桌面复核为 macOS ARM64、ORT CPU 1.19.2、ONNX 1.17.0、NumPy 2.3.5，重做图像缩放时使用 OpenCV 4.10.0。
 
 ## 本次贡献
 
-640×480 相机需要保持 4:3 视野。原模型为固定输入、opset 10，修改分辨率和算子版本时，仅通过模型检查仍可能得到不同的深度边界。这里提供两档可重建的 ONNX 图、K1 实测记录和一项可单独复现的坐标回归测试。没有证据表明所有版本的 EP 都无法运行原模型。
+[转换脚本](convert.py) 校验源文件 SHA-256，更新输入输出尺寸，清除过时的中间形状标注，保存每个尺寸的 opset 10 参考图。升级至 opset 11 时，将 48 个 Clip 的上下限和 5 个 Pad 的填充参数转为显式输入。5 个线性 Resize 补齐 ROI，显式设置 `coordinate_transformation_mode="asymmetric"`。两档生成文件均与 K1 记录中的模型摘要一致。本文解决固定输入与相机比例不匹配、转换后采样语义改变这两个问题，未断言原模型在所有 EP 版本上无法运行。
 
-[转换脚本](convert.py) 分别设置 256×192 和 384×288 的输入输出，移除旧的中间形状标注。升级至 opset 11 时把 48 个 Clip 的上下限、5 个 Pad 的填充参数改成显式输入。5 个 Resize 保留线性插值，补齐 ROI，显式设置 `asymmetric`。相同尺寸下保留 opset 10 图作参考。没有改学习权重。
+### 最小复现与定位
 
-**为什么需要回归测试？** 只移除这 5 处坐标属性、让 opset 11 使用默认规则后，图依然能通过检查。下表是桌面 CPU 实际比较默认规则与显式规则的相对 L2 差异。该对照隔离图转换的影响，不将差异归因于 EP。
+将 `[[0,1],[2,3]]` 线性放大到 4×4。在输出坐标 (1,1)，本机 ORT 的 opset 10 和显式 `asymmetric` 都得到 **1.50**，省略该属性的 opset 11 得到 **0.75**。按 [ONNX Resize 11 规范](https://onnx.ai/onnx/operators/onnx__Resize.html#resize-11)，2 倍放大时 `asymmetric` 取源坐标 0.5，默认 `half_pixel` 取 0.25。两个轴的采样点一起移动。脚本对显式规则与原图的全输出逐元素检查，绝对容差 1e-6。
 
-| 输入 | 规则网格 | 固定随机输入 |
-|---|---:|---:|
-| 256×192 | 2.831% | 3.823% |
-| 384×288 | 5.712% | 7.493% |
+完整模型用两种公开输入复现。下表每行只移除指定位置的坐标属性，其他属性和权重保持不变。全图相对 L2 的分母为显式规则输出的 L2 范数。两档、两种输入下，单点改动影响最大的都是解码器的第一处 `Resize_227`。五处同时改动的结果单独计算，各行不能相加。[完整数值](records/resize.json)
 
-## 复现方法
+| 省略位置 | 256 网格 | 256 随机 | 384 网格 | 384 随机 |
+|---|---:|---:|---:|---:|
+| Resize_227 | 1.668% | 1.915% | 3.199% | 3.629% |
+| Resize_240 | 0.831% | 0.909% | 1.445% | 2.081% |
+| Resize_253 | 0.410% | 0.572% | 0.670% | 1.039% |
+| Resize_266 | 0.764% | 0.853% | 0.739% | 0.790% |
+| Resize_269 | 0.657% | 0.773% | 0.636% | 0.621% |
+| 全部五处 | **2.831%** | **3.823%** | **5.712%** | **7.493%** |
 
-在本目录下操作。主机准备 Python 3.12 环境，原始 [model-small.onnx](https://github.com/isl-org/MiDaS/releases/download/v2_1/model-small.onnx) 由脚本检查 SHA-256。只检查已提交的板端日志时执行 `python3 check_records.py` 即可。
-
-```sh
-python3 -m pip install numpy==2.3.5 onnx==1.17.0 onnxruntime==1.19.2
-curl -fL https://github.com/isl-org/MiDaS/releases/download/v2_1/model-small.onnx -o model-small.onnx
-python3 convert.py
-python3 verify.py
-python3 resize_guard.py
-```
-
-将 `verify.py` 和两份 `midas-*-ep.onnx` 复制到已装 SpacemiT 版 ORT、spacemit_ort 和 NumPy 的 K1 同一目录。保留板端厂商运行时。用下列命令对公开可生成的图案先做 CPU 与 EP 输出检查，再做独立前向计时。
-
-```sh
-taskset -c 0-3 python3 verify.py --ep --count 10 > k1-recheck.json
-```
-
-[复核脚本](verify.py) 生成周期网格及固定种子 20261230 的随机张量。检查形状、有限数、非平坦输出和相对 L2。EP 模式以 1% 作为复测停止线，随后预热 4 次，保留每次毫秒值。这是便于复测的门槛。现场测量为独立视频流，未将新图案标为板端已测。
+两个尺寸上的网格和固定随机输入共四例，显式规则与同尺寸 opset 10 参考在桌面 CPU 上的最大绝对差均为 0。见 [compare.json](records/compare.json) 的 `opset10_vs_11`。该规则用于复现本模型原有的采样方式，其他模型应先对照原图，避免盲目替换坐标规则。
 
 ## 实测结果
 
-2026-12-19 实体 K1 运行两档 SpacemiT-EP，允许 CPU 处理未覆盖节点。线程配置为 intra 4、inter 1，EP intra 4，开屏，各预热 4 次。两套会话均检查提供者列表，并禁用会话初始化后的自动回退。未采逐算子 profile，不能推断全部节点均由 EP 执行。
+### 固定输入复核 · 2026-12-20 板端记录，2027-01-01 补做桌面对照
 
-| 尺寸 | 原始计时 | 不同帧数 / 窗口 | 前向中位数 | 新结果每秒 | 留存末帧对参考相对 L2 |
+H65 USB 相机拍摄 3 张不同的 640×480 图像。离线预处理记录为 OpenCV 5.1.0 和 NumPy 2.0.2。BGR uint8 经 INTER_CUBIC 缩放，转 RGB、NCHW、FP32，除以 255。每个分辨率只做一次预处理。直接读取归档输入，避免不同 OpenCV 版本重新缩放带来的变化。两个分辨率使用相同的三张源图。
+
+下表的中心点坐标为 (W/2,H/2)，从零开始。全图相对 L2 统一按 `‖待比输出 − CPU 参考‖₂ / ‖CPU 参考‖₂` 计算。第三至五列比较实测 K1 与正确转换的桌面 CPU 图，最后一列在桌面上比较两种图。原始输出没有归一化，没有距离真值，只检验数值一致性。
+
+| 尺寸 | 帧 | CPU 参考中心 | K1 中心 | 全图相对 L2 | CPU 省略五处时的相对 L2 |
+|---|---:|---:|---:|---:|---:|
+| 256×192 | 0 | 490.751831 | 490.751892 | 4.35e-7 | 11.11% |
+| 256×192 | 1 | 740.990234 | 740.989502 | 5.42e-7 | 18.68% |
+| 256×192 | 2 | 221.862534 | 221.862900 | 3.08e-7 | 19.34% |
+| 384×288 | 0 | 573.560852 | 573.560913 | 4.83e-7 | 11.25% |
+| 384×288 | 1 | 571.613831 | 571.613647 | 3.91e-7 | 13.40% |
+| 384×288 | 2 | 262.425446 | 262.425415 | 3.39e-7 | 13.83% |
+
+- K1 采用 SpacemiT-EP 加 CPU 后备，ORT intra 4、inter 1，EP intra 4。实验笔记记录 performance 调速、保留 RGB 界面、暂停原深度进程。这两份日志未独立保存 ORT 版本及绑核信息。
+- 先用第 0 帧预热一次，再按 0、1、2 顺序跑三轮，只保留第一轮输出。`session.run` 到输出 reshape 的 9 次耗时中位数分别为 **878.66 ms** 和 **1807.00 ms**，不含读图、预处理、着色和绘制。每档有 3 个不同输入，重复计时不增加样本数。
+- [记录](records/frames.json) 包含两档模型、输入、输出的 SHA-256、逐次耗时、18 组成对采样值和全图差异统计。已与归档汇总表交叉核对。原始照片、可还原画面的张量和权重不公开。可用公开图案重做转换实验，或用自己的三张图复跑板端流程。
+
+### 独立视频流 · 2026-12-19
+
+两档分别开屏运行，各预热 4 次，ORT intra 4、inter 1，EP intra 4。两套会话均检查提供者列表，禁用会话初始化后的自动回退，允许 CPU 执行未覆盖的节点。未采逐算子 profile，不能推断全部节点均由 EP 执行。
+
+| 尺寸 | 原始计时与日志 | 不同帧数 / 窗口 | 前向中位数 | 新结果每秒 | 留存末帧对参考相对 L2 |
 |---|---|---:|---:|---:|---:|
-| 256×192 | [CSV](records/256x192.csv) · [环境及校验](records/256x192.json) | 16 / 12.571 s | 754.67 ms | 1.273 | 4.15e-7 |
-| 384×288 | [CSV](records/384x288.csv) · [环境及校验](records/384x288.json) | 8 / 13.502 s | 1644.03 ms | 0.592 | 2.14e-4 |
+| 256×192 | [前向](records/256x192.csv) · [绘制](records/paint-256x192.csv) · [环境](records/256x192.json) | 16 / 12.571 s | 754.67 ms | 1.273 | 4.15e-7 |
+| 384×288 | [前向](records/384x288.csv) · [绘制](records/paint-384x288.csv) · [环境](records/384x288.json) | 8 / 13.502 s | 1644.03 ms | 0.592 | 2.14e-4 |
 
-- 原始相机帧按 OpenCV 三次插值缩放，BGR 转 RGB、NCHW FP32、除以 255。前向测量仅包围 `session.run` 及取出单通道输出。窗口速率按已完成独立帧数除以整段耗时，包含等帧与后处理。预热和加载不计。两段输入不同，不计算两档加速比。
-- 原转换记录在同尺寸 opset 10 与 11 间按 CPU 参考比较实拍、两份随机和全零输入，各档四例的最大绝对差均为零。两档模型哈希与板端记录逐一对应。
-- 12 月 30 日新增 [Resize 负对照](records/resize.json)、[参考输出复核](records/compare.json) 和[日志复算](check_records.py)。在同一张留存图上按以上步骤重新预处理，用桌面 ORT CPU 计算参考，与该档末帧的 K1 原始浮点预测比较。相对 L2 为差值范数除以参考范数。不同版本的缩放实现也可能贡献误差。每档只留了一对，约束限于这两个样例，不代表真实距离精度。
-- 记录去除了本机路径与会话标识。室内图像和权重不随报告上传。可用脚本中的公开输入复现转换行为及负对照。自备成对记录时，可用 `python3 verify.py --pairs DIR` 读取各 `DIR/mi-WxH/` 下的 source.png、prediction.npy 和含 sha256、backend 字段的 report.json，需安装 OpenCV。
+前向仅计 `session.run` 和取出单通道输出。新结果率按独立源帧数除以窗口时长，包含等帧和后处理。两段输入不同，不计算两档加速比。按相机帧序号关联 Qt 绘制，两个窗口的最后一帧分别在结束后 52.48、53.60 ms 才绘制。下表只统计窗口内完成绘制的帧，各段为同一批帧的平均毫秒数，终点为 Qt 绘制事件，未测屏幕物理出光时间。
 
-## 同一输入的成对输出
+| 尺寸 | 帧数 | 采集至前向 | 前向 | 前向结束至发布 | 发布至绘制 | 总均值 | 前向占比 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 256×192 | 15 | 61.86 | 756.17 | 17.16 | 56.31 | 891.49 | 84.82% |
+| 384×288 | 7 | 88.00 | 1633.28 | 26.13 | 59.96 | 1807.38 | 90.37% |
 
-每个分辨率使用对应实测留存的同一张末帧。下表取原始预测图对角线上四分之一、中心、四分之三处，坐标从左上角的零开始。数值为未归一化的模型输出，不能直接读作米。CPU 侧对同一源图重做预处理。完整精度的采样值、源图与输出文件摘要、全图误差见 [compare.json](records/compare.json) 的 archived 字段。
+以下保留 12 月 30 日对视频流末帧的复核。每个尺寸使用该段末帧在桌面重新做 OpenCV 三次插值缩放，跨版本预处理也可能影响差异。两段各保留一对，单列报告，不与固定输入实验合并。[采样值与全图统计](records/compare.json) 见 `archived`。
 
 | 输入 | 坐标 (x, y) | ORT CPU 参考 | K1 实测 | 绝对差 |
 |---|---|---:|---:|---:|
@@ -63,3 +80,42 @@ taskset -c 0-3 python3 verify.py --ep --count 10 > k1-recheck.json
 | 384×288 | (96, 72) | 202.006348 | 202.055878 | 0.049530 |
 | 384×288 | (192, 144) | 586.898682 | 586.868591 | 0.030090 |
 | 384×288 | (288, 216) | 621.053650 | 621.072815 | 0.019165 |
+
+## 复现方法
+
+### 1. 在作品目录核对记录及转换
+
+使用 Python 3.12。[日志脚本](check_records.py) 无第三方依赖，检查帧序、采样点、计时、跨文件摘要一致性。全图误差需要原始数组，单靠摘要无法重算。
+
+```sh
+python3 check_records.py
+python3 -m pip install numpy==2.3.5 onnx==1.17.0 onnxruntime==1.19.2
+python3 resize_guard.py --micro
+curl -fL https://github.com/isl-org/MiDaS/releases/download/v2_1/model-small.onnx -o model-small.onnx
+python3 convert.py
+python3 verify.py
+python3 resize_guard.py --sweep
+```
+
+[负对照脚本](resize_guard.py) 在临时目录生成变体，每次从正确模型开始。`--sweep` 输出 20 个单节点结果和 4 个全部省略结果。`verify.py` 在有 `ref-WxH.onnx` 时同时检查原始 opset。自备视频末帧可加 `--pairs DIR`，读取各 `DIR/mi-WxH/` 下的 source.png、prediction.npy 和含 sha256、backend 的 report.json，另需 OpenCV。
+
+### 2. 在 K1 上先检查输出，再做同板复测
+
+保留板端厂商 ORT、spacemit_ort 与 NumPy。复制 `verify.py`、`audit_frames.py` 和两份 `midas-*-ep.onnx` 到 K1 同一目录。配置可参考 [SpacemiT-EP 快速入门](https://github.com/spacemit-com/spacemit-ep/blob/main/doc/quick_start.md)。
+
+```sh
+taskset -c 0-3 python3 verify.py --ep --count 10 --profile > k1-recheck.json
+```
+
+[复测脚本](verify.py) 对每档先检查网格与固定种子 20261230 的随机输入。核对形状、有限值、非平坦输出和相对 L2，超过 1% 停止该档测速。此门槛只用于复测。两会话各预热 4 次，关闭 ORT intra 线程空转，每轮交替先测 CPU 或先测 EP，保留 `cpu_forward_ms`、`forward_ms`、各自中位数和两者之比。`--profile` 在计时之外另建会话，只汇总带 provider 的节点事件次数。未识别出 EP 事件时报告 `unknown`。次数无法直接换算算子覆盖率。该流程为补充复测工具，上述历史实测没有使用这组计时或 profile。
+
+### 3. 用自己的照片复测三帧
+
+[固定输入脚本](audit_frames.py) 接受三张不同的 640×480 彩色照片，需要板端 OpenCV。先在 K1 上执行第一条命令，创建新的目录。将整个目录私下复制到桌面模型所在目录，在桌面执行第二条。目录含可还原照片的数据，请勿提交。
+
+```sh
+taskset -c 0-3 python3 audit_frames.py private-run --capture a.png b.png c.png
+python3 audit_frames.py private-run > my-audit.json
+```
+
+本轮新增了最小图、逐节点对照、三帧复核和采集至绘制时延拆解。使用留存的板端数据，在桌面重新转换并核对部署图、重算 CPU 参考。新增复测命令未作为新的板端成绩。

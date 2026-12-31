@@ -9,12 +9,24 @@
         "grid": {
           "input_sha256": "9304a845292ed4b5129ee736c87a0ad3a0030fa05be46033cc47d8e45d26f964",
           "cpu_min": 378.603759765625,
-          "cpu_max": 592.9122924804688
+          "cpu_max": 592.9122924804688,
+          "opset10_vs_11": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0,
+            "corr": 1.0
+          }
         },
         "random": {
           "input_sha256": "fbd4d0db1c886404044c400be0fd1d42efe276d3ec7a8a1de997980277362a35",
           "cpu_min": 595.0527954101562,
-          "cpu_max": 1306.5186767578125
+          "cpu_max": 1306.5186767578125,
+          "opset10_vs_11": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0,
+            "corr": 1.0
+          }
         }
       },
       "archived": {
@@ -57,12 +69,24 @@
         "grid": {
           "input_sha256": "e5cc03cd83db6af230c7e5b6b2117901ba49d24c9f3e76a562f042b45c9e2ca8",
           "cpu_min": 161.69371032714844,
-          "cpu_max": 673.6354370117188
+          "cpu_max": 673.6354370117188,
+          "opset10_vs_11": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0,
+            "corr": 1.0
+          }
         },
         "random": {
           "input_sha256": "96c0df4dcb84edb64f78db957ac4be0a4db079e29110e63bc3e9b7bb5761df9c",
           "cpu_min": 35.963417053222656,
-          "cpu_max": 895.8275146484375
+          "cpu_max": 895.8275146484375,
+          "opset10_vs_11": {
+            "mae": 0.0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0,
+            "corr": 1.0
+          }
         }
       },
       "archived": {

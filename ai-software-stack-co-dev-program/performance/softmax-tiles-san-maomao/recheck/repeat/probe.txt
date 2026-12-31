@@ -1,0 +1,120 @@
+{
+  "model": "SpacemiT K3 BS01DCMA",
+  "machine": "riscv64",
+  "kernel": "6.18.3-generic",
+  "python": "3.14.4",
+  "system": {
+    "os": "Bianbu 4.0.5",
+    "gcc": "gcc (Bianbu 15.2.0-16ubuntu1bb5) 15.2.0",
+    "gxx": "g++ (Bianbu 15.2.0-16ubuntu1bb5) 15.2.0",
+    "libc": [
+      "glibc",
+      "2.43"
+    ],
+    "clock_ns": 1.0
+  },
+  "available_GiB": 100.61,
+  "ai_thread_control": true,
+  "allowed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "packages": {
+    "torch": null,
+    "triton": "3.6.0+spacemit.b0",
+    "numpy": "2.5.3",
+    "pybind11": null,
+    "sympy": "1.14.0",
+    "PyYAML": "6.0.3"
+  },
+  "cpus": {
+    "0": {
+      "processor": "0",
+      "uarch": "spacemit,x100",
+      "marchid": "0x8000000058000002",
+      "mvendorid": "0x710",
+      "model name": "Spacemit(R) X100",
+      "cpu_capacity": "1024",
+      "cpufreq/cpuinfo_max_freq": "2200000",
+      "cpufreq/scaling_governor": "userspace"
+    },
+    "1": {
+      "processor": "1",
+      "uarch": "spacemit,x100",
+      "marchid": "0x8000000058000002",
+      "mvendorid": "0x710",
+      "model name": "Spacemit(R) X100",
+      "cpu_capacity": "1024",
+      "cpufreq/cpuinfo_max_freq": "2200000",
+      "cpufreq/scaling_governor": "userspace"
+    },
+    "2": {
+      "processor": "2",
+      "uarch": "spacemit,x100",
+      "marchid": "0x8000000058000002",
+      "mvendorid": "0x710",
+      "model name": "Spacemit(R) X100",
+      "cpu_capacity": "1024",
+      "cpufreq/cpuinfo_max_freq": "2200000",
+      "cpufreq/scaling_governor": "userspace"
+    },
+    "3": {
+      "processor": "3",
+      "uarch": "spacemit,x100",
+      "marchid": "0x8000000058000002",
+      "mvendorid": "0x710",
+      "model name": "Spacemit(R) X100",
+      "cpu_capacity": "1024",
+      "cpufreq/cpuinfo_max_freq": "2200000",
+      "cpufreq/scaling_governor": "userspace"
+    },
+    "4": {
+      "processor": "4",
+      "uarch": "spacemit,x100",
+      "marchid": "0x8000000058000002",
+      "mvendorid": "0x710",
+      "model name": "Spacemit(R) X100",
+      "cpu_capacity": "1024",
+      "cpufreq/cpuinfo_max_freq": "2200000",
+      "cpufreq/scaling_governor": "userspace"
+    },
+    "5": {
+      "processor": "5",
+      "uarch": "spacemit,x100",
+      "marchid": "0x8000000058000002",
+      "mvendorid": "0x710",
+      "model name": "Spacemit(R) X100",
+      "cpu_capacity": "1024",
+      "cpufreq/cpuinfo_max_freq": "2200000",
+      "cpufreq/scaling_governor": "userspace"
+    },
+    "6": {
+      "processor": "6",
+      "uarch": "spacemit,x100",
+      "marchid": "0x8000000058000002",
+      "mvendorid": "0x710",
+      "model name": "Spacemit(R) X100",
+      "cpu_capacity": "1024",
+      "cpufreq/cpuinfo_max_freq": "2200000",
+      "cpufreq/scaling_governor": "userspace"
+    },
+    "7": {
+      "processor": "7",
+      "uarch": "spacemit,x100",
+      "marchid": "0x8000000058000002",
+      "mvendorid": "0x710",
+      "model name": "Spacemit(R) X100",
+      "cpu_capacity": "1024",
+      "cpufreq/cpuinfo_max_freq": "2200000",
+      "cpufreq/scaling_governor": "userspace"
+    }
+  }
+}
+Driver ready: CPUDriver {'cpu_arch': 'spacemit-a100', 'current_arch_id': '0xA064', 'num_cores': '8', 'num_of_stream_threads': '4'}
+Target: AICPUTarget(backend='cpu', arch='spacemit-a100', warp_size=0, core=8, ai_core=4, arch_id='0xA064', num_threads=4, force_vector_interleave=2)

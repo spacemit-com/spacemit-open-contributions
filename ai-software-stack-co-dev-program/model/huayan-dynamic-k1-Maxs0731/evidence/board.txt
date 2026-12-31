@@ -1,0 +1,37 @@
+Batch 1 and 2, matching system and binary identifiers
+6.6.63 riscv64
+PRETTY_NAME="Bianbu 2.3.5"
+glibc 2.39
+g++ (Bianbu 13.2.0-23ubuntu4bb4) 13.2.0
+Python 3.12.3
+espeak-ng-data:riscv64	1.51+dfsg-12build1
+libespeak-ng1:riscv64	1.51+dfsg-12build1
+1600000
+performance
+0-7
+spacemit k1-x MUSE-Pi-Pro board
+d30b143fac66d821a1285aa013295adf5cd129d3cc11d70334e51c7b20662c37  zh_CN-huayan-x_low.onnx
+2a3d85db5d1ea14d90eeccd227b6d70fca4bb8f108de900359dcda1abadc51e9  diagnostic.onnx
+e735c219dce1aaf44c12670adb90ce559ae0292432314a7cad9253a54e9191e8  libonnxruntime_ep_spacemit.so
+6bcfe4b576065790a91a5e501431041200c5709d3aaa9ee805dd8f0da3533738  libspert.so.1
+009c20db1c7f758d9e075231e306c462741dca44ebbb3e0bd96adf1f58d4f353  libonnxruntime.so.1
+{
+    "manifest_version": 3,
+    "name": "spacemit-ort",
+    "version": "2.1.0-a4",
+    "description": "SpacemiT ORT riscv64 release package (with ONNX Runtime)",
+    "arch": "riscv64",
+    "bundle_ort": true,
+    "package": "spacemit-ort.riscv64.2.1.0-a4",
+    "git_commit_id": "e301236847dc295742ab40d93578ca3b41ab3d9a"
+}
+{
+  "manifest_version": 3,
+  "name": "spine-runtime",
+  "version": "0.7.6",
+  "description": "Spine Runtime riscv64 release package",
+  "arch": "riscv64",
+  "build_type": "Release",
+  "package": "spine-runtime.riscv64.0.7.6",
+  "git_commit_id": "1358ded2e561f88d8943e6fdfcb3fbca700f209f"
+}

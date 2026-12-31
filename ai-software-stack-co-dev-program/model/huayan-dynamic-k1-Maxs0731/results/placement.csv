@@ -1,0 +1,13 @@
+batch,mode,step,case_id,ep_events,cpu_events
+1,ep,0,A,77,803
+1,ep,1,B,77,803
+1,ep,2,A,77,803
+1,fixed,0,A,77,803
+1,fixed,1,B,77,803
+1,fixed,2,A,77,803
+2,ep,0,A,77,803
+2,ep,1,B,77,803
+2,ep,2,A,77,803
+2,fixed,0,A,77,803
+2,fixed,1,B,77,803
+2,fixed,2,A,77,803

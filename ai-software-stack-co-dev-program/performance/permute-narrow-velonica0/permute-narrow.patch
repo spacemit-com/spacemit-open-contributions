@@ -1,0 +1,570 @@
+diff --git a/src/ime2/spe_permute.cc b/src/ime2/spe_permute.cc
+index 6868fcc..62df770 100644
+--- a/src/ime2/spe_permute.cc
++++ b/src/ime2/spe_permute.cc
+@@ -6,6 +6,17 @@
+ #include "spe_permute_inner_kernel.h"
+ #include <iostream>
+ 
++namespace mlir::speir::spekernel::rvv {
++
++// Defined in src/rvv/spe_permute.cc.
++template <size_t element_bytes>
++void spe_permute_long_vlen(MEMREF_ARGDEF_STRIDEN_CXX(uint8_t, in, 2),
++                           MEMREF_ARGDEF_STRIDEN_CXX(uint8_t, out, 2),
++                           STATIC_RANGE_ARGS(in_size, 2),
++                           void * cache_buffer);
++
++}  // namespace mlir::speir::spekernel::rvv
++
+ namespace mlir::speir::spekernel::ime2 {
+ 
+ template <>
+@@ -54,7 +65,7 @@ void spe_permute<1>(MEMREF_ARGDEF_STRIDEN_CXX(uint8_t, in, 2),
+         _spe_permute_x8_m128n16_ime2(in_ptr, out_ptr);
+         return;
+     }
+-    rvv::spe_permute<1>(in, in_offset, in_stride, out, out_offset, out_stride, in_size, cache_buffer);
++    rvv::spe_permute_long_vlen<1>(in, in_offset, in_stride, out, out_offset, out_stride, in_size, cache_buffer);
+ }
+ 
+ template <>
+@@ -82,7 +93,7 @@ void spe_permute<2>(MEMREF_ARGDEF_STRIDEN_CXX(uint8_t, in, 2),
+         }
+         return;
+     }
+-    rvv::spe_permute<2>(in, in_offset, in_stride, out, out_offset, out_stride, in_size, cache_buffer);
++    rvv::spe_permute_long_vlen<2>(in, in_offset, in_stride, out, out_offset, out_stride, in_size, cache_buffer);
+ }
+ 
+ template <>
+@@ -116,7 +127,8 @@ void spe_permute<4>(MEMREF_ARGDEF_STRIDEN_CXX(uint8_t, in, 2),
+         _spe_permute_x32_m32n16_ime2(in_ptr, out_ptr, out_stride[0]);
+         return;
+     }
+-    if (in_size[0] == 16 && in_stride[0] == (in_size[1] * in_stride[1]) &&
++    // With fewer than 8 columns the RVV fallback is faster.
++    if (in_size[0] == 16 && in_size[1] > 7 && in_stride[0] == (in_size[1] * in_stride[1]) &&
+         out_stride[0] == (int64_t) (in_size[0] * sizeof(int32_t))) {
+         auto * in_ptr  = reinterpret_cast<uint8_t *>(in) + in_offset;
+         auto * out_ptr = reinterpret_cast<uint8_t *>(out) + out_offset;
+@@ -124,7 +136,7 @@ void spe_permute<4>(MEMREF_ARGDEF_STRIDEN_CXX(uint8_t, in, 2),
+         _spe_permute_x32_m16_ime2(in_ptr, out_ptr, in_size[1], in_stride[0]);
+         return;
+     }
+-    rvv::spe_permute<4>(in, in_offset, in_stride, out, out_offset, out_stride, in_size, cache_buffer);
++    rvv::spe_permute_long_vlen<4>(in, in_offset, in_stride, out, out_offset, out_stride, in_size, cache_buffer);
+ }
+ 
+ spe_permute_function_def get_spe_permute_function(const uint64_t march, const size_t element_bytes) {
+diff --git a/src/rvv/inner-kernel/spe_permute_narrow_inner_kernel.h b/src/rvv/inner-kernel/spe_permute_narrow_inner_kernel.h
+new file mode 100644
+index 0000000..817ace7
+--- /dev/null
++++ b/src/rvv/inner-kernel/spe_permute_narrow_inner_kernel.h
+@@ -0,0 +1,291 @@
++// SPDX-FileCopyrightText: Copyright (c) 2025 SpacemiT. All rights reserved.
++// SPDX-License-Identifier: MIT
++
++#pragma once
++
++#include "spe_kernel_helper.h"
++
++#include <riscv_vector.h>
++
++#include <algorithm>
++#include <array>
++
++namespace mlir::speir::spekernel::rvv {
++
++// Narrow inputs (few columns, many rows, e.g. HWC -> CHW with C = 3).
++//
++// _spe_permute_x* vectorizes along the columns, so its vector length is capped by in_size_1 and a
++// 3-column input runs with vl = 3. The helpers below vectorize along the rows instead: a segment load
++// splits up to four columns into registers, and each one is written to its output row by a unit-stride store.
++#define SPE_PERMUTE_STORE(BITS, NF, I)                                                            \
++    __riscv_vse##BITS##_v_u##BITS##m1(reinterpret_cast<uint##BITS##_t *>(dst + (I) * out_stride), \
++                                      __riscv_vget_v_u##BITS##m1x##NF##_u##BITS##m1(v, I), vl)
++
++#define SPE_PERMUTE_LOAD(BITS, NF)                                                                         \
++    const vuint##BITS##m1x##NF##_t v = packed ? __riscv_vlseg##NF##e##BITS##_v_u##BITS##m1x##NF(src, vl) : \
++                                                __riscv_vlsseg##NF##e##BITS##_v_u##BITS##m1x##NF(src, in_stride, vl)
++
++#define SPE_PERMUTE_NARROW(BITS)                                                                                   \
++    SPINE_FORCE_INLINE void _spe_permute_narrow(uint##BITS##_t, const uint8_t * in, int64_t rows, int64_t cols,    \
++                                                int64_t in_stride, uint8_t * out, int64_t out_stride) {            \
++        constexpr int64_t elem_bytes = sizeof(uint##BITS##_t);                                                     \
++        for (int64_t n = 0; n < cols; n += 4) {                                                                    \
++            const int64_t nf     = std::min<int64_t>(cols - n, 4);                                                 \
++            const bool    packed = in_stride == nf * elem_bytes;                                                   \
++            size_t        vl     = 0;                                                                              \
++            for (int64_t m = 0; m < rows; m += vl) {                                                               \
++                const auto * src = reinterpret_cast<const uint##BITS##_t *>(in + m * in_stride + n * elem_bytes);  \
++                uint8_t *    dst = out + n * out_stride + m * elem_bytes;                                          \
++                vl               = __riscv_vsetvl_e##BITS##m1(rows - m);                                           \
++                if (nf == 4) {                                                                                     \
++                    SPE_PERMUTE_LOAD(BITS, 4);                                                                     \
++                    SPE_PERMUTE_STORE(BITS, 4, 0);                                                                 \
++                    SPE_PERMUTE_STORE(BITS, 4, 1);                                                                 \
++                    SPE_PERMUTE_STORE(BITS, 4, 2);                                                                 \
++                    SPE_PERMUTE_STORE(BITS, 4, 3);                                                                 \
++                } else if (nf == 3) {                                                                              \
++                    SPE_PERMUTE_LOAD(BITS, 3);                                                                     \
++                    SPE_PERMUTE_STORE(BITS, 3, 0);                                                                 \
++                    SPE_PERMUTE_STORE(BITS, 3, 1);                                                                 \
++                    SPE_PERMUTE_STORE(BITS, 3, 2);                                                                 \
++                } else if (nf == 2) {                                                                              \
++                    SPE_PERMUTE_LOAD(BITS, 2);                                                                     \
++                    SPE_PERMUTE_STORE(BITS, 2, 0);                                                                 \
++                    SPE_PERMUTE_STORE(BITS, 2, 1);                                                                 \
++                } else {                                                                                           \
++                    __riscv_vse##BITS##_v_u##BITS##m1(reinterpret_cast<uint##BITS##_t *>(dst),                     \
++                                                      __riscv_vlse##BITS##_v_u##BITS##m1(src, in_stride, vl), vl); \
++                }                                                                                                  \
++            }                                                                                                      \
++        }                                                                                                          \
++    }
++
++SPE_PERMUTE_NARROW(8)
++SPE_PERMUTE_NARROW(16)
++SPE_PERMUTE_NARROW(32)
++SPE_PERMUTE_NARROW(64)
++
++#undef SPE_PERMUTE_NARROW
++#undef SPE_PERMUTE_LOAD
++#undef SPE_PERMUTE_STORE
++
++// Packed inputs (in_stride == cols * element size). Segment loads are slow on A100, so these load the
++// interleaved columns with plain unit-stride loads and separate them inside registers.
++
++// 1 column: the transpose is a copy.
++SPINE_FORCE_INLINE void _spe_permute_packed_1(const uint8_t * in, int64_t bytes, uint8_t * out) {
++    for (int64_t i = 0; i < bytes;) {
++        const size_t vl = __riscv_vsetvl_e8m8(bytes - i);
++        __riscv_vse8_v_u8m8(out + i, __riscv_vle8_v_u8m8(in + i, vl), vl);
++        i += vl;
++    }
++}
++
++// 2 and 4 columns: read pairs of elements as one element of twice the width, narrow out each half.
++#define SPE_PERMUTE_PACKED_2_4(BITS, WIDE)                                                                             \
++    SPINE_FORCE_INLINE void _spe_permute_packed_2(const uint##BITS##_t * in, int64_t rows, uint8_t * out,              \
++                                                  int64_t out_stride) {                                                \
++        auto * out0 = reinterpret_cast<uint##BITS##_t *>(out);                                                         \
++        auto * out1 = reinterpret_cast<uint##BITS##_t *>(out + out_stride);                                            \
++        for (int64_t m = 0; m < rows;) {                                                                               \
++            const size_t vl = __riscv_vsetvl_e##BITS##m1(rows - m);                                                    \
++            const auto   v =                                                                                           \
++                __riscv_vreinterpret_v_u##BITS##m2_u##WIDE##m2(__riscv_vle##BITS##_v_u##BITS##m2(in + 2 * m, 2 * vl)); \
++            __riscv_vse##BITS##_v_u##BITS##m1(out0 + m, __riscv_vnsrl_wx_u##BITS##m1(v, 0, vl), vl);                   \
++            __riscv_vse##BITS##_v_u##BITS##m1(out1 + m, __riscv_vnsrl_wx_u##BITS##m1(v, BITS, vl), vl);                \
++            m += vl;                                                                                                   \
++        }                                                                                                              \
++    }                                                                                                                  \
++                                                                                                                       \
++    SPINE_FORCE_INLINE void _spe_permute_packed_4(const uint##BITS##_t * in, int64_t rows, uint8_t * out,              \
++                                                  int64_t out_stride) {                                                \
++        auto * out0 = reinterpret_cast<uint##BITS##_t *>(out);                                                         \
++        auto * out1 = reinterpret_cast<uint##BITS##_t *>(out + out_stride);                                            \
++        auto * out2 = reinterpret_cast<uint##BITS##_t *>(out + 2 * out_stride);                                        \
++        auto * out3 = reinterpret_cast<uint##BITS##_t *>(out + 3 * out_stride);                                        \
++        for (int64_t m = 0; m < rows;) {                                                                               \
++            const size_t vl = __riscv_vsetvl_e##BITS##m1(rows - m);                                                    \
++            const auto   v =                                                                                           \
++                __riscv_vreinterpret_v_u##BITS##m4_u##WIDE##m4(__riscv_vle##BITS##_v_u##BITS##m4(in + 4 * m, 4 * vl)); \
++            const auto v02 =                                                                                           \
++                __riscv_vreinterpret_v_u##BITS##m2_u##WIDE##m2(__riscv_vnsrl_wx_u##BITS##m2(v, 0, 2 * vl));            \
++            const auto v13 =                                                                                           \
++                __riscv_vreinterpret_v_u##BITS##m2_u##WIDE##m2(__riscv_vnsrl_wx_u##BITS##m2(v, BITS, 2 * vl));         \
++            __riscv_vse##BITS##_v_u##BITS##m1(out0 + m, __riscv_vnsrl_wx_u##BITS##m1(v02, 0, vl), vl);                 \
++            __riscv_vse##BITS##_v_u##BITS##m1(out1 + m, __riscv_vnsrl_wx_u##BITS##m1(v13, 0, vl), vl);                 \
++            __riscv_vse##BITS##_v_u##BITS##m1(out2 + m, __riscv_vnsrl_wx_u##BITS##m1(v02, BITS, vl), vl);              \
++            __riscv_vse##BITS##_v_u##BITS##m1(out3 + m, __riscv_vnsrl_wx_u##BITS##m1(v13, BITS, vl), vl);              \
++            m += vl;                                                                                                   \
++        }                                                                                                              \
++    }
++
++SPE_PERMUTE_PACKED_2_4(8, 16)
++SPE_PERMUTE_PACKED_2_4(16, 32)
++SPE_PERMUTE_PACKED_2_4(32, 64)
++
++#undef SPE_PERMUTE_PACKED_2_4
++
++// Bit q is set when q % 3 == 0, 1 or 2, reading from byte offset 0, 1 or 2.
++inline constexpr int64_t kSpePermuteMod3MaxVl = 512;
++inline constexpr auto    kSpePermuteMod3Mask  = [] {
++    std::array<uint8_t, kSpePermuteMod3MaxVl / 8 + 2> mask{};
++    for (size_t i = 0; i < mask.size(); ++i) {
++        mask[i] = i % 3 == 0 ? 0x49 : (i % 3 == 1 ? 0x92 : 0x24);
++    }
++    return mask;
++}();
++
++// 3 columns: three registers hold vl rows. As vl is a power of two, 3 * i + j (mod vl) visits every lane
++// once, so column j can be merged from the three registers first and then put in order by a single gather.
++// Rows that do not fill a register are copied by scalar code.
++#define SPE_PERMUTE_PACKED_3(BITS)                                                                                 \
++    SPINE_FORCE_INLINE void _spe_permute_packed_3(const uint##BITS##_t * in, int64_t rows, uint8_t * out,          \
++                                                  int64_t out_stride) {                                            \
++        auto *        out0 = reinterpret_cast<uint##BITS##_t *>(out);                                              \
++        auto *        out1 = reinterpret_cast<uint##BITS##_t *>(out + out_stride);                                 \
++        auto *        out2 = reinterpret_cast<uint##BITS##_t *>(out + 2 * out_stride);                             \
++        const int64_t vl   = std::min<int64_t>(__riscv_vsetvlmax_e##BITS##m1(), kSpePermuteMod3MaxVl);             \
++        int64_t       m    = 0;                                                                                    \
++        if (rows >= vl) {                                                                                          \
++            const auto    id   = __riscv_vid_v_u##BITS##m1(vl);                                                    \
++            const auto    id3  = __riscv_vmul_vx_u##BITS##m1(id, 3, vl);                                           \
++            const auto    idx0 = __riscv_vand_vx_u##BITS##m1(id3, vl - 1, vl);                                     \
++            const auto    idx1 = __riscv_vand_vx_u##BITS##m1(__riscv_vadd_vx_u##BITS##m1(id3, 1, vl), vl - 1, vl); \
++            const auto    idx2 = __riscv_vand_vx_u##BITS##m1(__riscv_vadd_vx_u##BITS##m1(id3, 2, vl), vl - 1, vl); \
++            /* Column j is in register k at lanes q with (q + k * vl) % 3 == j. */                                 \
++            const int64_t r    = vl % 3;                                                                           \
++            const auto    b0   = __riscv_vlm_v_b##BITS(kSpePermuteMod3Mask.data() + (3 - r) % 3, vl);              \
++            const auto    b1   = __riscv_vlm_v_b##BITS(kSpePermuteMod3Mask.data() + (4 - r) % 3, vl);              \
++            const auto    b2   = __riscv_vlm_v_b##BITS(kSpePermuteMod3Mask.data() + (5 - r) % 3, vl);              \
++            const auto &  c0   = r == 1 ? b2 : b1;                                                                 \
++            const auto &  c1   = r == 1 ? b0 : b2;                                                                 \
++            const auto &  c2   = r == 1 ? b1 : b0;                                                                 \
++            for (; m + vl <= rows; m += vl) {                                                                      \
++                const auto a = __riscv_vle##BITS##_v_u##BITS##m1(in + 3 * m, vl);                                  \
++                const auto b = __riscv_vle##BITS##_v_u##BITS##m1(in + 3 * m + vl, vl);                             \
++                const auto c = __riscv_vle##BITS##_v_u##BITS##m1(in + 3 * m + 2 * vl, vl);                         \
++                const auto v0 =                                                                                    \
++                    __riscv_vmerge_vvm_u##BITS##m1(__riscv_vmerge_vvm_u##BITS##m1(a, b, b0, vl), c, c0, vl);       \
++                const auto v1 =                                                                                    \
++                    __riscv_vmerge_vvm_u##BITS##m1(__riscv_vmerge_vvm_u##BITS##m1(a, b, b1, vl), c, c1, vl);       \
++                const auto v2 =                                                                                    \
++                    __riscv_vmerge_vvm_u##BITS##m1(__riscv_vmerge_vvm_u##BITS##m1(a, b, b2, vl), c, c2, vl);       \
++                __riscv_vse##BITS##_v_u##BITS##m1(out0 + m, __riscv_vrgather_vv_u##BITS##m1(v0, idx0, vl), vl);    \
++                __riscv_vse##BITS##_v_u##BITS##m1(out1 + m, __riscv_vrgather_vv_u##BITS##m1(v1, idx1, vl), vl);    \
++                __riscv_vse##BITS##_v_u##BITS##m1(out2 + m, __riscv_vrgather_vv_u##BITS##m1(v2, idx2, vl), vl);    \
++            }                                                                                                      \
++        }                                                                                                          \
++        for (; m < rows; ++m) {                                                                                    \
++            out0[m] = in[3 * m];                                                                                   \
++            out1[m] = in[3 * m + 1];                                                                               \
++            out2[m] = in[3 * m + 2];                                                                               \
++        }                                                                                                          \
++    }
++
++SPE_PERMUTE_PACKED_3(16)
++SPE_PERMUTE_PACKED_3(32)
++SPE_PERMUTE_PACKED_3(64)
++
++#undef SPE_PERMUTE_PACKED_3
++
++// Fewer than 8 rows: too little work to pay for vector start-up. Inlined, because a call costs as much as the copy.
++template <typename T>
++SPINE_FORCE_INLINE void _spe_permute_scalar(const uint8_t * in,
++                                            int64_t         rows,
++                                            int64_t         cols,
++                                            int64_t         in_stride,
++                                            uint8_t *       out,
++                                            int64_t         out_stride) {
++    for (int64_t m = 0; m < rows; ++m) {
++        const auto * src = reinterpret_cast<const T *>(in + m * in_stride);
++        for (int64_t n = 0; n < cols; ++n) {
++            reinterpret_cast<T *>(out + n * out_stride)[m] = src[n];
++        }
++    }
++}
++
++// The kernels below are kept out of line so that their stack frames do not slow down the other shapes.
++#define SPE_PERMUTE_NOINLINE __attribute__((noinline))
++
++template <typename T>
++SPE_PERMUTE_NOINLINE void _spe_permute_segment(const uint8_t * in,
++                                               int64_t         rows,
++                                               int64_t         cols,
++                                               int64_t         in_stride,
++                                               uint8_t *       out,
++                                               int64_t         out_stride) {
++    _spe_permute_narrow(T{}, in, rows, cols, in_stride, out, out_stride);
++}
++
++template <typename T>
++SPE_PERMUTE_NOINLINE void _spe_permute_packed(const uint8_t * in,
++                                              int64_t         rows,
++                                              int64_t         cols,
++                                              int64_t,
++                                              uint8_t * out,
++                                              int64_t   out_stride) {
++    const auto * src = reinterpret_cast<const T *>(in);
++    if (cols == 1) {
++        _spe_permute_packed_1(in, rows * int64_t(sizeof(T)), out);
++        return;
++    }
++    if constexpr (sizeof(T) > 1) {
++        if (cols == 3) {
++            _spe_permute_packed_3(src, rows, out, out_stride);
++            return;
++        }
++    }
++    if constexpr (sizeof(T) < 8) {
++        if (cols == 2) {
++            _spe_permute_packed_2(src, rows, out, out_stride);
++        } else {
++            _spe_permute_packed_4(src, rows, out, out_stride);
++        }
++    }
++}
++
++// Transposes inputs with up to 16 columns, or returns false to use _spe_permute_x*. The limits were measured on
++// K3 X100 (VLEN 256) and A100 (long_vlen, VLEN 1024), with data in and out of cache.
++template <typename T, bool long_vlen>
++SPINE_FORCE_INLINE bool _spe_permute_few_cols(const uint8_t * in,
++                                              int64_t         rows,
++                                              int64_t         cols,
++                                              int64_t         in_stride,
++                                              uint8_t *       out,
++                                              int64_t         out_stride) {
++    constexpr int64_t bytes        = sizeof(T);
++    constexpr int64_t scalar_cols  = long_vlen ? (bytes == 8 ? 4 : 16) : (bytes <= 2 ? 8 : (bytes == 4 ? 3 : 1));
++    constexpr int64_t segment_cols = bytes == 1 ? 16 : (bytes == 8 ? 3 : 4);
++    if (rows < 8) {
++        if (cols > scalar_cols) {
++            return false;
++        }
++        _spe_permute_scalar<T>(in, rows, cols, in_stride, out, out_stride);
++        return true;
++    }
++    if constexpr (long_vlen) {
++        if (cols <= 4 && in_stride == cols * bytes) {
++            const bool supported = cols == 1 || (cols == 3 ? bytes > 1 : (cols > 0 && bytes < 8));
++            if (supported) {
++                _spe_permute_packed<T>(in, rows, cols, in_stride, out, out_stride);
++                return true;
++            }
++        }
++        if ((bytes == 2 || bytes == 4) && cols > 4 && cols <= 8 && rows <= 256) {
++            _spe_permute_scalar<T>(in, rows, cols, in_stride, out, out_stride);
++            return true;
++        }
++    } else if (cols == 1 && rows >= 64 && in_stride == bytes) {
++        _spe_permute_packed<T>(in, rows, cols, in_stride, out, out_stride);
++        return true;
++    }
++    if (cols > segment_cols || rows < cols) {
++        return false;
++    }
++    _spe_permute_segment<T>(in, rows, cols, in_stride, out, out_stride);
++    return true;
++}
++
++#undef SPE_PERMUTE_NOINLINE
++
++}  // namespace mlir::speir::spekernel::rvv
+diff --git a/src/rvv/spe_permute.cc b/src/rvv/spe_permute.cc
+index 2ab361d..7cb467a 100644
+--- a/src/rvv/spe_permute.cc
++++ b/src/rvv/spe_permute.cc
+@@ -2,11 +2,14 @@
+ // SPDX-License-Identifier: MIT
+ 
+ #include "spe_permute_inner_kernel.h"
++#include "spe_permute_narrow_inner_kernel.h"
++
++#include <type_traits>
+ 
+ namespace mlir::speir::spekernel::rvv {
+ 
+-template <size_t element_bytes>
+-void spe_permute(                                //
++template <size_t element_bytes, bool long_vlen>
++SPINE_FORCE_INLINE void _spe_permute_impl(       //
+     MEMREF_ARGDEF_STRIDEN_CXX(uint8_t, in, 2),   //
+     MEMREF_ARGDEF_STRIDEN_CXX(uint8_t, out, 2),  //
+     STATIC_RANGE_ARGS(in_size, 2),
+@@ -22,6 +25,17 @@ void spe_permute(                                //
+ 
+     auto * in_ptr  = reinterpret_cast<uint8_t *>(in) + in_offset;
+     auto * out_ptr = reinterpret_cast<uint8_t *>(out) + out_offset;
++    if (in_size_1 <= 16) {
++        using elem_t =
++            std::conditional_t<element_bytes == 1, uint8_t,
++                               std::conditional_t<element_bytes == 2, uint16_t,
++                                                  std::conditional_t<element_bytes == 4, uint32_t, uint64_t>>>;
++        if (_spe_permute_few_cols<elem_t, long_vlen>(in_ptr, in_size_0, in_size_1, in_stride_0, out_ptr,
++                                                     out_stride_0)) {
++            return;
++        }
++    }
++
+     if constexpr (sizeof(int8_t) == element_bytes) {
+         _spe_permute_x8(in_ptr, in_size_0, in_size_1, in_stride_0, out_ptr, out_stride_0);
+ 
+@@ -36,16 +50,42 @@ void spe_permute(                                //
+     }
+ }
+ 
++template <size_t element_bytes>
++void spe_permute(MEMREF_ARGDEF_STRIDEN_CXX(uint8_t, in, 2),
++                 MEMREF_ARGDEF_STRIDEN_CXX(uint8_t, out, 2),
++                 STATIC_RANGE_ARGS(in_size, 2),
++                 void * cache_buffer) {
++    _spe_permute_impl<element_bytes, false>(in, in_offset, in_stride, out, out_offset, out_stride, in_size,
++                                            cache_buffer);
++}
++
++// For VLEN >= 1024. Also the fallback of the IME2 kernels.
++template <size_t element_bytes>
++void spe_permute_long_vlen(MEMREF_ARGDEF_STRIDEN_CXX(uint8_t, in, 2),
++                           MEMREF_ARGDEF_STRIDEN_CXX(uint8_t, out, 2),
++                           STATIC_RANGE_ARGS(in_size, 2),
++                           void * cache_buffer) {
++    _spe_permute_impl<element_bytes, true>(in, in_offset, in_stride, out, out_offset, out_stride, in_size,
++                                           cache_buffer);
++}
++
+ spe_permute_function_def get_spe_permute_function(const uint64_t march, const size_t element_bytes) {
+     SpineArchInfoDef arch_info;
+     arch_info.value = march;
+     if (arch_info.fields.core_ext_info.fields.rvv & 0xFF) {
+-        static const std::vector<std::tuple<size_t, spe_permute_function_def>> func_table = {
++        static const std::vector<std::tuple<size_t, spe_permute_function_def>> short_vlen_table = {
+             { { 1UL, spe_permute<1UL> },
+              { 2UL, spe_permute<2UL> },
+              { 4UL, spe_permute<4UL> },
+              { 8UL, spe_permute<8UL> } }
+         };
++        static const std::vector<std::tuple<size_t, spe_permute_function_def>> long_vlen_table = {
++            { { 1UL, spe_permute_long_vlen<1UL> },
++             { 2UL, spe_permute_long_vlen<2UL> },
++             { 4UL, spe_permute_long_vlen<4UL> },
++             { 8UL, spe_permute_long_vlen<8UL> } }
++        };
++        const auto & func_table = arch_info.fields.vector_info >= 128 ? long_vlen_table : short_vlen_table;
+         for (const auto & [data_type_bytes, func] : func_table) {
+             if (element_bytes == data_type_bytes) {
+                 return func;
+diff --git a/tests/unit-tests/ime2/test_permute.cc b/tests/unit-tests/ime2/test_permute.cc
+index 7b602de..ec89491 100644
+--- a/tests/unit-tests/ime2/test_permute.cc
++++ b/tests/unit-tests/ime2/test_permute.cc
+@@ -80,7 +80,7 @@ class Ime2PermuteTestX32 : public ::testing::TestWithParam<std::tuple<int64_t, i
+         std::vector<int32_t> out_tensor_values(out_size, sentinel);
+         std::vector<int32_t> ref_tensor_values(out_size, sentinel);
+ 
+-        auto core_info_ime2 = SpineCoreInfo();
++        auto core_info_ime2                                        = SpineCoreInfo();
+         core_info_ime2.arch_info.fields.vector_info                = __riscv_vlenb();
+         core_info_ime2.arch_info.fields.core_ext_info.fields.rvv   = (1 << 0);
+         core_info_ime2.arch_info.fields.core_ext_info.fields.ime   = SPE_ARCH_IME2;
+@@ -112,7 +112,9 @@ std::vector<std::tuple<int64_t, int64_t, int64_t>> ime2_generate_permute_cases_x
+     std::vector<std::tuple<int64_t, int64_t, int64_t>> cases;
+     std::set<int64_t>                                  seen_n;
+     for (auto n : TEST_DATA_COL_RANGE) {
+-        if (seen_n.count(n)) continue;
++        if (seen_n.count(n)) {
++            continue;
++        }
+         seen_n.insert(n);
+         cases.emplace_back(16, n, 256);
+     }
+@@ -132,5 +134,47 @@ INSTANTIATE_TEST_SUITE_P(SPINETEST,
+                          ::testing::ValuesIn(ime2_generate_permute_cases_x32()),
+                          ime2_generate_permute_cases_x32_name);
+ 
++// Most of these shapes fall back to RVV. Padding must stay untouched.
++template <typename data_type> void check_ime2_narrow_permute() {
++    auto core_info                                      = SpineCoreInfo();
++    core_info.arch_info.fields.vector_info              = __riscv_vlenb();
++    core_info.arch_info.fields.core_ext_info.fields.rvv = (1 << 0);
++    core_info.arch_info.fields.core_ext_info.fields.ime = SPE_ARCH_IME2;
++    auto func = get_spe_permute_function(core_info.arch_info.value, sizeof(data_type));
++    ASSERT_NE(func, nullptr);
++
++    constexpr int64_t   bytes    = sizeof(data_type);
++    constexpr data_type sentinel = static_cast<data_type>(0x5A);
++    for (int64_t n = 1; n <= 9; ++n) {
++        for (int64_t m : { 1, 7, 8, 16, 31, 32, 33, 64, 100, 257 }) {
++            for (int64_t pad : { 0, 3 }) {
++                const int64_t          in_cols = n + pad, out_cols = m + pad;
++                auto                   in = generateRandomNumbers<data_type>(m * in_cols);
++                std::vector<data_type> out(n * out_cols + 16, sentinel), ref(out);
++                for (int64_t i = 0; i < m; ++i) {
++                    for (int64_t j = 0; j < n; ++j) {
++                        ref[j * out_cols + i] = in[i * in_cols + j];
++                    }
++                }
++                func(in.data(), 0, { in_cols * bytes, bytes }, out.data(), 0, { out_cols * bytes, bytes }, { m, n },
++                     nullptr);
++                ASSERT_TRUE(out == ref) << "m=" << m << " n=" << n << " pad=" << pad;
++            }
++        }
++    }
++}
++
++TEST(Ime2PermuteNarrow, X8) {
++    check_ime2_narrow_permute<int8_t>();
++}
++
++TEST(Ime2PermuteNarrow, X16) {
++    check_ime2_narrow_permute<int16_t>();
++}
++
++TEST(Ime2PermuteNarrow, X32) {
++    check_ime2_narrow_permute<int32_t>();
++}
++
+ }  // namespace test
+ }  // namespace mlir::speir::spekernel
+diff --git a/tests/unit-tests/rvv/test_permute.cc b/tests/unit-tests/rvv/test_permute.cc
+index 75e8129..06d3397 100644
+--- a/tests/unit-tests/rvv/test_permute.cc
++++ b/tests/unit-tests/rvv/test_permute.cc
+@@ -74,5 +74,54 @@ REGISTER_RVV_PERMUTE_TEST(F16, _spe_fp16_)
+ REGISTER_RVV_PERMUTE_TEST(F32, float)
+ REGISTER_RVV_PERMUTE_TEST(I64, int64_t)
+ 
++// Few columns, many rows (e.g. HWC -> CHW), with packed and padded strides. Padding must stay untouched.
++template <typename data_type> void check_narrow_permute() {
++    auto core_info                                      = SpineCoreInfo();
++    core_info.arch_info.fields.vector_info              = __riscv_vlenb();
++    core_info.arch_info.fields.core_ext_info.fields.rvv = (1 << 0);
++    core_info.arch_info.fields.core_ext_info.fields.ime = 0;
++    auto func = get_spe_permute_function(core_info.arch_info.value, sizeof(data_type));
++    ASSERT_NE(func, nullptr);
++
++    constexpr int64_t   bytes    = sizeof(data_type);
++    constexpr data_type sentinel = static_cast<data_type>(0x5A);
++    for (int64_t n = 1; n <= 18; ++n) {
++        for (int64_t m : { 1, 2, 7, 8, 9, 15, 16, 17, 31, 32, 33, 63, 64, 65, 127, 128, 129, 257, 1000 }) {
++            for (int64_t in_pad : { 0, 1, 5 }) {
++                for (int64_t out_pad : { 0, 3 }) {
++                    const int64_t          in_cols = n + in_pad, out_cols = m + out_pad;
++                    auto                   in = generateRandomNumbers<data_type>(m * in_cols);
++                    std::vector<data_type> out(n * out_cols + 16, sentinel), ref(out);
++                    for (int64_t i = 0; i < m; ++i) {
++                        for (int64_t j = 0; j < n; ++j) {
++                            ref[j * out_cols + i] = in[i * in_cols + j];
++                        }
++                    }
++                    func(in.data(), 0, { in_cols * bytes, bytes }, out.data(), 0, { out_cols * bytes, bytes }, { m, n },
++                         nullptr);
++                    ASSERT_TRUE(out == ref)
++                        << "m=" << m << " n=" << n << " in_pad=" << in_pad << " out_pad=" << out_pad;
++                }
++            }
++        }
++    }
++}
++
++TEST(RvvPermuteNarrow, X8) {
++    check_narrow_permute<int8_t>();
++}
++
++TEST(RvvPermuteNarrow, X16) {
++    check_narrow_permute<int16_t>();
++}
++
++TEST(RvvPermuteNarrow, X32) {
++    check_narrow_permute<int32_t>();
++}
++
++TEST(RvvPermuteNarrow, X64) {
++    check_narrow_permute<int64_t>();
++}
++
+ }  // namespace test
+ }  // namespace mlir::speir::spekernel

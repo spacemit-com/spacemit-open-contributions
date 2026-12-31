@@ -1,0 +1,36 @@
+X0.log rc=0 [  PASSED  ] 138 tests. [  SKIPPED ] 8 tests, listed below:
+X1.log rc=0 [  PASSED  ] 137 tests. [  SKIPPED ] 9 tests, listed below:
+X2.log rc=0 [  PASSED  ] 138 tests. [  SKIPPED ] 8 tests, listed below:
+X3.log rc=0 [  PASSED  ] 138 tests. [  SKIPPED ] 8 tests, listed below:
+X4.log rc=0 [  PASSED  ] 138 tests. [  SKIPPED ] 8 tests, listed below:
+X5.log rc=0 [  PASSED  ] 138 tests. [  SKIPPED ] 8 tests, listed below:
+X6.log rc=0 [  PASSED  ] 137 tests. [  SKIPPED ] 8 tests, listed below:
+X7.log rc=0 [  PASSED  ] 137 tests. [  SKIPPED ] 8 tests, listed below:
+A0.log rc=0 [  PASSED  ] 116 tests. [  SKIPPED ] 30 tests, listed below:
+A1.log rc=0 [  PASSED  ] 116 tests. [  SKIPPED ] 30 tests, listed below:
+A2.log rc=0 [  PASSED  ] 115 tests. [  SKIPPED ] 31 tests, listed below:
+A3.log rc=0 [  PASSED  ] 115 tests. [  SKIPPED ] 31 tests, listed below:
+A4.log rc=0 [  PASSED  ] 116 tests. [  SKIPPED ] 30 tests, listed below:
+A5.log rc=0 [  PASSED  ] 116 tests. [  SKIPPED ] 30 tests, listed below:
+A6.log rc=0 [  PASSED  ] 115 tests. [  SKIPPED ] 30 tests, listed below:
+A7.log rc=0 [  PASSED  ] 115 tests. [  SKIPPED ] 30 tests, listed below:
+[       OK ] RvvPermuteNarrow.X64 (46 ms)
+[       OK ] RvvPermuteNarrow.X8 (39 ms)
+[       OK ] RvvPermuteNarrow.X16 (42 ms)
+[       OK ] RvvPermuteNarrow.X32 (40 ms)
+[       OK ] RvvPermuteNarrow.X64 (104 ms)
+[       OK ] RvvPermuteNarrow.X8 (110 ms)
+[       OK ] RvvPermuteNarrow.X16 (113 ms)
+[       OK ] RvvPermuteNarrow.X32 (111 ms)
+IME2 permute tests on an A100 core:
+[==========] 35 tests from 4 test suites ran. (52 ms total)
+[  PASSED  ] 35 tests.
+
+Final patch (after the IME2 and inlining changes):
+RVV suite: X100 1101 passed, 65 skipped, 0 failed; A100 924 passed, 242 skipped, 0 failed.
+IME2 permute tests on an A100 core: 35 of 35 passed (16 rows now included).
+Full IME2 suite on A100 cores: 2375 passed, 23 failed. Unpatched 0ebdf44: 2374 passed, 21 failed.
+All failures are in Ime2Mmt4dRepackQuantizeHp and Ime2DirectConv2d, and the set changes between runs.
+
+After capping the vector length of the 3-column path (no timing rerun):
+RVV suite: X100 1101 passed, A100 924 passed, 0 failed. IME2 permute tests: 35 of 35 passed.

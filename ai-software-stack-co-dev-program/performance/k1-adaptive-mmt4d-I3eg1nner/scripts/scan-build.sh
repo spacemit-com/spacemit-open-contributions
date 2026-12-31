@@ -13,6 +13,10 @@ elif [[ $MODE == diff ]]; then
     output=diff
     extra=(scripts/diff.cc)
     if [[ $SUFFIX == -v* || $SUFFIX == -multi* ]]; then extra+=(-DMULTI_ROW); fi
+elif [[ $MODE == diffrq ]]; then
+    # Requant (INT8->INT8) differential driver; see notes/v73-prereg.md.
+    output=diff-rq
+    extra=(scripts/diff-rq.cc)
 elif [[ $MODE == formal ]]; then
     output=formal
     extra=(scripts/formal.cc)

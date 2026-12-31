@@ -6,8 +6,8 @@ dir=$(ssh -o BatchMode=yes "$board" 'mktemp -d /root/spine-k1.XXXXXXXX')
 [[ $dir =~ ^/root/spine-k1\.[a-zA-Z0-9]+$ ]]
 v=${2:-v1}
 ref=${3:-scan}
-[[ $ref =~ ^(formal|fresh|rotate|hold|scan)(-v[0-9]+)?$ ]]
-alt=${ref%%-*}-$v
+[[ $ref =~ ^(formal|fresh|rotate|hold|scan)(-[a-z]+)?(-v[0-9]+)?$ ]]
+alt=${ref%-v*}-$v
 [[ $v =~ ^v[0-9]+$ ]]
 cd build
 shasum -a 256 "$ref" "$alt" > "$board.sha256"
@@ -33,8 +33,8 @@ for _ in range(30):
     t,i=u,j
 else: raise SystemExit(4)
 PY
-repeat=1
-if [[ $2 == formal-* ]]; then repeat=3; fi
+repeat=${REPEAT:-1}
+if [[ $2 == formal-* ]]; then repeat=${REPEAT:-3}; fi
 for ((i=0;i<repeat;i++)); do
 for f in "$2" "$1" "$1" "$2" "$1" "$2" "$2" "$1"; do
     echo env "$(date -u +%FT%TZ)" "$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq 2>/dev/null || echo NA)" "$(cat /sys/class/thermal/thermal_zone0/temp 2>/dev/null || echo NA)"

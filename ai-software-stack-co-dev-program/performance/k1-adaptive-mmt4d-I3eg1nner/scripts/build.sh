@@ -1,0 +1,18 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+unzip -jo 'build/ninja-*.whl' '*/scripts/ninja' -d build
+chmod +x build/ninja
+[[ ${1:-v7} =~ ^v[0-9]+$ ]]
+docker run --rm --network=none --platform linux/amd64 -e V="${1:-v7}" -v k1b-vol:/w:ro -v "$PWD:/t" -w /t ubuntu:22.04 bash -ec '
+export RISCV_ROOT_PATH=/w/tc/spacemit-toolchain-linux-glibc-x86_64-v1.2.4
+export PATH=/w/cmake-3.31.6-linux-x86_64/bin:/t/build:$PATH
+cmake -S build/src-$V -B /tmp/rv -G Ninja -DCMAKE_BUILD_TYPE=Release \
+ -DCMAKE_TOOLCHAIN_FILE=/t/build/src-$V/cmake/linux_riscv64.toolchain.cmake \
+ -DSPINE_KERNEL_BUILD_TEST=ON -DSPINE_KERNEL_ENABLE_IME2=OFF -DSPINE_KERNEL_ENABLE_AME=OFF \
+ -DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=/t/build/deps/googletest \
+ -DFETCHCONTENT_SOURCE_DIR_SPINE-RUNTIME=/t/build/deps/spine_runtime_riscv64 \
+ -DFETCHCONTENT_SOURCE_DIR_SPINE-TENSOR-TYPES=/t/build/deps/spine_tensor_types \
+ -DCMAKE_EXE_LINKER_FLAGS="-static-libstdc++ -static-libgcc"
+ninja -C /tmp/rv -j4 spine_test_ime1
+cp /tmp/rv/tests/spine_test_ime1 build/dequant-test-cmake-$V'

@@ -1,0 +1,30 @@
+# IME1: specialize signed INT8 to FP32 dequantization for 1–4 valid rows
+
+The 8×16×8 kernel computes two groups of four rows. For one to four valid rows, only the first 32 bytes of each packed 64-byte LHS tile are needed. Four IME1 dot products update the four column groups. The loop consumes four K tiles per iteration and handles the remaining zero to three tiles separately. The single-row path avoids extracting inactive rows; the two-to-four-row path keeps all four accumulator pairs live until the final valid store. Larger blocks retain the original M8 computation.
+
+This change is limited to signed INT8 inputs, FP32 output and `EPILOGUE_TYPE_ADD_BIAS_MINMAXCLIP_DEQUANT`. No packing, ABI, HP, residual-add or quantized-output changes. The two short-row paths duplicate a K loop; an experimental shared-loop version did not pass the performance screen. Full rows still pay dispatch overhead.
+
+Apply [the review patch](../patches/v72.patch) to `spacemit-com/spine-kernel` at `00a592aedc74943edfd7e22deaebedfcbeddd6f2`. The patch includes cases for two, three and four valid rows, multiple K-loop iterations, column tails and a partial second M tile. The original V7 benchmark patch remains separate; do not stack them.
+
+```bash
+git apply --check ../patches/v72.patch
+git apply ../patches/v72.patch
+```
+
+The commands above assume the working directory is a clean `spine-kernel/` clone alongside `patches/`. Use `python3 scripts/stage.py v72` from the archive root for an isolated source tree instead. Run `bash scripts/build.sh v72` and `bash scripts/check.sh K1_R1 full -cmake-v72` (also K1_R2) for the complete IME1 target. For differential tests use `SOURCE="$PWD/build/src-v72" bash scripts/scan-build.sh diff -v72` then `bash scripts/check.sh K1_R1 diff -v72` (also K1_R2).
+
+The review revision adds comments, unique `%=` assembly labels and test coverage. `bash scripts/text-check.sh` compares the `.text` sections of the benchmark executables for V7 and the review revision. See [code digests](../results/v72-text.sha256) and [paired results](../results/summary.md). Performance measurements are for V7. These are single-core operator timings with packed weights; no model-level performance claim is made.
+
+### Validation on two K1 boards
+
+The five extra shapes are in a shared test helper also used by IME2. Only IME1 was built and tested here; IME2 remains unverified.
+
+| Check | K1_R1 | K1_R2 |
+|---|---:|---:|
+| V7 full IME1 target | 2623 passed | 2623 passed |
+| Review patch full IME1 target (including extended shapes) | 2623 passed | 2623 passed |
+| Review patch differential cases | 9664 passed | 9664 passed |
+| V7 / baseline, geometric mean for 16 M=1–4 cases | 1.1547× | 1.1644× |
+| V7 / baseline, geometric mean for all 76 cases | 1.0386× | 1.0445× |
+
+For N=512, K=64 or 512, all eight M=1–4 cases cleared the 3% and twice-MAD thresholds on both boards. Longer K results are inconclusive. M=127, N=512, K=64 on R2 measured 0.9435× in the first run and 0.9841× in the repeat. Non-target group means ranged from 0.9943× to 1.0010× across both boards and runs. The experimental shared-loop variant reached 0.9890× versus V7 across M=1,2,4 on R1 and 1.0026× on R2, so the duplicate K loop is retained pending further investigation.

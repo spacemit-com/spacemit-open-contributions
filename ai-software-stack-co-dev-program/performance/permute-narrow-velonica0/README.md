@@ -57,11 +57,32 @@ One pinned thread, data in cache, median of 7 rounds, in ns per call:
 
 The grid has 356 shapes: 1–24 columns, 2–16384 rows and four element sizes. Median speedup over the old kernel, for shapes that take a new path with data in cache: 7.1× on X100 (182 shapes) and 7.9× on A100 (226 shapes).
 
+With IME2 enabled, packed 4-byte inputs with 16 rows used to take a separate IME2 kernel. The patch sends 1–7 columns to the new RVV code instead, as the upstream reviewer suggested. One A100 core, called through the IME2 factory, median of 11 rounds, in ns per call:
+
+| Rows × columns | In cache, before → after | Speedup | Out of cache, before → after |
+|---|---|---|---|
+| 16 × 1 | 407 → 66 | 6.2× | 281 → 75 |
+| 16 × 3 | 442 → 79 | 5.6× | 273 → 101 |
+| 16 × 4 | 332 → 81 | 4.1× | 224 → 84 |
+| 16 × 7 | 496 → 200 | 2.5× | 297 → 251 |
+
 ### Slowdowns and limits
 
-- **X100, new paths:** 3 of 182 shapes are more than 5% slower than the old kernel. All have 2 rows. The worst is 2×3 with 4-byte data, 17.5 → 21.3 ns.
-- **X100, unchanged paths:** 24 of 174 shapes measure more than 5% slower and 10 more than 10%. The likely cause is the added shape check. The worst is 4×24 with 1-byte data, 1.24× or 23.5 ns.
-- **A100:** no shape on a new path is slower than the old kernel. On unchanged paths, 2 of 130 measure more than 10% slower.
+- **X100, new paths:** on the grid above, 3 of 182 shapes are more than 5% slower than the old kernel with data in cache, and 3 of 144 with data out of cache. A second run covers all four element sizes with 1–10, 12 or 16 columns and 19 row counts from 2 to 31. There, 6 of 404 are slower in cache and 14 of 404 out of cache:
+
+  | Element | Rows × columns | Data | Before → after, ns |
+  |---|---|---|---|
+  | 4 bytes | 5 × 3 | in cache | 37.5 → 44.2 |
+  | 4 bytes | 4 × 2 | in cache | 28.9 → 34.6 |
+  | 4 bytes | 4 × 3 | out of cache | 31.2 → 39.3 |
+  | 8 bytes | 13 × 3 | out of cache | 101.9 → 166.8 |
+  | 8 bytes | 12 × 3 | out of cache | 103.8 → 148.3 |
+  | 8 bytes | 10 × 2 | out of cache | 55.1 → 83.6 |
+
+  The upstream reviewer also measured 4 × 3 with 4-byte data (35.46 → 39.11 ns) and 9 × 3 with 8-byte data (38.64 → 41.37 ns) as slower.
+- **A100, IME2 path:** 16 × 6 with 4-byte data is slower out of cache, 270 → 443 ns. In cache it is faster, 441 → 180 ns.
+- **X100, unchanged paths:** with data in cache, 24 of 174 shapes measure more than 5% slower and 10 more than 10%. The likely cause is the added shape check. The worst is 4×24 with 1-byte data, 1.24× or 23.5 ns. In the second benchmark, single runs vary more: 71 of 508 shapes are more than 5% slower in the recorded run, but only 20 in both of two runs.
+- **A100, RVV:** no shape on a new path is slower than the old kernel. On unchanged paths, 2 of 130 measure more than 10% slower.
 - **Against scalar code:** scalar is still more than 5% faster for 26 of 182 new-path shapes on X100 and 51 of 226 on A100. The old kernel lost to scalar on 140 and 223 of them.
 - **Compute-heavy models:** the transpose is a small share of the total, so the gain shrinks, as SESR-M5 shows.
 - **Test setup:** the models ran on the released EP with a swapped kernel, not on an EP rebuilt from source. Inputs were random values rather than photos.
@@ -70,7 +91,7 @@ The grid has 356 shapes: 1–24 columns, 2–16384 rows and four element sizes. 
 
 - Every one of the 356 shapes matches the scalar kernel byte for byte on both cores, and the 64 bytes after each output stay untouched.
 - Full RVV unit-test suite with the patch: no failures. X100 passed 1,101 and skipped 65; A100 passed 924 and skipped 242.
-- The IME2 permute tests pass on A100 (35 of 35).
+- The IME2 permute tests pass on A100 (35 of 35). The full IME2 suite has 18–23 failures per run in matrix-multiply and convolution tests, none in permute. Unpatched `0ebdf44` had 21 in the same two groups.
 - New tests cover 1–18 columns, 1–1000 rows, packed and padded strides, and all four element sizes. They also check that padding is not overwritten.
 
 ## Reproduction
@@ -81,10 +102,10 @@ The grid has 356 shapes: 1–24 columns, 2–16384 rows and four element sizes. 
    ```bash
    sed -E 's/get_spe_permute_function/new_permute/g; s/\bspe_permute_long_vlen\b/new_spe_permute_long_vlen/g; s/\bspe_permute([<(])/new_spe_permute\1/g' src/rvv/spe_permute.cc > kernel.cc
    ```
-3. **Kernel timing:** link `src/grid.cc` with that object and an unpatched `libspekernel.a`, then run `grid 7 60`.
+3. **Kernel timing:** link `src/grid.cc` with that object and an unpatched `libspekernel.a`, then run `grid 7 60`. `src/small.cc` builds the same way and runs as `small 11 200`. For the IME2 path, link `src/ime2.cc` with an unpatched and a patched `libspekernel.a` and alternate the two programs.
 4. **Model timing:** build `src/shim.cc` and the same object into a shared library with `-Wl,--version-script=shim.map`, and build `src/ep_bench.cc` against the SpacemiT-EP SDK. `PERM=orig` or `PERM=new` selects the kernel.
 5. **Models:** download the float ONNX files from Qualcomm on Hugging Face ([QuickSRNetSmall](https://huggingface.co/qualcomm/QuickSRNetSmall), [QuickSRNetMedium](https://huggingface.co/qualcomm/QuickSRNetMedium), [XLSR](https://huggingface.co/qualcomm/XLSR), [SESR-M5](https://huggingface.co/qualcomm/SESR-M5)), release v0.70.0, BSD-3-Clause. Checksums are in `records/models.sha256`. Inputs are uniform random values in [0, 1).
 
 `src/run_bench.sh` holds the exact commands; its paths match our board. To use an A100 core, write the shell PID to `/proc/set_ai_thread` first, as the script does.
 
-`records/` has every raw timing: `kernel-x100.csv` and `kernel-a100.csv` in ns per call (`hot` is data in cache, `cold` walks through 16 MiB), and `models.csv` in ms per run.
+`records/` has every raw timing: `kernel-x100.csv` and `kernel-a100.csv` in ns per call (`hot` is data in cache, `cold` walks through 16 MiB), and `models.csv` in ms per run. `small-*.csv` holds the median, minimum and maximum of 11 rounds, and `ime2-a100.csv` every round of the IME2 path (`main` is unpatched, `pr` is the first commit of the PR, `new` is the final patch).

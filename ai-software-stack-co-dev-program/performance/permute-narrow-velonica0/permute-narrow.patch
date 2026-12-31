@@ -1,5 +1,5 @@
 diff --git a/src/ime2/spe_permute.cc b/src/ime2/spe_permute.cc
-index 6868fcc..4b9c7ee 100644
+index 6868fcc..62df770 100644
 --- a/src/ime2/spe_permute.cc
 +++ b/src/ime2/spe_permute.cc
 @@ -6,6 +6,17 @@
@@ -38,7 +38,17 @@ index 6868fcc..4b9c7ee 100644
  }
  
  template <>
-@@ -124,7 +135,7 @@ void spe_permute<4>(MEMREF_ARGDEF_STRIDEN_CXX(uint8_t, in, 2),
+@@ -116,7 +127,8 @@ void spe_permute<4>(MEMREF_ARGDEF_STRIDEN_CXX(uint8_t, in, 2),
+         _spe_permute_x32_m32n16_ime2(in_ptr, out_ptr, out_stride[0]);
+         return;
+     }
+-    if (in_size[0] == 16 && in_stride[0] == (in_size[1] * in_stride[1]) &&
++    // With fewer than 8 columns the RVV fallback is faster.
++    if (in_size[0] == 16 && in_size[1] > 7 && in_stride[0] == (in_size[1] * in_stride[1]) &&
+         out_stride[0] == (int64_t) (in_size[0] * sizeof(int32_t))) {
+         auto * in_ptr  = reinterpret_cast<uint8_t *>(in) + in_offset;
+         auto * out_ptr = reinterpret_cast<uint8_t *>(out) + out_offset;
+@@ -124,7 +136,7 @@ void spe_permute<4>(MEMREF_ARGDEF_STRIDEN_CXX(uint8_t, in, 2),
          _spe_permute_x32_m16_ime2(in_ptr, out_ptr, in_size[1], in_stride[0]);
          return;
      }
@@ -412,7 +422,7 @@ index 2ab361d..4e80358 100644
              if (element_bytes == data_type_bytes) {
                  return func;
 diff --git a/tests/unit-tests/ime2/test_permute.cc b/tests/unit-tests/ime2/test_permute.cc
-index 7b602de..383c3a0 100644
+index 7b602de..ec89491 100644
 --- a/tests/unit-tests/ime2/test_permute.cc
 +++ b/tests/unit-tests/ime2/test_permute.cc
 @@ -80,7 +80,7 @@ class Ime2PermuteTestX32 : public ::testing::TestWithParam<std::tuple<int64_t, i
@@ -439,7 +449,7 @@ index 7b602de..383c3a0 100644
                           ::testing::ValuesIn(ime2_generate_permute_cases_x32()),
                           ime2_generate_permute_cases_x32_name);
  
-+// Shapes without an IME2 kernel fall back to RVV. Padding must stay untouched.
++// Most of these shapes fall back to RVV. Padding must stay untouched.
 +template <typename data_type> void check_ime2_narrow_permute() {
 +    auto core_info                                      = SpineCoreInfo();
 +    core_info.arch_info.fields.vector_info              = __riscv_vlenb();
@@ -451,7 +461,7 @@ index 7b602de..383c3a0 100644
 +    constexpr int64_t   bytes    = sizeof(data_type);
 +    constexpr data_type sentinel = static_cast<data_type>(0x5A);
 +    for (int64_t n = 1; n <= 9; ++n) {
-+        for (int64_t m : { 1, 7, 8, 31, 32, 33, 64, 100, 257 }) {
++        for (int64_t m : { 1, 7, 8, 16, 31, 32, 33, 64, 100, 257 }) {
 +            for (int64_t pad : { 0, 3 }) {
 +                const int64_t          in_cols = n + pad, out_cols = m + pad;
 +                auto                   in = generateRandomNumbers<data_type>(m * in_cols);

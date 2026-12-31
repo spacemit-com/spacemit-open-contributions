@@ -25,3 +25,9 @@ A7.log rc=0 [  PASSED  ] 115 tests. [  SKIPPED ] 30 tests, listed below:
 IME2 permute tests on an A100 core:
 [==========] 35 tests from 4 test suites ran. (52 ms total)
 [  PASSED  ] 35 tests.
+
+After adding the IME2 change:
+RVV suite: X100 1101 passed, 65 skipped, 0 failed; A100 924 passed, 242 skipped, 0 failed.
+IME2 permute tests on an A100 core: 35 of 35 passed (16 rows now included).
+Full IME2 suite on A100 cores: 2380 passed, 18 failed; second run 2375 passed, 23 failed. Unpatched 0ebdf44: 2374 passed, 21 failed.
+All failures are in Ime2Mmt4dRepackQuantizeHp and Ime2DirectConv2d, and the set changes between runs.

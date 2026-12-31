@@ -19,10 +19,10 @@ K3_RESULTS=re.compile(r'^(K3[-_].*\.txt|a100-.*\.log|v72-formal\.(csv|md))$')
 A100_SKIP={'grid','grid-c2','check-c2','toggle','spe_mmt4d_quantize_x8x8_inner_kernel.h','ime2c2_kernel.h','spe_mmt4d_quantize_x8x8_inner_kernel_c2.h','__pycache__'}
 for src in ['submission','patches','notes','results','scripts','a100','figures']:
     for item in Path(src).iterdir():
-        if src=='scripts' and item.name not in ('audit_source.py','armstate.py','stage.py','deps.py','scan-build.sh','build.sh','check.sh','formal.cc','formal.sh','formal_report.py','formal_audit.py','pair.sh','summary.py','text-check.sh','diff.cc','scan.cc','paired.py','upstream.py','check_patch.py','replay.sh','prepare-volume.sh','k3-verify.sh','k3-run.sh','k3-report.py','a100-build.py','a100-probe.cc','a100-run.sh','pr_tree.py','figures.py','v72f.py'):continue
-        if item.name not in ('v7.patch','v72.patch','v72f.patch','00-protocol.md','v7-selfcontrol-prereg.md','k3.md','a100.md','model-attribution.md') and src in ('patches','notes'):continue
+        if src=='scripts' and item.name not in ('audit_source.py','armstate.py','stage.py','deps.py','scan-build.sh','build.sh','check.sh','formal.cc','formal.sh','formal_report.py','formal_audit.py','pair.sh','summary.py','text-check.sh','diff.cc','scan.cc','paired.py','upstream.py','check_patch.py','replay.sh','prepare-volume.sh','k3-verify.sh','k3-run.sh','k3-report.py','a100-build.py','a100-probe.cc','a100-run.sh','pr_tree.py','figures.py','v72f.py','v72g.py'):continue
+        if item.name not in ('v7.patch','v72.patch','v72f.patch','v72g.patch','00-protocol.md','v7-selfcontrol-prereg.md','k3.md','a100.md','model-attribution.md') and src in ('patches','notes'):continue
         if src=='results' and re.search(r'rq|v73|v74',item.name):continue  # REQUANT experiments are not part of this report
-        if src=='results' and not re.search(r'formal|v72f?-text|^summary.md|cmake-v[07]-|cmake-v72-|cmake-v72f-|cmake-main72f-|diff-(multi0|v7|v72|v72f)-|pair-v7-fresh|verified-binaries|pair-v8-scan-v7|-os.txt',item.name) and not K3_RESULTS.match(item.name):continue
+        if src=='results' and not re.search(r'formal|v72[fg]?-text|^summary.md|cmake-v[07]-|cmake-v72-|cmake-v72[fg]-|cmake-main72[fg]-|diff-(multi0|v7|v72|v72[fg])-|pair-v7-fresh|verified-binaries|pair-v8-scan-v7|-os.txt',item.name) and not K3_RESULTS.match(item.name):continue
         if src=='a100' and (item.name in A100_SKIP or not item.is_file()):continue
         if src=='figures' and item.suffix!='.png':continue
         if not item.is_file():continue

@@ -40,7 +40,7 @@ I3eg1nner：选题、实验环境与提交。使用 AI 智能体辅助内核实�
 3. 唯一 <0.95 的格是 `K1_R2` `(127,512,64)` **0.9435**（MAD 0.1284，批间方向 1/5；首轮 `../results/v7-formal.csv` 口径）；同组 M=127/128/129 在两板上互相矛盾，MAD 0.07–0.19。
 4. 首轮回退项在完整复测中为 0.9841×。另一个跨日形状集（54 形状，N=384/768、K=96/320/768）五批合并后两板非目标组中位为 1.0012 / 1.0026。仍需考虑分派开销和测量噪声。
 
-**拟合入版本**：上游 PR **[spacemit-com/spine-kernel#18](https://github.com/spacemit-com/spine-kernel/pull/18)** 提交的是 [V72f](../patches/v72f.patch)：在 V7 基础上增加注释、统一使用 `%=` 局部标签、将上游单测形状从 4 组扩到 9 组，并按上游 pre-commit 钩子（clang-format 19.1.6）规整格式；相对 [V72](../patches/v72.patch) 只有空白差异。正式实测版本是 V7：V72、V72f 的正式驱动 `.text` 与 V7 逐字节一致（155,780 字节，`../results/v72f-text.sha256`），V72f 的正式驱动 ELF 更与 V72 整文件相同；V72f 在两板各通过完整 IME1 单测 2,623 项与差分 9,664 组，基于 main `f9db9eba` 重建的套件两板各 2,888 项通过（`../results/K1_R*-full-cmake-main72f-*.txt`）。见[上游说明](UPSTREAM.md)与[复测及自对照](VALIDATION.md)。
+**拟合入版本**：上游 PR **[spacemit-com/spine-kernel#18](https://github.com/spacemit-com/spine-kernel/pull/18)** 提交的是 [V72f](../patches/v72f.patch)：在 V7 基础上增加注释、统一使用 `%=` 局部标签、将上游单测形状从 4 组扩到 9 组，并按上游 pre-commit 钩子（clang-format 19.1.6）规整格式；相对 [V72](../patches/v72.patch) 只有空白差异。正式实测版本是 V7：V72、V72f 的正式驱动 `.text` 与 V7 逐字节一致（155,780 字节，`../results/v72f-text.sha256`），V72f 的正式驱动 ELF 更与 V72 整文件相同；V72f 在两板各通过完整 IME1 单测 2,623 项与差分 9,664 组，基于 main `f9db9eba` 重建的套件两板各 2,888 项通过（`../results/K1_R*-full-cmake-main72f-*.txt`）。按上游评审意见，PR 的第二个提交是源码级重构 [V72g](../patches/v72g.patch)：两段相同的 K 循环合并为带标签参数的宏，逐行后处理参数化，汇编串按 IME1 列布局对齐，并增加 `{1,15,41}`、`{5,15,41}` 两组测试形状；展开后的指令序列与 V72f 完全一致，正式驱动 `.text` 仍与 V7 相同（`../results/v72g-text.sha256`），两板单测 2,623 项、差分与 main 上的 2,888 项均通过。见[上游说明](UPSTREAM.md)与[复测及自对照](VALIDATION.md)。
 
 **K3 X100 补验（单独列示）**：同一 V72 对原版，X100 单核 CPU7、五批 76 形状：M≤4 的 16 形状 **1.3856×**，全 76 形状 **1.0976×**，最大格 `(M=1, N=512, K=64)` **2.6986×**，最低 0.9698×；两版各通过完整 IME1 测试 2,623 项与差分 9,664 项。单板、单时段、有并行负载、无自对照，不并入上表。复算 `python3 ../scripts/k3-report.py`（`k3-x100-supplement.zip`），重跑 `K3_SSH=<别名> bash ../scripts/k3-verify.sh`。
 
@@ -176,8 +176,8 @@ I3eg1nner：选题、实验环境与提交。使用 AI 智能体辅助内核实�
 | 10 份配对日志（每板 5 批 × 24 臂） | `../results/K1_R1-pair-v7-formal-v0-20261231T01{0130,0223,0315,0407,0459}Z.txt`、`../results/K1_R2-pair-v7-formal-v0-20261231T01{0130,0223,0319,0410,0503}Z.txt` |
 | 官方单测日志 | `../results/K1_R{1,2}-test-cmake-v7-20261231T010620Z.txt` |
 | 跨日批复算 | `../scripts/armstate.py`、`../results/*-pair-v7-fresh-v0-*.txt` |
-| 补丁 | `../patches/v7.patch`（正式实测）、`../patches/v72.patch`、`../patches/v72f.patch`（上游 PR 内容，clang-format 19.1.6 规整） |
-| V72f 核对 | `.text` 摘要 `../results/v72f-text.sha256`；单测 `../results/K1_R*-full-cmake-v72f-*.txt`、`../results/K1_R*-full-cmake-main72f-*.txt`（main `f9db9eba` + V72f，2,888 项）；差分 `../results/K1_R*-diff-v72f-*.txt` |
+| 补丁 | `../patches/v7.patch`（正式实测）、`../patches/v72.patch`、`../patches/v72f.patch`（clang-format 19.1.6 规整）、`../patches/v72g.patch`（上游 PR 当前内容 = V72f + 评审后源码级重构） |
+| V72f / V72g 核对 | `.text` 摘要 `../results/v72f-text.sha256`、`../results/v72g-text.sha256`；单测 `../results/K1_R*-full-cmake-v72{f,g}-*.txt`、`../results/K1_R*-full-cmake-main72{f,g}-*.txt`（main `f9db9eba`，2,888 项）；差分 `../results/K1_R*-diff-v72{f,g}-*.txt` |
 | 图表 | `../figures/fig1…fig9*.png`，生成脚本 `../scripts/figures.py` |
 | 脚本 | `../scripts/{formal.cc,formal.sh,formal_report.py,formal_audit.py,build.sh,pair.sh,check.sh,scan-build.sh,upstream.py}` |
 

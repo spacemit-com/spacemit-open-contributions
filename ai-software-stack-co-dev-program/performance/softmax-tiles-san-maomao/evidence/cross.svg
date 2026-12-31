@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 714" width="1040" height="714" role="img">
+<title>K3 single-launch paired speedups, range across six column counts</title>
+<rect width="1040" height="714" fill="#f8fafc"/>
+<g font-family="Arial, sans-serif" fill="#152d41">
+<text x="32" y="34" font-size="14" font-weight="700" text-anchor="start" fill="#00675c">K3    /    FP32 SOFTMAX    /    ONE LAUNCH EACH</text>
+<text x="32" y="73" font-size="29" font-weight="700" text-anchor="start" fill="#142f42">Four rows per program, two reduction strategies</text>
+<text x="32" y="102" font-size="16" font-weight="400" text-anchor="start" fill="#152d41">Speedup vs one row per program. Each dot is the median over six widths. Bars span the minimum to maximum.</text>
+<text x="82" y="151" font-size="15" font-weight="700" text-anchor="end" fill="#37566b">Rows</text>
+<text x="876" y="151" font-size="16" font-weight="700" text-anchor="end" fill="#ab411c">2D tile</text>
+<text x="984" y="151" font-size="16" font-weight="700" text-anchor="end" fill="#00675c">Row loop</text>
+<rect x="24" y="167" width="980" height="34" fill="#edf2f6"/>
+<rect x="24" y="235" width="980" height="34" fill="#edf2f6"/>
+<rect x="24" y="303" width="980" height="34" fill="#edf2f6"/>
+<rect x="24" y="371" width="980" height="34" fill="#edf2f6"/>
+<rect x="24" y="439" width="980" height="34" fill="#edf2f6"/>
+<rect x="24" y="507" width="980" height="34" fill="#edf2f6"/>
+<rect x="24" y="575" width="980" height="34" fill="#edf2f6"/>
+<line x1="106.0" y1="162" x2="106.0" y2="644" stroke="#cfdae2" stroke-width="1"/>
+<text x="106.0" y="151" font-size="15" font-weight="400" text-anchor="middle" fill="#37566b">0.25×</text>
+<line x1="206.5" y1="162" x2="206.5" y2="644" stroke="#cfdae2" stroke-width="1"/>
+<text x="206.5" y="151" font-size="15" font-weight="400" text-anchor="middle" fill="#37566b">0.5×</text>
+<line x1="307.0" y1="162" x2="307.0" y2="644" stroke="#cfdae2" stroke-width="1"/>
+<text x="307.0" y="151" font-size="15" font-weight="400" text-anchor="middle" fill="#37566b">0.75×</text>
+<line x1="407.5" y1="162" x2="407.5" y2="644" stroke="#304b60" stroke-width="2"/>
+<text x="407.5" y="151" font-size="15" font-weight="700" text-anchor="middle" fill="#37566b">1×</text>
+<line x1="508.0" y1="162" x2="508.0" y2="644" stroke="#cfdae2" stroke-width="1"/>
+<text x="508.0" y="151" font-size="15" font-weight="400" text-anchor="middle" fill="#37566b">1.25×</text>
+<line x1="608.5" y1="162" x2="608.5" y2="644" stroke="#cfdae2" stroke-width="1"/>
+<text x="608.5" y="151" font-size="15" font-weight="400" text-anchor="middle" fill="#37566b">1.5×</text>
+<line x1="709.0" y1="162" x2="709.0" y2="644" stroke="#cfdae2" stroke-width="1"/>
+<text x="709.0" y="151" font-size="15" font-weight="400" text-anchor="middle" fill="#37566b">1.75×</text>
+<line x1="809.5" y1="162" x2="809.5" y2="644" stroke="#cfdae2" stroke-width="1"/>
+<text x="809.5" y="151" font-size="15" font-weight="400" text-anchor="middle" fill="#37566b">2×</text>
+<text x="82" y="189" font-size="16" font-weight="600" text-anchor="end" fill="#152d41">8</text>
+<line x1="214.46" y1="179" x2="342.14" y2="179" stroke="#ab411c" stroke-width="2"/>
+<circle cx="294.51" cy="179" r="4.5" fill="#ab411c"/>
+<text x="876" y="189" font-size="15" font-weight="600" text-anchor="end" fill="#ab411c">0.719×</text>
+<line x1="350.71" y1="189" x2="362.07" y2="189" stroke="#00675c" stroke-width="2"/>
+<circle cx="357.04" cy="189" r="4.5" fill="#00675c"/>
+<text x="984" y="189" font-size="15" font-weight="600" text-anchor="end" fill="#00675c">0.874×</text>
+<text x="82" y="223" font-size="16" font-weight="600" text-anchor="end" fill="#152d41">12</text>
+<line x1="231.86" y1="213" x2="367.8" y2="213" stroke="#ab411c" stroke-width="2"/>
+<circle cx="320.48" cy="213" r="4.5" fill="#ab411c"/>
+<text x="876" y="223" font-size="15" font-weight="600" text-anchor="end" fill="#ab411c">0.784×</text>
+<line x1="384.49" y1="223" x2="392.46" y2="223" stroke="#00675c" stroke-width="2"/>
+<circle cx="388.39" cy="223" r="4.5" fill="#00675c"/>
+<text x="984" y="223" font-size="15" font-weight="600" text-anchor="end" fill="#00675c">0.952×</text>
+<text x="82" y="257" font-size="16" font-weight="600" text-anchor="end" fill="#152d41">16</text>
+<line x1="232.18" y1="247" x2="364.57" y2="247" stroke="#ab411c" stroke-width="2"/>
+<circle cx="316.31" cy="247" r="4.5" fill="#ab411c"/>
+<text x="876" y="257" font-size="15" font-weight="600" text-anchor="end" fill="#ab411c">0.773×</text>
+<line x1="378.35" y1="257" x2="392.05" y2="257" stroke="#00675c" stroke-width="2"/>
+<circle cx="384.27" cy="257" r="4.5" fill="#00675c"/>
+<text x="984" y="257" font-size="15" font-weight="600" text-anchor="end" fill="#00675c">0.942×</text>
+<text x="82" y="291" font-size="16" font-weight="600" text-anchor="end" fill="#152d41">24</text>
+<line x1="247.95" y1="281" x2="373.53" y2="281" stroke="#ab411c" stroke-width="2"/>
+<circle cx="331.23" cy="281" r="4.5" fill="#ab411c"/>
+<text x="876" y="291" font-size="15" font-weight="600" text-anchor="end" fill="#ab411c">0.810×</text>
+<line x1="390.16" y1="291" x2="400.95" y2="291" stroke="#00675c" stroke-width="2"/>
+<circle cx="396.48" cy="291" r="4.5" fill="#00675c"/>
+<text x="984" y="291" font-size="15" font-weight="600" text-anchor="end" fill="#00675c">0.973×</text>
+<text x="82" y="325" font-size="16" font-weight="600" text-anchor="end" fill="#152d41">32</text>
+<line x1="275.15" y1="315" x2="412.79" y2="315" stroke="#ab411c" stroke-width="2"/>
+<circle cx="366.38" cy="315" r="4.5" fill="#ab411c"/>
+<text x="876" y="325" font-size="15" font-weight="600" text-anchor="end" fill="#ab411c">0.898×</text>
+<line x1="440.68" y1="325" x2="444.93" y2="325" stroke="#00675c" stroke-width="2"/>
+<circle cx="443.06" cy="325" r="4.5" fill="#00675c"/>
+<text x="984" y="325" font-size="15" font-weight="600" text-anchor="end" fill="#00675c">1.088×</text>
+<text x="82" y="359" font-size="16" font-weight="600" text-anchor="end" fill="#152d41">48</text>
+<line x1="194.37" y1="349" x2="384.46" y2="349" stroke="#ab411c" stroke-width="2"/>
+<circle cx="313.06" cy="349" r="4.5" fill="#ab411c"/>
+<text x="876" y="359" font-size="15" font-weight="600" text-anchor="end" fill="#ab411c">0.765×</text>
+<line x1="423.78" y1="359" x2="435.64" y2="359" stroke="#00675c" stroke-width="2"/>
+<circle cx="426.76" cy="359" r="4.5" fill="#00675c"/>
+<text x="984" y="359" font-size="15" font-weight="600" text-anchor="end" fill="#00675c">1.048×</text>
+<text x="82" y="393" font-size="16" font-weight="600" text-anchor="end" fill="#152d41">64</text>
+<line x1="209.64" y1="383" x2="412.17" y2="383" stroke="#ab411c" stroke-width="2"/>
+<circle cx="331.41" cy="383" r="4.5" fill="#ab411c"/>
+<text x="876" y="393" font-size="15" font-weight="600" text-anchor="end" fill="#ab411c">0.811×</text>
+<line x1="456.44" y1="393" x2="472.4" y2="393" stroke="#00675c" stroke-width="2"/>
+<circle cx="463.42" cy="393" r="4.5" fill="#00675c"/>
+<text x="984" y="393" font-size="15" font-weight="600" text-anchor="end" fill="#00675c">1.139×</text>
+<text x="82" y="427" font-size="16" font-weight="600" text-anchor="end" fill="#152d41">80</text>
+<line x1="174.39" y1="417" x2="395.16" y2="417" stroke="#ab411c" stroke-width="2"/>
+<circle cx="306.24" cy="417" r="4.5" fill="#ab411c"/>
+<text x="876" y="427" font-size="15" font-weight="600" text-anchor="end" fill="#ab411c">0.748×</text>
+<line x1="458.77" y1="427" x2="478.73" y2="427" stroke="#00675c" stroke-width="2"/>
+<circle cx="468.31" cy="427" r="4.5" fill="#00675c"/>
+<text x="984" y="427" font-size="15" font-weight="600" text-anchor="end" fill="#00675c">1.151×</text>
+<text x="82" y="461" font-size="16" font-weight="600" text-anchor="end" fill="#152d41">96</text>
+<line x1="186.31" y1="451" x2="410.08" y2="451" stroke="#ab411c" stroke-width="2"/>
+<circle cx="310.69" cy="451" r="4.5" fill="#ab411c"/>
+<text x="876" y="461" font-size="15" font-weight="600" text-anchor="end" fill="#ab411c">0.759×</text>
+<line x1="478.0" y1="461" x2="498.49" y2="461" stroke="#00675c" stroke-width="2"/>
+<circle cx="486.22" cy="461" r="4.5" fill="#00675c"/>
+<text x="984" y="461" font-size="15" font-weight="600" text-anchor="end" fill="#00675c">1.196×</text>
+<text x="82" y="495" font-size="16" font-weight="600" text-anchor="end" fill="#152d41">112</text>
+<line x1="161.21" y1="485" x2="397.17" y2="485" stroke="#ab411c" stroke-width="2"/>
+<circle cx="291.44" cy="485" r="4.5" fill="#ab411c"/>
+<text x="876" y="495" font-size="15" font-weight="600" text-anchor="end" fill="#ab411c">0.711×</text>
+<line x1="471.5" y1="495" x2="499.66" y2="495" stroke="#00675c" stroke-width="2"/>
+<circle cx="487.19" cy="495" r="4.5" fill="#00675c"/>
+<text x="984" y="495" font-size="15" font-weight="600" text-anchor="end" fill="#00675c">1.198×</text>
+<text x="82" y="529" font-size="16" font-weight="600" text-anchor="end" fill="#152d41">127</text>
+<line x1="170.49" y1="519" x2="411.63" y2="519" stroke="#ab411c" stroke-width="2"/>
+<circle cx="302.61" cy="519" r="4.5" fill="#ab411c"/>
+<text x="876" y="529" font-size="15" font-weight="600" text-anchor="end" fill="#ab411c">0.739×</text>
+<line x1="492.41" y1="529" x2="521.1" y2="529" stroke="#00675c" stroke-width="2"/>
+<circle cx="505.26" cy="529" r="4.5" fill="#00675c"/>
+<text x="984" y="529" font-size="15" font-weight="600" text-anchor="end" fill="#00675c">1.243×</text>
+<text x="82" y="563" font-size="16" font-weight="600" text-anchor="end" fill="#152d41">128</text>
+<line x1="169.75" y1="553" x2="410.98" y2="553" stroke="#ab411c" stroke-width="2"/>
+<circle cx="300.57" cy="553" r="4.5" fill="#ab411c"/>
+<text x="876" y="563" font-size="15" font-weight="600" text-anchor="end" fill="#ab411c">0.734×</text>
+<line x1="488.95" y1="563" x2="521.44" y2="563" stroke="#00675c" stroke-width="2"/>
+<circle cx="504.82" cy="563" r="4.5" fill="#00675c"/>
+<text x="984" y="563" font-size="15" font-weight="600" text-anchor="end" fill="#00675c">1.242×</text>
+<text x="82" y="597" font-size="16" font-weight="600" text-anchor="end" fill="#152d41">511</text>
+<line x1="134.8" y1="587" x2="446.89" y2="587" stroke="#ab411c" stroke-width="2"/>
+<circle cx="281.78" cy="587" r="4.5" fill="#ab411c"/>
+<text x="876" y="597" font-size="15" font-weight="600" text-anchor="end" fill="#ab411c">0.687×</text>
+<line x1="626.7" y1="597" x2="752.26" y2="597" stroke="#00675c" stroke-width="2"/>
+<circle cx="678.8" cy="597" r="4.5" fill="#00675c"/>
+<text x="984" y="597" font-size="15" font-weight="600" text-anchor="end" fill="#00675c">1.675×</text>
+<text x="82" y="631" font-size="16" font-weight="600" text-anchor="end" fill="#152d41">512</text>
+<line x1="130.88" y1="621" x2="451.48" y2="621" stroke="#ab411c" stroke-width="2"/>
+<circle cx="276.26" cy="621" r="4.5" fill="#ab411c"/>
+<text x="876" y="631" font-size="15" font-weight="600" text-anchor="end" fill="#ab411c">0.674×</text>
+<line x1="625.2" y1="631" x2="756.97" y2="631" stroke="#00675c" stroke-width="2"/>
+<circle cx="670.55" cy="631" r="4.5" fill="#00675c"/>
+<text x="984" y="631" font-size="15" font-weight="600" text-anchor="end" fill="#00675c">1.654×</text>
+<text x="32" y="672" font-size="15" font-weight="400" text-anchor="start" fill="#152d41">Columns: 32, 33, 64, 65, 128, 129. Each shape uses 24 paired rounds across two processes.</text>
+<text x="32" y="696" font-size="15" font-weight="400" text-anchor="start" fill="#152d41">Above 1× is faster. Ranges show variation across shapes, not uncertainty intervals.</text>
+</g></svg>

@@ -1,0 +1,27 @@
+X0.log rc=0 [  PASSED  ] 138 tests. [  SKIPPED ] 8 tests, listed below:
+X1.log rc=0 [  PASSED  ] 137 tests. [  SKIPPED ] 9 tests, listed below:
+X2.log rc=0 [  PASSED  ] 138 tests. [  SKIPPED ] 8 tests, listed below:
+X3.log rc=0 [  PASSED  ] 138 tests. [  SKIPPED ] 8 tests, listed below:
+X4.log rc=0 [  PASSED  ] 138 tests. [  SKIPPED ] 8 tests, listed below:
+X5.log rc=0 [  PASSED  ] 138 tests. [  SKIPPED ] 8 tests, listed below:
+X6.log rc=0 [  PASSED  ] 137 tests. [  SKIPPED ] 8 tests, listed below:
+X7.log rc=0 [  PASSED  ] 137 tests. [  SKIPPED ] 8 tests, listed below:
+A0.log rc=0 [  PASSED  ] 116 tests. [  SKIPPED ] 30 tests, listed below:
+A1.log rc=0 [  PASSED  ] 116 tests. [  SKIPPED ] 30 tests, listed below:
+A2.log rc=0 [  PASSED  ] 115 tests. [  SKIPPED ] 31 tests, listed below:
+A3.log rc=0 [  PASSED  ] 115 tests. [  SKIPPED ] 31 tests, listed below:
+A4.log rc=0 [  PASSED  ] 116 tests. [  SKIPPED ] 30 tests, listed below:
+A5.log rc=0 [  PASSED  ] 116 tests. [  SKIPPED ] 30 tests, listed below:
+A6.log rc=0 [  PASSED  ] 115 tests. [  SKIPPED ] 30 tests, listed below:
+A7.log rc=0 [  PASSED  ] 115 tests. [  SKIPPED ] 30 tests, listed below:
+[       OK ] RvvPermuteNarrow.X64 (46 ms)
+[       OK ] RvvPermuteNarrow.X8 (39 ms)
+[       OK ] RvvPermuteNarrow.X16 (42 ms)
+[       OK ] RvvPermuteNarrow.X32 (40 ms)
+[       OK ] RvvPermuteNarrow.X64 (104 ms)
+[       OK ] RvvPermuteNarrow.X8 (110 ms)
+[       OK ] RvvPermuteNarrow.X16 (113 ms)
+[       OK ] RvvPermuteNarrow.X32 (111 ms)
+IME2 permute tests on an A100 core:
+[==========] 35 tests from 4 test suites ran. (52 ms total)
+[  PASSED  ] 35 tests.

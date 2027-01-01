@@ -187,6 +187,18 @@ I3eg1nner：选题、实验环境与提交。使用 AI 智能体辅助内核实�
 
 基线调用 0.33–1.17 µs、改动版 0.20–0.90 µs；M=5/7/8 为 0.992–0.996×（未达 0.95× 回退线），M=1–4 最小 1.224×，M=9 1.27–1.31×。逐形状数据 `../results/tiny-v72g-tiny-formal.csv`，原始日志 `../results/tiny-K1_R*-pair-v72g-formal-tiny-v0-*.txt`。
 
+**K3 X100 上的同两组扫描**（同一组二进制直接 scp 到 K3，CPU7、nice 15、空闲门，5 批 × 6 轮，2 GHz，51–53 °C；`../results/K3_X100-{rem,tiny}-pair-v72g-formal-*-v0-*.txt`，复算 `python3 ../scripts/k3-sweep-report.py`）：
+
+| | 余数深度（N=512） | 小宽度（N=15/17，K=32/41） |
+|---|---:|---:|
+| M=1–4：gain 数 / 几何平均 / 最小 | 28/28，2.271×，1.637× | 16/16，—，1.324× |
+| M=1，K=41 / M=4，K=41 | 2.888× / 1.671× | — |
+| M=5、7、8：范围 | 0.981–1.000× | 0.989–1.015× |
+| M=9：范围 | 1.421–1.581× | 1.362–1.463× |
+| regression 数 | 0 | 0 |
+
+**变异测试（夹具对多余存储的敏感度）**：在生成的 V72g 树上删去 2–4 行路径的两处退出检查（`../patches/mutant-exitchecks.patch`，4 行），使 mr=2/3 时也写满 4 行。K1_R1 上该突变体使 25 个测试在 `mmt4d_dequant_v2_test.h:178` 的整缓冲区比较处失败（`Ime1Mmt4dDequantV2.Native` + 24 个 M=2/M=3 参数化用例，`../results/K1_R1-full-cmake-mut-*.txt`），基准驱动在第一个 M=2 形状以退出码 3 终止；未改动的头全部通过。
+
 **重构前后生成代码比较**（上游提交 `88f98ab` 对 `f94ae9f`）：用两个 riscv64 CI job 的工具链、构建类型与选项（依赖取自同哈希本地副本）分别构建 `libspekernel.a`，GCC 与 Clang 各 154 个成员中 153 个逐字节相同；唯一不同的是含改动内核的 IME1 `spe_mmt4d_quantize_v2.cc.o`，仅符号表/字符串表不同（单行路径两个汇编标签改名，`%=` 标签无 `.L` 前缀故进入符号表），所有代码段原始字节相同。记录 `../results/v72g-objcmp.txt`、`../results/v72g-objcmp-member115.txt`。
 
 ![图 7 V7 与 A/A 的分布](../figures/fig7_aa_ecdf.png)
@@ -207,8 +219,10 @@ I3eg1nner：选题、实验环境与提交。使用 AI 智能体辅助内核实�
 | 官方单测日志 | `../results/K1_R{1,2}-test-cmake-v7-20261231T010620Z.txt` |
 | 跨日批复算 | `../scripts/armstate.py`、`../results/*-pair-v7-fresh-v0-*.txt` |
 | 补丁 | `../patches/v7.patch`（正式实测）、`../patches/v72.patch`、`../patches/v72f.patch`（clang-format 19.1.6 规整）、`../patches/v72g.patch`（上游 PR 当前内容 = V72f + 评审后源码级重构） |
+| K3 X100 补验（PR 头） | 套件与差分 `../results/K3_X100-head-prhead142b528-*.txt`、`../results/K3_X100-diff-multihead-*.txt`；A100 共享测试头 `../results/K3_A100-head-*.txt`（264 次 × 2 轮）；扫描 `../results/K3_X100-{rem,tiny}-pair-*.txt`、`../results/K3_X100-{rem,tiny}-v72g-formal.csv`；脚本 `../scripts/k3-verify-head.sh`、`../scripts/k3-sweep.sh`、`../scripts/a100-build-head.py` |
 | 小宽度扫描 | `../scripts/formal-tiny.cc`；`../results/tiny-v72g-tiny-formal.{{csv,md}}`；`../results/tiny-K1_R*-pair-v72g-formal-tiny-v0-*.txt` |
 | 生成代码比较 | `../results/v72g-objcmp.txt`、`../results/v72g-objcmp-member115.txt` |
+| 变异测试 | `../patches/mutant-exitchecks.patch`；`../results/K1_R1-full-cmake-mut-*.txt` |
 | 余数深度扫描 | `../scripts/formal-rem.cc`；`../results/rem-v72g-rem-formal.{csv,md}`；`../results/rem-K1_R*-pair-v72g-formal-rem-v0-*.txt` |
 | RVV-only 构建 | `../results/K1_R1-full-cmake-rvvonly-main72g-*.txt`（IME1/IME2 关闭：1,115 通过、65 跳过、0 失败） |
 | V72f / V72g 核对 | `.text` 摘要 `../results/v72f-text.sha256`、`../results/v72g-text.sha256`；单测 `../results/K1_R*-full-cmake-v72{f,g}-*.txt`、`../results/K1_R*-full-cmake-main72{f,g}-*.txt`（main `f9db9eba`，2,888 项）；差分 `../results/K1_R*-diff-v72{f,g}-*.txt` |

@@ -36,6 +36,9 @@ BUILD = ROOT / "build"
 BOARDS = ("K1_R1", "K1_R2")
 MS = (1, 2, 3, 4, 5, 7, 8, 9, 11, 15, 16, 17, 31, 32, 33, 64, 127, 128, 129)
 NKS = ((512, 64), (512, 512), (2048, 1024), (1024, 2048))
+if os.environ.get('SHAPES') == 'rem':  # remainder-depth sweep (scripts/formal-rem.cc)
+    MS = (1, 2, 3, 4, 5, 7, 8, 9)
+    NKS = tuple((512, k) for k in (8, 24, 25, 33, 41, 56, 65))
 EXPECTED_KEYS = {(m, n, k) for m in MS for n, k in NKS}
 CSV_HEADER = (
     "board m n k base_us opt_us speedup mad positive_batches "
@@ -372,7 +375,7 @@ def main(argv):
         print("usage: python3 scripts/formal_audit.py vN", file=sys.stderr)
         return 2
     version = argv[1]
-    if not re.fullmatch(r"v[0-9]+", version):
+    if not re.fullmatch(r"v[0-9]+[a-z]?", version):
         print(f"invalid version {version!r}; expected e.g. v7", file=sys.stderr)
         return 2
 

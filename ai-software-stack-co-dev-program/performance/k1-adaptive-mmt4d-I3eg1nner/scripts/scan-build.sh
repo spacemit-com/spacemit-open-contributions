@@ -20,6 +20,10 @@ elif [[ $MODE == diffrq ]]; then
 elif [[ $MODE == formal ]]; then
     output=formal
     extra=(scripts/formal.cc)
+elif [[ $MODE == formalrem ]]; then
+    # Remainder-depth variant of the formal driver (non-empty K tails).
+    output=formal-rem
+    extra=(scripts/formal-rem.cc)
 elif [[ $MODE == formalrq ]]; then
     # Requant counterpart of the formal driver; see notes/v73-prereg.md.
     output=formal-rq

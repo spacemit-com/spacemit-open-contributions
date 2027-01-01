@@ -1,0 +1,2956 @@
+/root/spine-k1.2pk39oCr
+6.6.63-cloud
+isa		: rv64imafdcv_zicbom_zicboz_zicntr_zicond_zicsr_zifencei_zihintpause_zihpm_zfh_zfhmin_zca_zcd_zba_zbb_zbc_zbs_zkt_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkt_sscofpmf_sstc_svinval_svnapot_svpbmt_ime
+test: 成功
+160521552119ff284d2d60885bbc76c480dc1249e210067e9bd197b0c633b48e
+[==========] Running 1180 tests from 87 test suites.
+[----------] Global test environment set-up.
+[----------] 17 tests from Col2im2dNc
+[ RUN      ] Col2im2dNc.K2S2Float32
+[       OK ] Col2im2dNc.K2S2Float32 (1 ms)
+[ RUN      ] Col2im2dNc.K2S2Float16
+[       OK ] Col2im2dNc.K2S2Float16 (0 ms)
+[ RUN      ] Col2im2dNc.K3S3Float32
+[       OK ] Col2im2dNc.K3S3Float32 (1 ms)
+[ RUN      ] Col2im2dNc.K3S3Float16
+[       OK ] Col2im2dNc.K3S3Float16 (1 ms)
+[ RUN      ] Col2im2dNc.K4S4Float32
+[       OK ] Col2im2dNc.K4S4Float32 (2 ms)
+[ RUN      ] Col2im2dNc.K4S4Float16
+[       OK ] Col2im2dNc.K4S4Float16 (2 ms)
+[ RUN      ] Col2im2dNc.K8S8Float32
+[       OK ] Col2im2dNc.K8S8Float32 (11 ms)
+[ RUN      ] Col2im2dNc.K8S8Float16
+[       OK ] Col2im2dNc.K8S8Float16 (10 ms)
+[ RUN      ] Col2im2dNc.K1X4S1X1Float32
+[       OK ] Col2im2dNc.K1X4S1X1Float32 (0 ms)
+[ RUN      ] Col2im2dNc.K1X4S1X1Float16
+[       OK ] Col2im2dNc.K1X4S1X1Float16 (0 ms)
+[ RUN      ] Col2im2dNc.K1X8S1X8Float32
+[       OK ] Col2im2dNc.K1X8S1X8Float32 (1 ms)
+[ RUN      ] Col2im2dNc.K1X8S1X8Float16
+[       OK ] Col2im2dNc.K1X8S1X8Float16 (1 ms)
+[ RUN      ] Col2im2dNc.RuntimeDilationAndStridePhases
+[       OK ] Col2im2dNc.RuntimeDilationAndStridePhases (1 ms)
+[ RUN      ] Col2im2dNc.HalfContributionsAccumulateWithoutHalfRounding
+[       OK ] Col2im2dNc.HalfContributionsAccumulateWithoutHalfRounding (0 ms)
+[ RUN      ] Col2im2dNc.HalfOutputCoversFixedCommonPitchesAndDeferredWindows
+[       OK ] Col2im2dNc.HalfOutputCoversFixedCommonPitchesAndDeferredWindows (14 ms)
+[ RUN      ] Col2im2dNc.HalfOutputRoundsEachOrderedContribution
+[       OK ] Col2im2dNc.HalfOutputRoundsEachOrderedContribution (0 ms)
+[ RUN      ] Col2im2dNc.EmptyCallDoesNotFormPointers
+[       OK ] Col2im2dNc.EmptyCallDoesNotFormPointers (0 ms)
+[----------] 17 tests from Col2im2dNc (51 ms total)
+
+[----------] 2 tests from ConvTransposeFinalize
+[ RUN      ] ConvTransposeFinalize.Float32
+[       OK ] ConvTransposeFinalize.Float32 (0 ms)
+[ RUN      ] ConvTransposeFinalize.Float16
+[       OK ] ConvTransposeFinalize.Float16 (0 ms)
+[----------] 2 tests from ConvTransposeFinalize (0 ms total)
+
+[----------] 2 tests from ConvTransposeQuantizedCol2im
+[ RUN      ] ConvTransposeQuantizedCol2im.AllFixedGeometriesPreserveIntegerBitsAndPitches
+[       OK ] ConvTransposeQuantizedCol2im.AllFixedGeometriesPreserveIntegerBitsAndPitches (15 ms)
+[ RUN      ] ConvTransposeQuantizedCol2im.CommonHandlesDilationAndDeferredWindows
+[       OK ] ConvTransposeQuantizedCol2im.CommonHandlesDilationAndDeferredWindows (0 ms)
+[----------] 2 tests from ConvTransposeQuantizedCol2im (16 ms total)
+
+[----------] 2 tests from ConvTransposeQuantizedFinalize
+[ RUN      ] ConvTransposeQuantizedFinalize.RoundsBeforeOddZeroPointAndSaturatesWithoutOverflow
+[       OK ] ConvTransposeQuantizedFinalize.RoundsBeforeOddZeroPointAndSaturatesWithoutOverflow (0 ms)
+[ RUN      ] ConvTransposeQuantizedFinalize.MultiplyAndAddHaveSeparateFloatRounding
+[       OK ] ConvTransposeQuantizedFinalize.MultiplyAndAddHaveSeparateFloatRounding (0 ms)
+[----------] 2 tests from ConvTransposeQuantizedFinalize (0 ms total)
+
+[----------] 4 tests from GdwKernelTest
+[ RUN      ] GdwKernelTest.PackWeightMatchesLayoutForAllDtypesAndMultipliers
+[       OK ] GdwKernelTest.PackWeightMatchesLayoutForAllDtypesAndMultipliers (6 ms)
+[ RUN      ] GdwKernelTest.Float32GeometriesAndMultipliers
+[       OK ] GdwKernelTest.Float32GeometriesAndMultipliers (42 ms)
+[ RUN      ] GdwKernelTest.Float16GeometriesAndMultipliers
+[       OK ] GdwKernelTest.Float16GeometriesAndMultipliers (143 ms)
+[ RUN      ] GdwKernelTest.Int8GeometriesMultipliersAndWideCorrectionFallback
+[       OK ] GdwKernelTest.Int8GeometriesMultipliersAndWideCorrectionFallback (95 ms)
+[----------] 4 tests from GdwKernelTest (288 ms total)
+
+[----------] 2 tests from SpePackPadTest
+[ RUN      ] SpePackPadTest.CommonIm2colUsesExplicitPadForBoundary
+[       OK ] SpePackPadTest.CommonIm2colUsesExplicitPadForBoundary (0 ms)
+[ RUN      ] SpePackPadTest.Im2colPreservesStridedChannelSections
+[       OK ] SpePackPadTest.Im2colPreservesStridedChannelSections (0 ms)
+[----------] 2 tests from SpePackPadTest (0 ms total)
+
+[----------] 21 tests from SpeIm2col2dNcRvvTest
+[ RUN      ] SpeIm2col2dNcRvvTest.F32OneByOneStrideTwoMatchesScalar
+[       OK ] SpeIm2col2dNcRvvTest.F32OneByOneStrideTwoMatchesScalar (0 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.F16OneByOneStrideTwoMatchesScalarWithGroups
+[       OK ] SpeIm2col2dNcRvvTest.F16OneByOneStrideTwoMatchesScalarWithGroups (0 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.F32ThreeByThreeStrideTwoMatchesScalarForFourOutputReuseAndBoundary
+[       OK ] SpeIm2col2dNcRvvTest.F32ThreeByThreeStrideTwoMatchesScalarForFourOutputReuseAndBoundary (0 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.F16ThreeByThreeStrideTwoMatchesScalarWithGroups
+[       OK ] SpeIm2col2dNcRvvTest.F16ThreeByThreeStrideTwoMatchesScalarWithGroups (0 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.F32ThreeByThreeStrideOneMatchesScalarForSevenOutputReuseAndBoundary
+[       OK ] SpeIm2col2dNcRvvTest.F32ThreeByThreeStrideOneMatchesScalarForSevenOutputReuseAndBoundary (0 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.F16ThreeByThreeStrideOneMatchesScalarWithGroupsAndCustomStride
+[       OK ] SpeIm2col2dNcRvvTest.F16ThreeByThreeStrideOneMatchesScalarWithGroupsAndCustomStride (0 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.F32SevenBySevenStrideTwoMatchesScalarForInteriorReuseAndBoundary
+[       OK ] SpeIm2col2dNcRvvTest.F32SevenBySevenStrideTwoMatchesScalarForInteriorReuseAndBoundary (3 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.F16SevenBySevenStrideTwoMatchesScalarWithGroupsAndTail
+[       OK ] SpeIm2col2dNcRvvTest.F16SevenBySevenStrideTwoMatchesScalarWithGroupsAndTail (1 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.NewRequestedGeometriesMatchScalar
+[       OK ] SpeIm2col2dNcRvvTest.NewRequestedGeometriesMatchScalar (2 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.Int8K1x1S1x1InteriorBoundaryAndGroups
+[       OK ] SpeIm2col2dNcRvvTest.Int8K1x1S1x1InteriorBoundaryAndGroups (0 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.Int8K1x1S2x2InteriorBoundaryAndGroups
+[       OK ] SpeIm2col2dNcRvvTest.Int8K1x1S2x2InteriorBoundaryAndGroups (0 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.Int8K3x3S1x1InteriorBoundaryAndGroups
+[       OK ] SpeIm2col2dNcRvvTest.Int8K3x3S1x1InteriorBoundaryAndGroups (2 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.Int8K3x3S2x2InteriorBoundaryAndGroups
+[       OK ] SpeIm2col2dNcRvvTest.Int8K3x3S2x2InteriorBoundaryAndGroups (2 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.Int8K5x5S1x1InteriorBoundaryAndGroups
+[       OK ] SpeIm2col2dNcRvvTest.Int8K5x5S1x1InteriorBoundaryAndGroups (7 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.Int8K5x5S2x2InteriorBoundaryAndGroups
+[       OK ] SpeIm2col2dNcRvvTest.Int8K5x5S2x2InteriorBoundaryAndGroups (7 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.Int8K7x7S2x2InteriorBoundaryAndGroups
+[       OK ] SpeIm2col2dNcRvvTest.Int8K7x7S2x2InteriorBoundaryAndGroups (14 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.Int8K1x3S1x1InteriorBoundaryAndGroups
+[       OK ] SpeIm2col2dNcRvvTest.Int8K1x3S1x1InteriorBoundaryAndGroups (1 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.Int8K3x1S1x1InteriorBoundaryAndGroups
+[       OK ] SpeIm2col2dNcRvvTest.Int8K3x1S1x1InteriorBoundaryAndGroups (1 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.Int8K1x7S1x1InteriorBoundaryAndGroups
+[       OK ] SpeIm2col2dNcRvvTest.Int8K1x7S1x1InteriorBoundaryAndGroups (2 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.Int8K7x1S1x1InteriorBoundaryAndGroups
+[       OK ] SpeIm2col2dNcRvvTest.Int8K7x1S1x1InteriorBoundaryAndGroups (2 ms)
+[ RUN      ] SpeIm2col2dNcRvvTest.Int8VerticalPaddingSpansMultipleVectors
+[       OK ] SpeIm2col2dNcRvvTest.Int8VerticalPaddingSpansMultipleVectors (2 ms)
+[----------] 21 tests from SpeIm2col2dNcRvvTest (53 ms total)
+
+[----------] 7 tests from SpeIm2col2dNcCommonRvvTest
+[ RUN      ] SpeIm2col2dNcCommonRvvTest.DilationGeometriesMatchScalar
+[       OK ] SpeIm2col2dNcCommonRvvTest.DilationGeometriesMatchScalar (0 ms)
+[ RUN      ] SpeIm2col2dNcCommonRvvTest.UnlistedGeometriesAndAxisStridesMatchScalar
+[       OK ] SpeIm2col2dNcCommonRvvTest.UnlistedGeometriesAndAxisStridesMatchScalar (2 ms)
+[ RUN      ] SpeIm2col2dNcCommonRvvTest.StridedChannelViewsMatchScalar
+[       OK ] SpeIm2col2dNcCommonRvvTest.StridedChannelViewsMatchScalar (0 ms)
+[ RUN      ] SpeIm2col2dNcCommonRvvTest.ChannelAndWindowTailsMatchScalar
+[       OK ] SpeIm2col2dNcCommonRvvTest.ChannelAndWindowTailsMatchScalar (0 ms)
+[ RUN      ] SpeIm2col2dNcCommonRvvTest.TiledPatchGeometriesMatchScalar
+[       OK ] SpeIm2col2dNcCommonRvvTest.TiledPatchGeometriesMatchScalar (0 ms)
+[ RUN      ] SpeIm2col2dNcCommonRvvTest.DilatedTapsMatchNaiveReference
+[       OK ] SpeIm2col2dNcCommonRvvTest.DilatedTapsMatchNaiveReference (0 ms)
+[ RUN      ] SpeIm2col2dNcCommonRvvTest.NullPadFillsZeroAtBoundaries
+[       OK ] SpeIm2col2dNcCommonRvvTest.NullPadFillsZeroAtBoundaries (0 ms)
+[----------] 7 tests from SpeIm2col2dNcCommonRvvTest (5 ms total)
+
+[----------] 6 tests from KChunkScalar
+[ RUN      ] KChunkScalar.F32
+[       OK ] KChunkScalar.F32 (0 ms)
+[ RUN      ] KChunkScalar.F32Wide
+[       OK ] KChunkScalar.F32Wide (0 ms)
+[ RUN      ] KChunkScalar.F16
+[       OK ] KChunkScalar.F16 (0 ms)
+[ RUN      ] KChunkScalar.I8
+[       OK ] KChunkScalar.I8 (4 ms)
+[ RUN      ] KChunkScalar.I8Wide
+[       OK ] KChunkScalar.I8Wide (20 ms)
+[ RUN      ] KChunkScalar.F16Direct
+[       OK ] KChunkScalar.F16Direct (4 ms)
+[----------] 6 tests from KChunkScalar (31 ms total)
+
+[----------] 3 tests from KChunkPack
+[ RUN      ] KChunkPack.PitchedIm2colSlices
+[       OK ] KChunkPack.PitchedIm2colSlices (0 ms)
+[ RUN      ] KChunkPack.TileCopyChannelOffsetAndHalo
+[       OK ] KChunkPack.TileCopyChannelOffsetAndHalo (0 ms)
+[ RUN      ] KChunkPack.DirectRows
+[       OK ] KChunkPack.DirectRows (0 ms)
+[----------] 3 tests from KChunkPack (1 ms total)
+
+[----------] 2 tests from KChunkFinalize
+[ RUN      ] KChunkFinalize.SplitBiasClipThenInPlaceResidual
+[       OK ] KChunkFinalize.SplitBiasClipThenInPlaceResidual (0 ms)
+[ RUN      ] KChunkFinalize.Int8CorrectionsAndRoundingAppliedOnce
+[       OK ] KChunkFinalize.Int8CorrectionsAndRoundingAppliedOnce (0 ms)
+[----------] 2 tests from KChunkFinalize (0 ms total)
+
+[----------] 6 tests from SpeLayerNormNcTest
+[ RUN      ] SpeLayerNormNcTest.F32RowPairsTailsAndIndependentByteStrides
+[       OK ] SpeLayerNormNcTest.F32RowPairsTailsAndIndependentByteStrides (10 ms)
+[ RUN      ] SpeLayerNormNcTest.F16RowPairsTailsAndIndependentByteStrides
+[       OK ] SpeLayerNormNcTest.F16RowPairsTailsAndIndependentByteStrides (9 ms)
+[ RUN      ] SpeLayerNormNcTest.ExactInputOutputAlias
+[       OK ] SpeLayerNormNcTest.ExactInputOutputAlias (0 ms)
+[ RUN      ] SpeLayerNormNcTest.F32UsesUpstreamMomentVariance
+[       OK ] SpeLayerNormNcTest.F32UsesUpstreamMomentVariance (0 ms)
+[ RUN      ] SpeLayerNormNcTest.MomentSubtractionUsesDoublePrecision
+[       OK ] SpeLayerNormNcTest.MomentSubtractionUsesDoublePrecision (0 ms)
+[ RUN      ] SpeLayerNormNcTest.SingleChannelZeroEpsilonMatchesUpstream
+[       OK ] SpeLayerNormNcTest.SingleChannelZeroEpsilonMatchesUpstream (0 ms)
+[----------] 6 tests from SpeLayerNormNcTest (20 ms total)
+
+[----------] 4 tests from NormalizationNc
+[ RUN      ] NormalizationNc.RmsRoundsNormalizedInputBeforeMixedAffine
+[       OK ] NormalizationNc.RmsRoundsNormalizedInputBeforeMixedAffine (0 ms)
+[ RUN      ] NormalizationNc.SimplifiedRetainsFloatIntermediatesAndOptionalInverse
+[       OK ] NormalizationNc.SimplifiedRetainsFloatIntermediatesAndOptionalInverse (0 ms)
+[ RUN      ] NormalizationNc.SkipPreservesSumPrecisionAndIndependentOptionalOutputs
+[       OK ] NormalizationNc.SkipPreservesSumPrecisionAndIndependentOptionalOutputs (0 ms)
+[ RUN      ] NormalizationNc.ContiguousAndStridedChannelsMatchScalar
+[       OK ] NormalizationNc.ContiguousAndStridedChannelsMatchScalar (1 ms)
+[----------] 4 tests from NormalizationNc (2 ms total)
+
+[----------] 14 tests from Pointwise2DScalar
+[ RUN      ] Pointwise2DScalar.GeluErfDefaultConfig
+[       OK ] Pointwise2DScalar.GeluErfDefaultConfig (0 ms)
+[ RUN      ] Pointwise2DScalar.RsqrtPreservesIeeeDomainBoundaries
+[       OK ] Pointwise2DScalar.RsqrtPreservesIeeeDomainBoundaries (0 ms)
+[ RUN      ] Pointwise2DScalar.SoftplusFiniteExtremesF32
+[       OK ] Pointwise2DScalar.SoftplusFiniteExtremesF32 (0 ms)
+[ RUN      ] Pointwise2DScalar.SoftplusFiniteExtremesF16
+[       OK ] Pointwise2DScalar.SoftplusFiniteExtremesF16 (0 ms)
+[ RUN      ] Pointwise2DScalar.QuantizedClipRoundsBeforeOddZeroPoint
+[       OK ] Pointwise2DScalar.QuantizedClipRoundsBeforeOddZeroPoint (0 ms)
+[ RUN      ] Pointwise2DScalar.QuantizeI32SaturatesAfterZeroPoint
+[       OK ] Pointwise2DScalar.QuantizeI32SaturatesAfterZeroPoint (0 ms)
+[ RUN      ] Pointwise2DScalar.RequantizeAliasSaturatesLargeRatios
+[       OK ] Pointwise2DScalar.RequantizeAliasSaturatesLargeRatios (0 ms)
+[ RUN      ] Pointwise2DScalar.UnarySaturatedConversionKeepsZeroPoint
+[       OK ] Pointwise2DScalar.UnarySaturatedConversionKeepsZeroPoint (0 ms)
+[ RUN      ] Pointwise2DScalar.SignedSigmoidRoundsBeforeOddZeroPoint
+[       OK ] Pointwise2DScalar.SignedSigmoidRoundsBeforeOddZeroPoint (0 ms)
+[ RUN      ] Pointwise2DScalar.ExplicitQuantizeDivisionPreservesDeclaredRoundingAndPitches
+[       OK ] Pointwise2DScalar.ExplicitQuantizeDivisionPreservesDeclaredRoundingAndPitches (8 ms)
+[ RUN      ] Pointwise2DScalar.CastAbsClipTypeMatrix
+[       OK ] Pointwise2DScalar.CastAbsClipTypeMatrix (0 ms)
+[ RUN      ] Pointwise2DScalar.Expm1AndLog1pAccuracyAndBoundaries
+[       OK ] Pointwise2DScalar.Expm1AndLog1pAccuracyAndBoundaries (0 ms)
+[ RUN      ] Pointwise2DScalar.NewUnaryKernels
+[       OK ] Pointwise2DScalar.NewUnaryKernels (2 ms)
+[ RUN      ] Pointwise2DScalar.SignedArithmetic
+[       OK ] Pointwise2DScalar.SignedArithmetic (3 ms)
+[----------] 14 tests from Pointwise2DScalar (16 ms total)
+
+[----------] 29 tests from Pointwise2DRvv
+[ RUN      ] Pointwise2DRvv.GeluErfDefaultConfig
+[       OK ] Pointwise2DRvv.GeluErfDefaultConfig (0 ms)
+[ RUN      ] Pointwise2DRvv.RsqrtPreservesIeeeDomainBoundaries
+[       OK ] Pointwise2DRvv.RsqrtPreservesIeeeDomainBoundaries (0 ms)
+[ RUN      ] Pointwise2DRvv.ErfInPlaceAtRangeBoundaries
+[       OK ] Pointwise2DRvv.ErfInPlaceAtRangeBoundaries (0 ms)
+[ RUN      ] Pointwise2DRvv.PowHalfPreservesAliasedOperandsForExceptionalLanes
+[       OK ] Pointwise2DRvv.PowHalfPreservesAliasedOperandsForExceptionalLanes (0 ms)
+[ RUN      ] Pointwise2DRvv.PowHalfScalarSquareInPlace
+[       OK ] Pointwise2DRvv.PowHalfScalarSquareInPlace (0 ms)
+[ RUN      ] Pointwise2DRvv.GeluErfPreservesNegativeTailsInPlace
+[       OK ] Pointwise2DRvv.GeluErfPreservesNegativeTailsInPlace (0 ms)
+[ RUN      ] Pointwise2DRvv.QuantizeI32SaturatesAfterZeroPoint
+[       OK ] Pointwise2DRvv.QuantizeI32SaturatesAfterZeroPoint (0 ms)
+[ RUN      ] Pointwise2DRvv.RequantizeAliasSaturatesLargeRatios
+[       OK ] Pointwise2DRvv.RequantizeAliasSaturatesLargeRatios (0 ms)
+[ RUN      ] Pointwise2DRvv.SignedRequantizeIsIndependentOfRowGrouping
+[       OK ] Pointwise2DRvv.SignedRequantizeIsIndependentOfRowGrouping (0 ms)
+[ RUN      ] Pointwise2DRvv.SignedRequantizePreservesZeroAndSaturation
+[       OK ] Pointwise2DRvv.SignedRequantizePreservesZeroAndSaturation (0 ms)
+[ RUN      ] Pointwise2DRvv.UnarySaturatedConversionKeepsZeroPoint
+[       OK ] Pointwise2DRvv.UnarySaturatedConversionKeepsZeroPoint (0 ms)
+[ RUN      ] Pointwise2DRvv.SignedSigmoidPreservesExplicitQdqRounding
+[       OK ] Pointwise2DRvv.SignedSigmoidPreservesExplicitQdqRounding (0 ms)
+[ RUN      ] Pointwise2DRvv.AddRowBatchIndependentPitchesAndCapacityTails
+[       OK ] Pointwise2DRvv.AddRowBatchIndependentPitchesAndCapacityTails (1 ms)
+[ RUN      ] Pointwise2DRvv.AddRowBatchExactAliasesPreserveNeighbouringSlices
+[       OK ] Pointwise2DRvv.AddRowBatchExactAliasesPreserveNeighbouringSlices (0 ms)
+[ RUN      ] Pointwise2DRvv.AddRowBatchAllInputPairsPreserveVxrmAndShiftFallbacks_Full
+[       OK ] Pointwise2DRvv.AddRowBatchAllInputPairsPreserveVxrmAndShiftFallbacks_Full (18 ms)
+[ RUN      ] Pointwise2DRvv.SwishRectangleTablePreservesAllCodesAndPitchGaps_Full
+[       OK ] Pointwise2DRvv.SwishRectangleTablePreservesAllCodesAndPitchGaps_Full (20 ms)
+[ RUN      ] Pointwise2DRvv.ExplicitQuantizeDivisionPreservesDeclaredRoundingAndPitches
+[       OK ] Pointwise2DRvv.ExplicitQuantizeDivisionPreservesDeclaredRoundingAndPitches (4 ms)
+[ RUN      ] Pointwise2DRvv.CastAbsClipTypeMatrix
+[       OK ] Pointwise2DRvv.CastAbsClipTypeMatrix (0 ms)
+[ RUN      ] Pointwise2DRvv.SignedArithmetic
+[       OK ] Pointwise2DRvv.SignedArithmetic (1 ms)
+[ RUN      ] Pointwise2DRvv.SoftplusAvoidsDoubleRoundingInSubnormalTail
+[       OK ] Pointwise2DRvv.SoftplusAvoidsDoubleRoundingInSubnormalTail (0 ms)
+[ RUN      ] Pointwise2DRvv.ExpLogHalfAllEncodings_Full
+[       OK ] Pointwise2DRvv.ExpLogHalfAllEncodings_Full (30 ms)
+[ RUN      ] Pointwise2DRvv.ExpLogRangesAndInPlaceTails
+[       OK ] Pointwise2DRvv.ExpLogRangesAndInPlaceTails (2 ms)
+[ RUN      ] Pointwise2DRvv.FloorCeilRoundingModesAndSoftsignTails
+[       OK ] Pointwise2DRvv.FloorCeilRoundingModesAndSoftsignTails (0 ms)
+[ RUN      ] Pointwise2DRvv.FloorCeilSoftsignHalfAllEncodings_Full
+[       OK ] Pointwise2DRvv.FloorCeilSoftsignHalfAllEncodings_Full (23 ms)
+[ RUN      ] Pointwise2DRvv.CeluAndTrigRangesAndInPlaceTails
+[       OK ] Pointwise2DRvv.CeluAndTrigRangesAndInPlaceTails (8 ms)
+[ RUN      ] Pointwise2DRvv.CeluAndTrigHalfAllEncodings_Full
+[       OK ] Pointwise2DRvv.CeluAndTrigHalfAllEncodings_Full (62 ms)
+[ RUN      ] Pointwise2DRvv.QuantizedAbsErfAllCodesAndPitchedTails
+[       OK ] Pointwise2DRvv.QuantizedAbsErfAllCodesAndPitchedTails (27 ms)
+[ RUN      ] Pointwise2DRvv.NewUnaryKernels
+[       OK ] Pointwise2DRvv.NewUnaryKernels (1 ms)
+[ RUN      ] Pointwise2DRvv.FloatModTruncHandlesBroadcastAliasesAndExtremeQuotients
+[       OK ] Pointwise2DRvv.FloatModTruncHandlesBroadcastAliasesAndExtremeQuotients (4 ms)
+[----------] 29 tests from Pointwise2DRvv (214 ms total)
+
+[----------] 10 tests from Pointwise2DGeometry
+[ RUN      ] Pointwise2DGeometry.EmptyViewsDoNotTouchNullStorage
+[       OK ] Pointwise2DGeometry.EmptyViewsDoNotTouchNullStorage (0 ms)
+[ RUN      ] Pointwise2DGeometry.AssignmentDoesNotConsumeOldOutputAndExactAliasWorks
+[       OK ] Pointwise2DGeometry.AssignmentDoesNotConsumeOldOutputAndExactAliasWorks (0 ms)
+[ RUN      ] Pointwise2DGeometry.BroadcastPreservesRepeatedInputs
+[       OK ] Pointwise2DGeometry.BroadcastPreservesRepeatedInputs (16 ms)
+[ RUN      ] Pointwise2DGeometry.PerAxisQdqUsesOneEncodingPerPitchedRow
+[       OK ] Pointwise2DGeometry.PerAxisQdqUsesOneEncodingPerPitchedRow (0 ms)
+[ RUN      ] Pointwise2DGeometry.ConvReductionAccumulatesThenClipsInPlace
+[       OK ] Pointwise2DGeometry.ConvReductionAccumulatesThenClipsInPlace (0 ms)
+[ RUN      ] Pointwise2DGeometry.PreluKeepsDataAndSlopeRoles
+[       OK ] Pointwise2DGeometry.PreluKeepsDataAndSlopeRoles (0 ms)
+[ RUN      ] Pointwise2DGeometry.QuantizedReluClampsAtTheOutputZeroPoint
+[       OK ] Pointwise2DGeometry.QuantizedReluClampsAtTheOutputZeroPoint (0 ms)
+[ RUN      ] Pointwise2DGeometry.LargeRequantizeRatiosPreserveRealZero
+[       OK ] Pointwise2DGeometry.LargeRequantizeRatiosPreserveRealZero (0 ms)
+[ RUN      ] Pointwise2DGeometry.DequantizeCentersBeforeLosingInt32LowBits
+[       OK ] Pointwise2DGeometry.DequantizeCentersBeforeLosingInt32LowBits (0 ms)
+[ RUN      ] Pointwise2DGeometry.UnsignedDequantizeToHalfUsesBytePitchesAndTails
+[       OK ] Pointwise2DGeometry.UnsignedDequantizeToHalfUsesBytePitchesAndTails (0 ms)
+[----------] 10 tests from Pointwise2DGeometry (17 ms total)
+
+[----------] 10 tests from PoolNdKernel
+[ RUN      ] PoolNdKernel.F32NoncontiguousTapAddressesAndDeclaredPadDivisor
+[       OK ] PoolNdKernel.F32NoncontiguousTapAddressesAndDeclaredPadDivisor (0 ms)
+[ RUN      ] PoolNdKernel.F16NoncontiguousTapAddressesAndDeclaredPadDivisor
+[       OK ] PoolNdKernel.F16NoncontiguousTapAddressesAndDeclaredPadDivisor (0 ms)
+[ RUN      ] PoolNdKernel.EmptyTablesHaveDefinedSeedsWithoutReadingInputs
+[       OK ] PoolNdKernel.EmptyTablesHaveDefinedSeedsWithoutReadingInputs (0 ms)
+[ RUN      ] PoolNdKernel.FloatingMaxKeepsInfinityAndIgnoresNanSamples
+[       OK ] PoolNdKernel.FloatingMaxKeepsInfinityAndIgnoresNanSamples (0 ms)
+[ RUN      ] PoolNdKernel.QuantizedAverageHandlesEncodingAndSaturation
+[       OK ] PoolNdKernel.QuantizedAverageHandlesEncodingAndSaturation (0 ms)
+[ RUN      ] PoolNdKernel.ThreeDimensionalVolumeDoesNotOverflowInt16RawSum
+[       OK ] PoolNdKernel.ThreeDimensionalVolumeDoesNotOverflowInt16RawSum (0 ms)
+[ RUN      ] PoolNdKernel.FinalRoundingTiesUseEvenBeforeOddZeroPoint
+[       OK ] PoolNdKernel.FinalRoundingTiesUseEvenBeforeOddZeroPoint (0 ms)
+[ RUN      ] PoolNdKernel.PrivateFinalRoundIsIndependentOfFloatingEnvironment
+[       OK ] PoolNdKernel.PrivateFinalRoundIsIndependentOfFloatingEnvironment (0 ms)
+[ RUN      ] PoolNdKernel.F16AverageAccumulatesBeforeNarrowing
+[       OK ] PoolNdKernel.F16AverageAccumulatesBeforeNarrowing (0 ms)
+[ RUN      ] PoolNdKernel.RvvFinalConversionIgnoresWorkerRoundingMode
+[       OK ] PoolNdKernel.RvvFinalConversionIgnoresWorkerRoundingMode (0 ms)
+[----------] 10 tests from PoolNdKernel (0 ms total)
+
+[----------] 9 tests from QuantizedDepthwiseTest
+[ RUN      ] QuantizedDepthwiseTest.K3S1D1PackedTailPaddingAndRequantization
+[       OK ] QuantizedDepthwiseTest.K3S1D1PackedTailPaddingAndRequantization (19 ms)
+[ RUN      ] QuantizedDepthwiseTest.K3S2D1PackedTailPaddingAndRequantization
+[       OK ] QuantizedDepthwiseTest.K3S2D1PackedTailPaddingAndRequantization (18 ms)
+[ RUN      ] QuantizedDepthwiseTest.K5S1D1PackedTailPaddingAndRequantization_Full
+[       OK ] QuantizedDepthwiseTest.K5S1D1PackedTailPaddingAndRequantization_Full (31 ms)
+[ RUN      ] QuantizedDepthwiseTest.K5S2D1PackedTailPaddingAndRequantization_Full
+[       OK ] QuantizedDepthwiseTest.K5S2D1PackedTailPaddingAndRequantization_Full (32 ms)
+[ RUN      ] QuantizedDepthwiseTest.K7S1D1PackedTailPaddingAndRequantization_Full
+[       OK ] QuantizedDepthwiseTest.K7S1D1PackedTailPaddingAndRequantization_Full (56 ms)
+[ RUN      ] QuantizedDepthwiseTest.K7S1P3SmallWidthsZeroVsNonZeroPadAndTails_Full
+[       OK ] QuantizedDepthwiseTest.K7S1P3SmallWidthsZeroVsNonZeroPadAndTails_Full (131 ms)
+[ RUN      ] QuantizedDepthwiseTest.K3S1D2PackedTailPaddingAndRequantization
+[       OK ] QuantizedDepthwiseTest.K3S1D2PackedTailPaddingAndRequantization (15 ms)
+[ RUN      ] QuantizedDepthwiseTest.CommonArbitraryDilationAndAsymmetricGeometry
+[       OK ] QuantizedDepthwiseTest.CommonArbitraryDilationAndAsymmetricGeometry (20 ms)
+[ RUN      ] QuantizedDepthwiseTest.HalfTiesNonfiniteBiasAndWideCorrection
+[       OK ] QuantizedDepthwiseTest.HalfTiesNonfiniteBiasAndWideCorrection (0 ms)
+[----------] 9 tests from QuantizedDepthwiseTest (328 ms total)
+
+[----------] 13 tests from SpeReduceAllTest
+[ RUN      ] SpeReduceAllTest.ContiguousSingleColumnUsesTheSameMeanAsOneRow
+[       OK ] SpeReduceAllTest.ContiguousSingleColumnUsesTheSameMeanAsOneRow (0 ms)
+[ RUN      ] SpeReduceAllTest.NcAndCnCoverFloatingDtypesAndVectorTails
+[       OK ] SpeReduceAllTest.NcAndCnCoverFloatingDtypesAndVectorTails (81 ms)
+[ RUN      ] SpeReduceAllTest.HalfNcRetainsBothFp32PartialSumsAcrossChannelTails
+[       OK ] SpeReduceAllTest.HalfNcRetainsBothFp32PartialSumsAcrossChannelTails (0 ms)
+[ RUN      ] SpeReduceAllTest.FloatNcRetainsBothFp32PartialSumsAcrossChannelTails
+[       OK ] SpeReduceAllTest.FloatNcRetainsBothFp32PartialSumsAcrossChannelTails (0 ms)
+[ RUN      ] SpeReduceAllTest.FloatingPreloadHonorsPitchesAndGuardedTails
+[       OK ] SpeReduceAllTest.FloatingPreloadHonorsPitchesAndGuardedTails (1 ms)
+[ RUN      ] SpeReduceAllTest.NcAndCnCoverSignedAndUnsignedIntegerWidths
+[       OK ] SpeReduceAllTest.NcAndCnCoverSignedAndUnsignedIntegerWidths (184 ms)
+[ RUN      ] SpeReduceAllTest.FloatingExtremaIgnoreIsolatedNanAndPreserveAllNanAndInfinity
+[       OK ] SpeReduceAllTest.FloatingExtremaIgnoreIsolatedNanAndPreserveAllNanAndInfinity (2 ms)
+[ RUN      ] SpeReduceAllTest.DoubleExtremaPreservePrecisionBelowOneFloatUlp
+[       OK ] SpeReduceAllTest.DoubleExtremaPreservePrecisionBelowOneFloatUlp (0 ms)
+[ RUN      ] SpeReduceAllTest.L2WidensBeforeSquaringAndBoundsLongPartialSums
+[       OK ] SpeReduceAllTest.L2WidensBeforeSquaringAndBoundsLongPartialSums (16 ms)
+[ RUN      ] SpeReduceAllTest.L2PreservesInputOrderAcrossHalfRoundingBoundary
+[       OK ] SpeReduceAllTest.L2PreservesInputOrderAcrossHalfRoundingBoundary (0 ms)
+[ RUN      ] SpeReduceAllTest.L2RetainsSmallBlockSumsAfterOneLargeSquare_Full
+[       OK ] SpeReduceAllTest.L2RetainsSmallBlockSumsAfterOneLargeSquare_Full (40 ms)
+[ RUN      ] SpeReduceAllTest.AvgFp16DoesNotOverflowIntermediateSum
+[       OK ] SpeReduceAllTest.AvgFp16DoesNotOverflowIntermediateSum (0 ms)
+[ RUN      ] SpeReduceAllTest.IntegerMeanUsesExactSumAcrossAccumulatorLimit_Full
+[       OK ] SpeReduceAllTest.IntegerMeanUsesExactSumAcrossAccumulatorLimit_Full (39 ms)
+[----------] 13 tests from SpeReduceAllTest (368 ms total)
+
+[----------] 1 test from ReduceExtrema
+[ RUN      ] ReduceExtrema.PitchedViewsFirstTiesAndInfinity
+[       OK ] ReduceExtrema.PitchedViewsFirstTiesAndInfinity (3 ms)
+[----------] 1 test from ReduceExtrema (3 ms total)
+
+[----------] 3 tests from SpeReduceMaxNcTest
+[ RUN      ] SpeReduceMaxNcTest.F32PreservesSpatialRowsAndChannelTail
+[       OK ] SpeReduceMaxNcTest.F32PreservesSpatialRowsAndChannelTail (0 ms)
+[ RUN      ] SpeReduceMaxNcTest.F16PreservesSpatialRowsAndChannelTail
+[       OK ] SpeReduceMaxNcTest.F16PreservesSpatialRowsAndChannelTail (0 ms)
+[ RUN      ] SpeReduceMaxNcTest.Int8ComparesNegativeCodesWithoutRequantization
+[       OK ] SpeReduceMaxNcTest.Int8ComparesNegativeCodesWithoutRequantization (0 ms)
+[----------] 3 tests from SpeReduceMaxNcTest (1 ms total)
+
+[----------] 2 tests from SpeReduceAvgNcTest
+[ RUN      ] SpeReduceAvgNcTest.F32ReducesSpatialRowsForEachChannel
+[       OK ] SpeReduceAvgNcTest.F32ReducesSpatialRowsForEachChannel (0 ms)
+[ RUN      ] SpeReduceAvgNcTest.F16ReducesSpatialRowsWithChannelTail
+[       OK ] SpeReduceAvgNcTest.F16ReducesSpatialRowsWithChannelTail (0 ms)
+[----------] 2 tests from SpeReduceAvgNcTest (0 ms total)
+
+[----------] 7 tests from SpeReduceQuantized
+[ RUN      ] SpeReduceQuantized.NonSquareViewReducesNAndRoundsBeforeAddingOddZeroPoint
+[       OK ] SpeReduceQuantized.NonSquareViewReducesNAndRoundsBeforeAddingOddZeroPoint (0 ms)
+[ RUN      ] SpeReduceQuantized.SingleColumnRealMeanIgnoresOutputEncoding
+[       OK ] SpeReduceQuantized.SingleColumnRealMeanIgnoresOutputEncoding (0 ms)
+[ RUN      ] SpeReduceQuantized.WideAccumulationPrecedesConversionForStridedViewsAndVectorTails
+[       OK ] SpeReduceQuantized.WideAccumulationPrecedesConversionForStridedViewsAndVectorTails (3 ms)
+[ RUN      ] SpeReduceQuantized.LastTapAtGuardPageWithExtremeZeroPoints
+[       OK ] SpeReduceQuantized.LastTapAtGuardPageWithExtremeZeroPoints (2 ms)
+[ RUN      ] SpeReduceQuantized.FinalRoundingIsNearestEvenAcrossLayoutsAndFallbacks
+[       OK ] SpeReduceQuantized.FinalRoundingIsNearestEvenAcrossLayoutsAndFallbacks (0 ms)
+[ RUN      ] SpeReduceQuantized.OverflowingScaleKeepsZeroAndSaturatesBothSigns
+[       OK ] SpeReduceQuantized.OverflowingScaleKeepsZeroAndSaturatesBothSigns (0 ms)
+[ RUN      ] SpeReduceQuantized.FallsBackBeforeCenteredInt32Overflow_Full
+[       OK ] SpeReduceQuantized.FallsBackBeforeCenteredInt32Overflow_Full (235 ms)
+[----------] 7 tests from SpeReduceQuantized (242 ms total)
+
+[----------] 7 tests from SpeResize2dRvvTest
+[ RUN      ] SpeResize2dRvvTest.NearestF32MatchesScalarAndGolden
+[       OK ] SpeResize2dRvvTest.NearestF32MatchesScalarAndGolden (13 ms)
+[ RUN      ] SpeResize2dRvvTest.NearestF16MatchesScalarAndGolden
+[       OK ] SpeResize2dRvvTest.NearestF16MatchesScalarAndGolden (11 ms)
+[ RUN      ] SpeResize2dRvvTest.NearestI8MatchesScalarAndGolden
+[       OK ] SpeResize2dRvvTest.NearestI8MatchesScalarAndGolden (10 ms)
+[ RUN      ] SpeResize2dRvvTest.LinearF32MatchesScalarAndGolden
+[       OK ] SpeResize2dRvvTest.LinearF32MatchesScalarAndGolden (8 ms)
+[ RUN      ] SpeResize2dRvvTest.LinearF16MatchesScalarAndGolden
+[       OK ] SpeResize2dRvvTest.LinearF16MatchesScalarAndGolden (8 ms)
+[ RUN      ] SpeResize2dRvvTest.LinearI8ScalarGolden
+[       OK ] SpeResize2dRvvTest.LinearI8ScalarGolden (4 ms)
+[ RUN      ] SpeResize2dRvvTest.TiledViewEqualsGlobalAllModes_Full
+[       OK ] SpeResize2dRvvTest.TiledViewEqualsGlobalAllModes_Full (23 ms)
+[----------] 7 tests from SpeResize2dRvvTest (81 ms total)
+
+[----------] 6 tests from ResizeNdKernel
+[ RUN      ] ResizeNdKernel.Resize1DF32PitchedViewsAndTails
+[       OK ] ResizeNdKernel.Resize1DF32PitchedViewsAndTails (0 ms)
+[ RUN      ] ResizeNdKernel.Resize1DF16PitchedViewsAndTails
+[       OK ] ResizeNdKernel.Resize1DF16PitchedViewsAndTails (0 ms)
+[ RUN      ] ResizeNdKernel.Resize1DI8PitchedViewsAndTails
+[       OK ] ResizeNdKernel.Resize1DI8PitchedViewsAndTails (0 ms)
+[ RUN      ] ResizeNdKernel.Resize3DF32PitchedViewsAndTails
+[       OK ] ResizeNdKernel.Resize3DF32PitchedViewsAndTails (71 ms)
+[ RUN      ] ResizeNdKernel.Resize3DF16PitchedViewsAndTails
+[       OK ] ResizeNdKernel.Resize3DF16PitchedViewsAndTails (63 ms)
+[ RUN      ] ResizeNdKernel.Resize3DI8PitchedViewsAndTails
+[       OK ] ResizeNdKernel.Resize3DI8PitchedViewsAndTails (52 ms)
+[----------] 6 tests from ResizeNdKernel (190 ms total)
+
+[----------] 2 tests from SpeRotaryEmbeddingTest
+[ RUN      ] SpeRotaryEmbeddingTest.ScalarBitExactAcrossGeometriesStridesAndTails
+[       OK ] SpeRotaryEmbeddingTest.ScalarBitExactAcrossGeometriesStridesAndTails (0 ms)
+[ RUN      ] SpeRotaryEmbeddingTest.RvvBitExactMatchesScalarAcrossAllLanes
+[       OK ] SpeRotaryEmbeddingTest.RvvBitExactMatchesScalarAcrossAllLanes (0 ms)
+[----------] 2 tests from SpeRotaryEmbeddingTest (1 ms total)
+
+[----------] 13 tests from RowTableKernelAbiTest
+[ RUN      ] RowTableKernelAbiTest.DwRejectsOversizedBlockWithSingleChannelTail
+[       OK ] RowTableKernelAbiTest.DwRejectsOversizedBlockWithSingleChannelTail (1 ms)
+[ RUN      ] RowTableKernelAbiTest.AvgEpilogueUsesOrderedReluWithoutImplicitUpperBound
+[       OK ] RowTableKernelAbiTest.AvgEpilogueUsesOrderedReluWithoutImplicitUpperBound (0 ms)
+[ RUN      ] RowTableKernelAbiTest.OhGreaterThanOneCall
+[       OK ] RowTableKernelAbiTest.OhGreaterThanOneCall (0 ms)
+[ RUN      ] RowTableKernelAbiTest.InteriorRowsDeriveFromOh
+[       OK ] RowTableKernelAbiTest.InteriorRowsDeriveFromOh (0 ms)
+[ RUN      ] RowTableKernelAbiTest.PaddedWindowSplitsDenseMiddleFromEdgeTails
+[       OK ] RowTableKernelAbiTest.PaddedWindowSplitsDenseMiddleFromEdgeTails (0 ms)
+[ RUN      ] RowTableKernelAbiTest.DwPadVectorFillsPaddingTaps
+[       OK ] RowTableKernelAbiTest.DwPadVectorFillsPaddingTaps (0 ms)
+[ RUN      ] RowTableKernelAbiTest.SignedInt8MaxPreservesAllRegisteredWindowContracts
+[       OK ] RowTableKernelAbiTest.SignedInt8MaxPreservesAllRegisteredWindowContracts (5 ms)
+[ RUN      ] RowTableKernelAbiTest.SignedInt8MaxEmptyAndMinimumWindowsKeepIntegerSeed
+[       OK ] RowTableKernelAbiTest.SignedInt8MaxEmptyAndMinimumWindowsKeepIntegerSeed (0 ms)
+[ RUN      ] RowTableKernelAbiTest.SignedInt8MaxDoesNotReadOrWritePastTailAllocation
+[       OK ] RowTableKernelAbiTest.SignedInt8MaxDoesNotReadOrWritePastTailAllocation (0 ms)
+[ RUN      ] RowTableKernelAbiTest.DwConvCommonArbitraryDilationAndAsymmetricGeometry
+[       OK ] RowTableKernelAbiTest.DwConvCommonArbitraryDilationAndAsymmetricGeometry (14 ms)
+[ RUN      ] RowTableKernelAbiTest.DwConvCommonStrip1xKAndKx1Geometries
+[       OK ] RowTableKernelAbiTest.DwConvCommonStrip1xKAndKx1Geometries (32 ms)
+[ RUN      ] RowTableKernelAbiTest.DwConvCommonStrip1xKDoesNotReadPastRowAllocation
+[       OK ] RowTableKernelAbiTest.DwConvCommonStrip1xKDoesNotReadPastRowAllocation (2 ms)
+[ RUN      ] RowTableKernelAbiTest.Dw7x7S1SlidingWindowDoesNotReadPastRowAllocation
+[       OK ] RowTableKernelAbiTest.Dw7x7S1SlidingWindowDoesNotReadPastRowAllocation (37 ms)
+[----------] 13 tests from RowTableKernelAbiTest (96 ms total)
+
+[----------] 4 tests from SoftmaxTest
+[ RUN      ] SoftmaxTest.SingleColumnReusesRowOnlyWhenBothPitchesAreContiguous
+[       OK ] SoftmaxTest.SingleColumnReusesRowOnlyWhenBothPitchesAreContiguous (0 ms)
+[ RUN      ] SoftmaxTest.PitchedLayoutsAndVectorTailsMatchStableReference
+[       OK ] SoftmaxTest.PitchedLayoutsAndVectorTailsMatchStableReference (26 ms)
+[ RUN      ] SoftmaxTest.ExactInPlaceAndUnalignedRowsRespectTheStorageContract
+[       OK ] SoftmaxTest.ExactInPlaceAndUnalignedRowsRespectTheStorageContract (1 ms)
+[ RUN      ] SoftmaxTest.EmptyGeometryNeverDereferencesBuffers
+[       OK ] SoftmaxTest.EmptyGeometryNeverDereferencesBuffers (0 ms)
+[----------] 4 tests from SoftmaxTest (29 ms total)
+
+[----------] 1 test from SoftmaxWorkspaceTest
+[ RUN      ] SoftmaxWorkspaceTest.SharedAllocationContractRejectsOverflow
+[       OK ] SoftmaxWorkspaceTest.SharedAllocationContractRejectsOverflow (0 ms)
+[----------] 1 test from SoftmaxWorkspaceTest (0 ms total)
+
+[----------] 3 tests from SpatialTransform
+[ RUN      ] SpatialTransform.DepthwiseWeightBlockAndMultiplierLayout
+[       OK ] SpatialTransform.DepthwiseWeightBlockAndMultiplierLayout (0 ms)
+[ RUN      ] SpatialTransform.Im2colKeepsOnlyWorkingNonImageRanksInTheFactory
+[       OK ] SpatialTransform.Im2colKeepsOnlyWorkingNonImageRanksInTheFactory (0 ms)
+[ RUN      ] SpatialTransform.Im2colAndResizeUsePhysicalPitches
+[       OK ] SpatialTransform.Im2colAndResizeUsePhysicalPitches (0 ms)
+[----------] 3 tests from SpatialTransform (0 ms total)
+
+[----------] 3 tests from KChunkRvv
+[ RUN      ] KChunkRvv.F32
+[       OK ] KChunkRvv.F32 (0 ms)
+[ RUN      ] KChunkRvv.F32Wide
+[       OK ] KChunkRvv.F32Wide (0 ms)
+[ RUN      ] KChunkRvv.F16
+[       OK ] KChunkRvv.F16 (0 ms)
+[----------] 3 tests from KChunkRvv (1 ms total)
+
+[----------] 3 tests from RvvMmt4dAddV2
+[ RUN      ] RvvMmt4dAddV2.Fp32M8N32K8Vlen1024
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_add_v2.cc:40: Skipped
+Requires vlenb=128, got 32
+
+[  SKIPPED ] RvvMmt4dAddV2.Fp32M8N32K8Vlen1024 (0 ms)
+[ RUN      ] RvvMmt4dAddV2.Fp32M8N16K8Vlen256
+[       OK ] RvvMmt4dAddV2.Fp32M8N16K8Vlen256 (1 ms)
+[ RUN      ] RvvMmt4dAddV2.Fp16M8N16K8Vlen256
+[       OK ] RvvMmt4dAddV2.Fp16M8N16K8Vlen256 (1 ms)
+[----------] 3 tests from RvvMmt4dAddV2 (4 ms total)
+
+[----------] 7 tests from SpePackContract
+[ RUN      ] SpePackContract.NativeRowPitchIsIndependentOfPhysicalGridSize
+[       OK ] SpePackContract.NativeRowPitchIsIndependentOfPhysicalGridSize (0 ms)
+[ RUN      ] SpePackContract.ByteTilesHonorUnalignedMemrefOffsets
+[       OK ] SpePackContract.ByteTilesHonorUnalignedMemrefOffsets (0 ms)
+[ RUN      ] SpePackContract.RuntimeFactorySelectsPublicRvvAtBothVectorLengths
+[       OK ] SpePackContract.RuntimeFactorySelectsPublicRvvAtBothVectorLengths (0 ms)
+[ RUN      ] SpePackContract.Float32PackByteOffsetsStridesAndPadding
+[       OK ] SpePackContract.Float32PackByteOffsetsStridesAndPadding (0 ms)
+[ RUN      ] SpePackContract.Float16PackByteOffsetsStridesAndPadding
+[       OK ] SpePackContract.Float16PackByteOffsetsStridesAndPadding (0 ms)
+[ RUN      ] SpePackContract.Float16MaskedTailPreservesBitsWithoutOverread
+[       OK ] SpePackContract.Float16MaskedTailPreservesBitsWithoutOverread (19 ms)
+[ RUN      ] SpePackContract.Float32MaskedTailPreservesBitsWithoutOverread
+[       OK ] SpePackContract.Float32MaskedTailPreservesBitsWithoutOverread (22 ms)
+[----------] 7 tests from SpePackContract (42 ms total)
+
+[----------] 2 tests from RvvPackSlide
+[ RUN      ] RvvPackSlide.M16N16PitchedRows
+[       OK ] RvvPackSlide.M16N16PitchedRows (0 ms)
+[ RUN      ] RvvPackSlide.UnalignedOutputBlockRows
+[       OK ] RvvPackSlide.UnalignedOutputBlockRows (0 ms)
+[----------] 2 tests from RvvPackSlide (0 ms total)
+
+[----------] 4 tests from RvvPermuteNarrow
+[ RUN      ] RvvPermuteNarrow.X8
+[       OK ] RvvPermuteNarrow.X8 (126 ms)
+[ RUN      ] RvvPermuteNarrow.X16
+[       OK ] RvvPermuteNarrow.X16 (128 ms)
+[ RUN      ] RvvPermuteNarrow.X32
+[       OK ] RvvPermuteNarrow.X32 (129 ms)
+[ RUN      ] RvvPermuteNarrow.X64
+[       OK ] RvvPermuteNarrow.X64 (131 ms)
+[----------] 4 tests from RvvPermuteNarrow (515 ms total)
+
+[----------] 5 tests from RvvUnaryPrecisionTest
+[ RUN      ] RvvUnaryPrecisionTest.FiniteHalfUsesIndependentNearestHalfReference
+[       OK ] RvvUnaryPrecisionTest.FiniteHalfUsesIndependentNearestHalfReference (415 ms)
+[ RUN      ] RvvUnaryPrecisionTest.OrdinaryFloatRangeReductionAndReciprocal
+[       OK ] RvvUnaryPrecisionTest.OrdinaryFloatRangeReductionAndReciprocal (14 ms)
+[ RUN      ] RvvUnaryPrecisionTest.ContiguousOffsetsInPlaceAndVectorTails
+[       OK ] RvvUnaryPrecisionTest.ContiguousOffsetsInPlaceAndVectorTails (48 ms)
+[ RUN      ] RvvUnaryPrecisionTest.QuickGeluKeepsF32ProductStaging
+[       OK ] RvvUnaryPrecisionTest.QuickGeluKeepsF32ProductStaging (7 ms)
+[ RUN      ] RvvUnaryPrecisionTest.CurrentExceptionalAndTinyTailPolicyIsUnchanged
+[       OK ] RvvUnaryPrecisionTest.CurrentExceptionalAndTinyTailPolicyIsUnchanged (0 ms)
+[----------] 5 tests from RvvUnaryPrecisionTest (486 ms total)
+
+[----------] 11 tests from ScalarF32/RowTableKernelTest
+[ RUN      ] ScalarF32/RowTableKernelTest.AvgIncludeExcludePadAcrossLayouts/0
+[       OK ] ScalarF32/RowTableKernelTest.AvgIncludeExcludePadAcrossLayouts/0 (0 ms)
+[ RUN      ] ScalarF32/RowTableKernelTest.AvgEpilogueAcrossInteriorAndEdges/0
+[       OK ] ScalarF32/RowTableKernelTest.AvgEpilogueAcrossInteriorAndEdges/0 (1 ms)
+[ RUN      ] ScalarF32/RowTableKernelTest.AvgInteriorOrderedFp32AndChannelTails/0
+[       OK ] ScalarF32/RowTableKernelTest.AvgInteriorOrderedFp32AndChannelTails/0 (0 ms)
+[ RUN      ] ScalarF32/RowTableKernelTest.MaxAllNegativeAndInfInputs/0
+[       OK ] ScalarF32/RowTableKernelTest.MaxAllNegativeAndInfInputs/0 (0 ms)
+[ RUN      ] ScalarF32/RowTableKernelTest.MaxNonfiniteAndSignedZero/0
+[       OK ] ScalarF32/RowTableKernelTest.MaxNonfiniteAndSignedZero/0 (0 ms)
+[ RUN      ] ScalarF32/RowTableKernelTest.NullTopAndBottomRows/0
+[       OK ] ScalarF32/RowTableKernelTest.NullTopAndBottomRows/0 (0 ms)
+[ RUN      ] ScalarF32/RowTableKernelTest.InputRowCountAboveRequiredIgnored/0
+[       OK ] ScalarF32/RowTableKernelTest.InputRowCountAboveRequiredIgnored/0 (0 ms)
+[ RUN      ] ScalarF32/RowTableKernelTest.ChannelTail/0
+[       OK ] ScalarF32/RowTableKernelTest.ChannelTail/0 (0 ms)
+[ RUN      ] ScalarF32/RowTableKernelTest.DwConvBiasAndClip/0
+[       OK ] ScalarF32/RowTableKernelTest.DwConvBiasAndClip/0 (0 ms)
+[ RUN      ] ScalarF32/RowTableKernelTest.StridedAndDilatedGeometry/0
+[       OK ] ScalarF32/RowTableKernelTest.StridedAndDilatedGeometry/0 (1 ms)
+[ RUN      ] ScalarF32/RowTableKernelTest.Max5x5S1/0
+[       OK ] ScalarF32/RowTableKernelTest.Max5x5S1/0 (1 ms)
+[----------] 11 tests from ScalarF32/RowTableKernelTest (6 ms total)
+
+[----------] 11 tests from ScalarF16/RowTableKernelTest
+[ RUN      ] ScalarF16/RowTableKernelTest.AvgIncludeExcludePadAcrossLayouts/0
+[       OK ] ScalarF16/RowTableKernelTest.AvgIncludeExcludePadAcrossLayouts/0 (0 ms)
+[ RUN      ] ScalarF16/RowTableKernelTest.AvgEpilogueAcrossInteriorAndEdges/0
+[       OK ] ScalarF16/RowTableKernelTest.AvgEpilogueAcrossInteriorAndEdges/0 (1 ms)
+[ RUN      ] ScalarF16/RowTableKernelTest.AvgInteriorOrderedFp32AndChannelTails/0
+[       OK ] ScalarF16/RowTableKernelTest.AvgInteriorOrderedFp32AndChannelTails/0 (0 ms)
+[ RUN      ] ScalarF16/RowTableKernelTest.MaxAllNegativeAndInfInputs/0
+[       OK ] ScalarF16/RowTableKernelTest.MaxAllNegativeAndInfInputs/0 (0 ms)
+[ RUN      ] ScalarF16/RowTableKernelTest.MaxNonfiniteAndSignedZero/0
+[       OK ] ScalarF16/RowTableKernelTest.MaxNonfiniteAndSignedZero/0 (0 ms)
+[ RUN      ] ScalarF16/RowTableKernelTest.NullTopAndBottomRows/0
+[       OK ] ScalarF16/RowTableKernelTest.NullTopAndBottomRows/0 (0 ms)
+[ RUN      ] ScalarF16/RowTableKernelTest.InputRowCountAboveRequiredIgnored/0
+[       OK ] ScalarF16/RowTableKernelTest.InputRowCountAboveRequiredIgnored/0 (0 ms)
+[ RUN      ] ScalarF16/RowTableKernelTest.ChannelTail/0
+[       OK ] ScalarF16/RowTableKernelTest.ChannelTail/0 (0 ms)
+[ RUN      ] ScalarF16/RowTableKernelTest.DwConvBiasAndClip/0
+[       OK ] ScalarF16/RowTableKernelTest.DwConvBiasAndClip/0 (0 ms)
+[ RUN      ] ScalarF16/RowTableKernelTest.StridedAndDilatedGeometry/0
+[       OK ] ScalarF16/RowTableKernelTest.StridedAndDilatedGeometry/0 (1 ms)
+[ RUN      ] ScalarF16/RowTableKernelTest.Max5x5S1/0
+[       OK ] ScalarF16/RowTableKernelTest.Max5x5S1/0 (1 ms)
+[----------] 11 tests from ScalarF16/RowTableKernelTest (7 ms total)
+
+[----------] 11 tests from RvvF32/RowTableKernelTest
+[ RUN      ] RvvF32/RowTableKernelTest.AvgIncludeExcludePadAcrossLayouts/0
+[       OK ] RvvF32/RowTableKernelTest.AvgIncludeExcludePadAcrossLayouts/0 (0 ms)
+[ RUN      ] RvvF32/RowTableKernelTest.AvgEpilogueAcrossInteriorAndEdges/0
+[       OK ] RvvF32/RowTableKernelTest.AvgEpilogueAcrossInteriorAndEdges/0 (1 ms)
+[ RUN      ] RvvF32/RowTableKernelTest.AvgInteriorOrderedFp32AndChannelTails/0
+[       OK ] RvvF32/RowTableKernelTest.AvgInteriorOrderedFp32AndChannelTails/0 (0 ms)
+[ RUN      ] RvvF32/RowTableKernelTest.MaxAllNegativeAndInfInputs/0
+[       OK ] RvvF32/RowTableKernelTest.MaxAllNegativeAndInfInputs/0 (0 ms)
+[ RUN      ] RvvF32/RowTableKernelTest.MaxNonfiniteAndSignedZero/0
+[       OK ] RvvF32/RowTableKernelTest.MaxNonfiniteAndSignedZero/0 (0 ms)
+[ RUN      ] RvvF32/RowTableKernelTest.NullTopAndBottomRows/0
+[       OK ] RvvF32/RowTableKernelTest.NullTopAndBottomRows/0 (0 ms)
+[ RUN      ] RvvF32/RowTableKernelTest.InputRowCountAboveRequiredIgnored/0
+[       OK ] RvvF32/RowTableKernelTest.InputRowCountAboveRequiredIgnored/0 (0 ms)
+[ RUN      ] RvvF32/RowTableKernelTest.ChannelTail/0
+[       OK ] RvvF32/RowTableKernelTest.ChannelTail/0 (0 ms)
+[ RUN      ] RvvF32/RowTableKernelTest.DwConvBiasAndClip/0
+[       OK ] RvvF32/RowTableKernelTest.DwConvBiasAndClip/0 (0 ms)
+[ RUN      ] RvvF32/RowTableKernelTest.StridedAndDilatedGeometry/0
+[       OK ] RvvF32/RowTableKernelTest.StridedAndDilatedGeometry/0 (1 ms)
+[ RUN      ] RvvF32/RowTableKernelTest.Max5x5S1/0
+[       OK ] RvvF32/RowTableKernelTest.Max5x5S1/0 (0 ms)
+[----------] 11 tests from RvvF32/RowTableKernelTest (5 ms total)
+
+[----------] 11 tests from RvvF16/RowTableKernelTest
+[ RUN      ] RvvF16/RowTableKernelTest.AvgIncludeExcludePadAcrossLayouts/0
+[       OK ] RvvF16/RowTableKernelTest.AvgIncludeExcludePadAcrossLayouts/0 (0 ms)
+[ RUN      ] RvvF16/RowTableKernelTest.AvgEpilogueAcrossInteriorAndEdges/0
+[       OK ] RvvF16/RowTableKernelTest.AvgEpilogueAcrossInteriorAndEdges/0 (1 ms)
+[ RUN      ] RvvF16/RowTableKernelTest.AvgInteriorOrderedFp32AndChannelTails/0
+[       OK ] RvvF16/RowTableKernelTest.AvgInteriorOrderedFp32AndChannelTails/0 (0 ms)
+[ RUN      ] RvvF16/RowTableKernelTest.MaxAllNegativeAndInfInputs/0
+[       OK ] RvvF16/RowTableKernelTest.MaxAllNegativeAndInfInputs/0 (0 ms)
+[ RUN      ] RvvF16/RowTableKernelTest.MaxNonfiniteAndSignedZero/0
+[       OK ] RvvF16/RowTableKernelTest.MaxNonfiniteAndSignedZero/0 (0 ms)
+[ RUN      ] RvvF16/RowTableKernelTest.NullTopAndBottomRows/0
+[       OK ] RvvF16/RowTableKernelTest.NullTopAndBottomRows/0 (0 ms)
+[ RUN      ] RvvF16/RowTableKernelTest.InputRowCountAboveRequiredIgnored/0
+[       OK ] RvvF16/RowTableKernelTest.InputRowCountAboveRequiredIgnored/0 (0 ms)
+[ RUN      ] RvvF16/RowTableKernelTest.ChannelTail/0
+[       OK ] RvvF16/RowTableKernelTest.ChannelTail/0 (0 ms)
+[ RUN      ] RvvF16/RowTableKernelTest.DwConvBiasAndClip/0
+[       OK ] RvvF16/RowTableKernelTest.DwConvBiasAndClip/0 (0 ms)
+[ RUN      ] RvvF16/RowTableKernelTest.StridedAndDilatedGeometry/0
+[       OK ] RvvF16/RowTableKernelTest.StridedAndDilatedGeometry/0 (1 ms)
+[ RUN      ] RvvF16/RowTableKernelTest.Max5x5S1/0
+[       OK ] RvvF16/RowTableKernelTest.Max5x5S1/0 (0 ms)
+[----------] 11 tests from RvvF16/RowTableKernelTest (5 ms total)
+
+[----------] 8 tests from Full/RowTableKernelFullTest
+[ RUN      ] Full/RowTableKernelFullTest.DwTargetBlockAndTails/Scalar_f32
+[       OK ] Full/RowTableKernelFullTest.DwTargetBlockAndTails/Scalar_f32 (134 ms)
+[ RUN      ] Full/RowTableKernelFullTest.DwTargetBlockAndTails/Scalar_f16
+[       OK ] Full/RowTableKernelFullTest.DwTargetBlockAndTails/Scalar_f16 (130 ms)
+[ RUN      ] Full/RowTableKernelFullTest.DwTargetBlockAndTails/Rvv_f32
+[       OK ] Full/RowTableKernelFullTest.DwTargetBlockAndTails/Rvv_f32 (20 ms)
+[ RUN      ] Full/RowTableKernelFullTest.DwTargetBlockAndTails/Rvv_f16
+[       OK ] Full/RowTableKernelFullTest.DwTargetBlockAndTails/Rvv_f16 (37 ms)
+[ RUN      ] Full/RowTableKernelFullTest.Dw7x7S1P3ZeroVsNonZeroPadAndSmallWidths/Scalar_f32
+[       OK ] Full/RowTableKernelFullTest.Dw7x7S1P3ZeroVsNonZeroPadAndSmallWidths/Scalar_f32 (665 ms)
+[ RUN      ] Full/RowTableKernelFullTest.Dw7x7S1P3ZeroVsNonZeroPadAndSmallWidths/Scalar_f16
+[       OK ] Full/RowTableKernelFullTest.Dw7x7S1P3ZeroVsNonZeroPadAndSmallWidths/Scalar_f16 (2123 ms)
+[ RUN      ] Full/RowTableKernelFullTest.Dw7x7S1P3ZeroVsNonZeroPadAndSmallWidths/Rvv_f32
+[       OK ] Full/RowTableKernelFullTest.Dw7x7S1P3ZeroVsNonZeroPadAndSmallWidths/Rvv_f32 (125 ms)
+[ RUN      ] Full/RowTableKernelFullTest.Dw7x7S1P3ZeroVsNonZeroPadAndSmallWidths/Rvv_f16
+[       OK ] Full/RowTableKernelFullTest.Dw7x7S1P3ZeroVsNonZeroPadAndSmallWidths/Rvv_f16 (257 ms)
+[----------] 8 tests from Full/RowTableKernelFullTest (3495 ms total)
+
+[----------] 12 tests from SPINETEST/RvvFillNS8
+[ RUN      ] SPINETEST/RvvFillNS8._/_N1_i0
+[       OK ] SPINETEST/RvvFillNS8._/_N1_i0 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS8._/_N15_i1
+[       OK ] SPINETEST/RvvFillNS8._/_N15_i1 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS8._/_N31_i2
+[       OK ] SPINETEST/RvvFillNS8._/_N31_i2 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS8._/_N63_i3
+[       OK ] SPINETEST/RvvFillNS8._/_N63_i3 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS8._/_N127_i4
+[       OK ] SPINETEST/RvvFillNS8._/_N127_i4 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS8._/_N129_i5
+[       OK ] SPINETEST/RvvFillNS8._/_N129_i5 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS8._/_N267_i6
+[       OK ] SPINETEST/RvvFillNS8._/_N267_i6 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS8._/_N2047_i7
+[       OK ] SPINETEST/RvvFillNS8._/_N2047_i7 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS8._/_N2048_i8
+[       OK ] SPINETEST/RvvFillNS8._/_N2048_i8 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS8._/_N4095_i9
+[       OK ] SPINETEST/RvvFillNS8._/_N4095_i9 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS8._/_N8191_i10
+[       OK ] SPINETEST/RvvFillNS8._/_N8191_i10 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS8._/_N8192_i11
+[       OK ] SPINETEST/RvvFillNS8._/_N8192_i11 (0 ms)
+[----------] 12 tests from SPINETEST/RvvFillNS8 (3 ms total)
+
+[----------] 12 tests from SPINETEST/RvvFillNS16
+[ RUN      ] SPINETEST/RvvFillNS16._/_N1_i0
+[       OK ] SPINETEST/RvvFillNS16._/_N1_i0 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS16._/_N15_i1
+[       OK ] SPINETEST/RvvFillNS16._/_N15_i1 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS16._/_N31_i2
+[       OK ] SPINETEST/RvvFillNS16._/_N31_i2 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS16._/_N63_i3
+[       OK ] SPINETEST/RvvFillNS16._/_N63_i3 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS16._/_N127_i4
+[       OK ] SPINETEST/RvvFillNS16._/_N127_i4 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS16._/_N129_i5
+[       OK ] SPINETEST/RvvFillNS16._/_N129_i5 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS16._/_N267_i6
+[       OK ] SPINETEST/RvvFillNS16._/_N267_i6 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS16._/_N2047_i7
+[       OK ] SPINETEST/RvvFillNS16._/_N2047_i7 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS16._/_N2048_i8
+[       OK ] SPINETEST/RvvFillNS16._/_N2048_i8 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS16._/_N4095_i9
+[       OK ] SPINETEST/RvvFillNS16._/_N4095_i9 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS16._/_N8191_i10
+[       OK ] SPINETEST/RvvFillNS16._/_N8191_i10 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS16._/_N8192_i11
+[       OK ] SPINETEST/RvvFillNS16._/_N8192_i11 (1 ms)
+[----------] 12 tests from SPINETEST/RvvFillNS16 (3 ms total)
+
+[----------] 12 tests from SPINETEST/RvvFillNS32
+[ RUN      ] SPINETEST/RvvFillNS32._/_N1_i0
+[       OK ] SPINETEST/RvvFillNS32._/_N1_i0 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS32._/_N15_i1
+[       OK ] SPINETEST/RvvFillNS32._/_N15_i1 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS32._/_N31_i2
+[       OK ] SPINETEST/RvvFillNS32._/_N31_i2 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS32._/_N63_i3
+[       OK ] SPINETEST/RvvFillNS32._/_N63_i3 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS32._/_N127_i4
+[       OK ] SPINETEST/RvvFillNS32._/_N127_i4 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS32._/_N129_i5
+[       OK ] SPINETEST/RvvFillNS32._/_N129_i5 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS32._/_N267_i6
+[       OK ] SPINETEST/RvvFillNS32._/_N267_i6 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS32._/_N2047_i7
+[       OK ] SPINETEST/RvvFillNS32._/_N2047_i7 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS32._/_N2048_i8
+[       OK ] SPINETEST/RvvFillNS32._/_N2048_i8 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS32._/_N4095_i9
+[       OK ] SPINETEST/RvvFillNS32._/_N4095_i9 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS32._/_N8191_i10
+[       OK ] SPINETEST/RvvFillNS32._/_N8191_i10 (0 ms)
+[ RUN      ] SPINETEST/RvvFillNS32._/_N8192_i11
+[       OK ] SPINETEST/RvvFillNS32._/_N8192_i11 (1 ms)
+[----------] 12 tests from SPINETEST/RvvFillNS32 (3 ms total)
+
+[----------] 6 tests from SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k8x8_s8x8_d1x1_c4
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k8x8_s8x8_d1x1_c4._/oh1_ow1
+[       OK ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k8x8_s8x8_d1x1_c4._/oh1_ow1 (0 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k8x8_s8x8_d1x1_c4._/oh1_ow15
+[       OK ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k8x8_s8x8_d1x1_c4._/oh1_ow15 (1 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k8x8_s8x8_d1x1_c4._/oh4_ow4
+[       OK ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k8x8_s8x8_d1x1_c4._/oh4_ow4 (1 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k8x8_s8x8_d1x1_c4._/oh5_ow7
+[       OK ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k8x8_s8x8_d1x1_c4._/oh5_ow7 (3 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k8x8_s8x8_d1x1_c4._/oh16_ow16
+[       OK ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k8x8_s8x8_d1x1_c4._/oh16_ow16 (21 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k8x8_s8x8_d1x1_c4._/oh40_ow40
+[       OK ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k8x8_s8x8_d1x1_c4._/oh40_ow40 (136 ms)
+[----------] 6 tests from SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k8x8_s8x8_d1x1_c4 (166 ms total)
+
+[----------] 6 tests from SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k16x16_s16x16_d1x1_c4
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k16x16_s16x16_d1x1_c4._/oh1_ow1
+[       OK ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k16x16_s16x16_d1x1_c4._/oh1_ow1 (2 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k16x16_s16x16_d1x1_c4._/oh1_ow15
+[       OK ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k16x16_s16x16_d1x1_c4._/oh1_ow15 (5 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k16x16_s16x16_d1x1_c4._/oh4_ow4
+[       OK ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k16x16_s16x16_d1x1_c4._/oh4_ow4 (5 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k16x16_s16x16_d1x1_c4._/oh5_ow7
+[       OK ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k16x16_s16x16_d1x1_c4._/oh5_ow7 (13 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k16x16_s16x16_d1x1_c4._/oh16_ow16
+[       OK ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k16x16_s16x16_d1x1_c4._/oh16_ow16 (85 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k16x16_s16x16_d1x1_c4._/oh40_ow40
+[       OK ] SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k16x16_s16x16_d1x1_c4._/oh40_ow40 (558 ms)
+[----------] 6 tests from SPINETEST/RvvIm2colPack2d_f32f32_m16k8_k16x16_s16x16_d1x1_c4 (671 ms total)
+
+[----------] 20 tests from SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh1_ow8
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh1_ow8 (0 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh7_ow8
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh7_ow8 (1 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh8_ow8
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh8_ow8 (1 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh8_ow16
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh8_ow16 (3 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh16_ow8
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh16_ow8 (3 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh16_ow16
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh16_ow16 (7 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh9_ow16
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh9_ow16 (4 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh17_ow8
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh17_ow8 (3 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh16_ow32
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh16_ow32 (14 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh32_ow16
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh32_ow16 (14 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh32_ow32
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh32_ow32 (28 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh32_ow64
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh32_ow64 (56 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh64_ow32
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh64_ow32 (56 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh49_ow48
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh49_ow48 (64 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh48_ow65
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh48_ow65 (85 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh48_ow129
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh48_ow129 (167 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh64_ow64
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh64_ow64 (111 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh112_ow112
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh112_ow112 (340 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh128_ow64
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh128_ow64 (222 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh64_ow128
+[       OK ] SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4._/oh64_ow128 (227 ms)
+[----------] 20 tests from SPINETEST/RvvIm2colPack2d_s8s8_m8n8_k7x8_s2x2_d1x1_c4 (1417 ms total)
+
+[----------] 20 tests from SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh1_ow8
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh1_ow8 (0 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh7_ow8
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh7_ow8 (0 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh8_ow8
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh8_ow8 (0 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh8_ow16
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh8_ow16 (1 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh16_ow8
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh16_ow8 (1 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh16_ow16
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh16_ow16 (3 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh9_ow16
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh9_ow16 (1 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh17_ow8
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh17_ow8 (1 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh16_ow32
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh16_ow32 (5 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh32_ow16
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh32_ow16 (5 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh32_ow32
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh32_ow32 (11 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh32_ow64
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh32_ow64 (23 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh64_ow32
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh64_ow32 (23 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh49_ow48
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh49_ow48 (26 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh48_ow65
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh48_ow65 (35 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh48_ow129
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh48_ow129 (69 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh64_ow64
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh64_ow64 (45 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh112_ow112
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh112_ow112 (139 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh128_ow64
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh128_ow64 (91 ms)
+[ RUN      ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh64_ow128
+[       OK ] SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4._/oh64_ow128 (91 ms)
+[----------] 20 tests from SPINETEST/RvvIm2colPack2d_f16f16_m16k8_k3x4_s2x2_d1x1_c4 (582 ms total)
+
+[----------] 7 tests from SPINETEST/RvvMemcpyS8
+[ RUN      ] SPINETEST/RvvMemcpyS8._/_N1_i0
+[       OK ] SPINETEST/RvvMemcpyS8._/_N1_i0 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpyS8._/_N15_i1
+[       OK ] SPINETEST/RvvMemcpyS8._/_N15_i1 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpyS8._/_N31_i2
+[       OK ] SPINETEST/RvvMemcpyS8._/_N31_i2 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpyS8._/_N63_i3
+[       OK ] SPINETEST/RvvMemcpyS8._/_N63_i3 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpyS8._/_N127_i4
+[       OK ] SPINETEST/RvvMemcpyS8._/_N127_i4 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpyS8._/_N129_i5
+[       OK ] SPINETEST/RvvMemcpyS8._/_N129_i5 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpyS8._/_N267_i6
+[       OK ] SPINETEST/RvvMemcpyS8._/_N267_i6 (0 ms)
+[----------] 7 tests from SPINETEST/RvvMemcpyS8 (0 ms total)
+
+[----------] 7 tests from SPINETEST/RvvMemcpyS16
+[ RUN      ] SPINETEST/RvvMemcpyS16._/_N1_i0
+[       OK ] SPINETEST/RvvMemcpyS16._/_N1_i0 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpyS16._/_N15_i1
+[       OK ] SPINETEST/RvvMemcpyS16._/_N15_i1 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpyS16._/_N31_i2
+[       OK ] SPINETEST/RvvMemcpyS16._/_N31_i2 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpyS16._/_N63_i3
+[       OK ] SPINETEST/RvvMemcpyS16._/_N63_i3 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpyS16._/_N127_i4
+[       OK ] SPINETEST/RvvMemcpyS16._/_N127_i4 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpyS16._/_N129_i5
+[       OK ] SPINETEST/RvvMemcpyS16._/_N129_i5 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpyS16._/_N267_i6
+[       OK ] SPINETEST/RvvMemcpyS16._/_N267_i6 (0 ms)
+[----------] 7 tests from SPINETEST/RvvMemcpyS16 (0 ms total)
+
+[----------] 7 tests from SPINETEST/RvvMemcpyS32
+[ RUN      ] SPINETEST/RvvMemcpyS32._/_N1_i0
+[       OK ] SPINETEST/RvvMemcpyS32._/_N1_i0 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpyS32._/_N15_i1
+[       OK ] SPINETEST/RvvMemcpyS32._/_N15_i1 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpyS32._/_N31_i2
+[       OK ] SPINETEST/RvvMemcpyS32._/_N31_i2 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpyS32._/_N63_i3
+[       OK ] SPINETEST/RvvMemcpyS32._/_N63_i3 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpyS32._/_N127_i4
+[       OK ] SPINETEST/RvvMemcpyS32._/_N127_i4 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpyS32._/_N129_i5
+[       OK ] SPINETEST/RvvMemcpyS32._/_N129_i5 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpyS32._/_N267_i6
+[       OK ] SPINETEST/RvvMemcpyS32._/_N267_i6 (0 ms)
+[----------] 7 tests from SPINETEST/RvvMemcpyS32 (0 ms total)
+
+[----------] 56 tests from SPINETEST/RvvMemcpy2dF16
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N1_C1_i0
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N1_C1_i0 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N1_C4_i1
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N1_C4_i1 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N1_C8_i2
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N1_C8_i2 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N1_C16_i3
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N1_C16_i3 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N1_C32_i4
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N1_C32_i4 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N1_C63_i5
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N1_C63_i5 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N1_C128_i6
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N1_C128_i6 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N1_C1029_i7
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N1_C1029_i7 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N4_C1_i8
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N4_C1_i8 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N4_C4_i9
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N4_C4_i9 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N4_C8_i10
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N4_C8_i10 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N4_C16_i11
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N4_C16_i11 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N4_C32_i12
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N4_C32_i12 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N4_C63_i13
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N4_C63_i13 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N4_C128_i14
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N4_C128_i14 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N4_C1029_i15
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N4_C1029_i15 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N8_C1_i16
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N8_C1_i16 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N8_C4_i17
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N8_C4_i17 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N8_C8_i18
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N8_C8_i18 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N8_C16_i19
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N8_C16_i19 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N8_C32_i20
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N8_C32_i20 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N8_C63_i21
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N8_C63_i21 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N8_C128_i22
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N8_C128_i22 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N8_C1029_i23
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N8_C1029_i23 (1 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N16_C1_i24
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N16_C1_i24 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N16_C4_i25
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N16_C4_i25 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N16_C8_i26
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N16_C8_i26 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N16_C16_i27
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N16_C16_i27 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N16_C32_i28
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N16_C32_i28 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N16_C63_i29
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N16_C63_i29 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N16_C128_i30
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N16_C128_i30 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N16_C1029_i31
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N16_C1029_i31 (3 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N32_C1_i32
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N32_C1_i32 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N32_C4_i33
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N32_C4_i33 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N32_C8_i34
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N32_C8_i34 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N32_C16_i35
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N32_C16_i35 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N32_C32_i36
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N32_C32_i36 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N32_C63_i37
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N32_C63_i37 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N32_C128_i38
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N32_C128_i38 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N32_C1029_i39
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N32_C1029_i39 (6 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N128_C1_i40
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N128_C1_i40 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N128_C4_i41
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N128_C4_i41 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N128_C8_i42
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N128_C8_i42 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N128_C16_i43
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N128_C16_i43 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N128_C32_i44
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N128_C32_i44 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N128_C63_i45
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N128_C63_i45 (1 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N128_C128_i46
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N128_C128_i46 (3 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N128_C1029_i47
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N128_C1029_i47 (25 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N1029_C1_i48
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N1029_C1_i48 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N1029_C4_i49
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N1029_C4_i49 (1 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N1029_C8_i50
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N1029_C8_i50 (1 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N1029_C16_i51
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N1029_C16_i51 (3 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N1029_C32_i52
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N1029_C32_i52 (6 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N1029_C63_i53
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N1029_C63_i53 (12 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N1029_C128_i54
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N1029_C128_i54 (25 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF16._/_N1029_C1029_i55
+[       OK ] SPINETEST/RvvMemcpy2dF16._/_N1029_C1029_i55 (205 ms)
+[----------] 56 tests from SPINETEST/RvvMemcpy2dF16 (307 ms total)
+
+[----------] 56 tests from SPINETEST/RvvMemcpy2dF32
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N1_C1_i0
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N1_C1_i0 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N1_C4_i1
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N1_C4_i1 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N1_C8_i2
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N1_C8_i2 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N1_C16_i3
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N1_C16_i3 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N1_C32_i4
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N1_C32_i4 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N1_C63_i5
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N1_C63_i5 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N1_C128_i6
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N1_C128_i6 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N1_C1029_i7
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N1_C1029_i7 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N4_C1_i8
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N4_C1_i8 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N4_C4_i9
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N4_C4_i9 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N4_C8_i10
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N4_C8_i10 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N4_C16_i11
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N4_C16_i11 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N4_C32_i12
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N4_C32_i12 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N4_C63_i13
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N4_C63_i13 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N4_C128_i14
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N4_C128_i14 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N4_C1029_i15
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N4_C1029_i15 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N8_C1_i16
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N8_C1_i16 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N8_C4_i17
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N8_C4_i17 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N8_C8_i18
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N8_C8_i18 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N8_C16_i19
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N8_C16_i19 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N8_C32_i20
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N8_C32_i20 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N8_C63_i21
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N8_C63_i21 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N8_C128_i22
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N8_C128_i22 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N8_C1029_i23
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N8_C1029_i23 (1 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N16_C1_i24
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N16_C1_i24 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N16_C4_i25
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N16_C4_i25 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N16_C8_i26
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N16_C8_i26 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N16_C16_i27
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N16_C16_i27 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N16_C32_i28
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N16_C32_i28 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N16_C63_i29
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N16_C63_i29 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N16_C128_i30
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N16_C128_i30 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N16_C1029_i31
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N16_C1029_i31 (3 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N32_C1_i32
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N32_C1_i32 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N32_C4_i33
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N32_C4_i33 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N32_C8_i34
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N32_C8_i34 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N32_C16_i35
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N32_C16_i35 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N32_C32_i36
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N32_C32_i36 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N32_C63_i37
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N32_C63_i37 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N32_C128_i38
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N32_C128_i38 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N32_C1029_i39
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N32_C1029_i39 (6 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N128_C1_i40
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N128_C1_i40 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N128_C4_i41
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N128_C4_i41 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N128_C8_i42
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N128_C8_i42 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N128_C16_i43
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N128_C16_i43 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N128_C32_i44
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N128_C32_i44 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N128_C63_i45
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N128_C63_i45 (1 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N128_C128_i46
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N128_C128_i46 (3 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N128_C1029_i47
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N128_C1029_i47 (25 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N1029_C1_i48
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N1029_C1_i48 (0 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N1029_C4_i49
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N1029_C4_i49 (1 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N1029_C8_i50
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N1029_C8_i50 (1 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N1029_C16_i51
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N1029_C16_i51 (3 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N1029_C32_i52
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N1029_C32_i52 (6 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N1029_C63_i53
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N1029_C63_i53 (12 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N1029_C128_i54
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N1029_C128_i54 (26 ms)
+[ RUN      ] SPINETEST/RvvMemcpy2dF32._/_N1029_C1029_i55
+[       OK ] SPINETEST/RvvMemcpy2dF32._/_N1029_C1029_i55 (209 ms)
+[----------] 56 tests from SPINETEST/RvvMemcpy2dF32 (312 ms total)
+
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M1_N1_K1
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M1_N1_K1 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M4_N8_K4
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M4_N8_K4 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M8_N8_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M8_N8_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M4_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M4_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M8_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M8_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M8_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M8_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M5_N17_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M5_N17_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M9_N33_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M9_N33_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M8_N32_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M8_N32_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M16_N64_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M16_N64_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M32_N128_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M32_N128_K32 (1 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M64_N256_K64
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M64_N256_K64 (10 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M128_N512_K128
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M128_N512_K128 (80 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M4_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M4_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M8_N16_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M8_N16_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M16_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0._/_M16_N32_K8 (0 ms)
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b0 (95 ms total)
+
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M1_N1_K1
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M1_N1_K1 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M4_N8_K4
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M4_N8_K4 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M8_N8_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M8_N8_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M4_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M4_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M8_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M8_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M8_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M8_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M5_N17_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M5_N17_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M9_N33_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M9_N33_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M8_N32_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M8_N32_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M16_N64_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M16_N64_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M32_N128_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M32_N128_K32 (1 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M64_N256_K64
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M64_N256_K64 (10 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M128_N512_K128
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M128_N512_K128 (79 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M4_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M4_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M8_N16_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M8_N16_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M16_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0._/_M16_N32_K8 (0 ms)
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b0 (95 ms total)
+
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M1_N1_K1
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M1_N1_K1 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M4_N8_K4
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M4_N8_K4 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M8_N8_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M8_N8_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M4_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M4_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M8_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M8_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M8_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M8_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M5_N17_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M5_N17_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M9_N33_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M9_N33_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M8_N32_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M8_N32_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M16_N64_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M16_N64_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M32_N128_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M32_N128_K32 (1 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M64_N256_K64
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M64_N256_K64 (11 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M128_N512_K128
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M128_N512_K128 (80 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M4_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M4_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M8_N16_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M8_N16_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M16_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1._/_M16_N32_K8 (0 ms)
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_aligned_bias_clip_b1 (95 ms total)
+
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M1_N1_K1
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M1_N1_K1 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M4_N8_K4
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M4_N8_K4 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M8_N8_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M8_N8_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M4_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M4_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M8_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M8_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M8_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M8_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M5_N17_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M5_N17_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M9_N33_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M9_N33_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M8_N32_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M8_N32_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M16_N64_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M16_N64_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M32_N128_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M32_N128_K32 (1 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M64_N256_K64
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M64_N256_K64 (10 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M128_N512_K128
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M128_N512_K128 (79 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M4_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M4_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M8_N16_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M8_N16_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M16_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1._/_M16_N32_K8 (0 ms)
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_bias_clip_b1 (95 ms total)
+
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M1_N1_K1
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M1_N1_K1 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M4_N8_K4
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M4_N8_K4 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M8_N8_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M8_N8_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M4_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M4_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M8_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M8_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M8_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M8_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M5_N17_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M5_N17_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M9_N33_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M9_N33_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M8_N32_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M8_N32_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M16_N64_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M16_N64_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M32_N128_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M32_N128_K32 (1 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M64_N256_K64
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M64_N256_K64 (10 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M128_N512_K128
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M128_N512_K128 (80 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M4_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M4_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M8_N16_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M8_N16_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M16_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0._/_M16_N32_K8 (0 ms)
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_aligned_bias_clip_b0 (95 ms total)
+
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M1_N1_K1
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M1_N1_K1 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M4_N8_K4
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M4_N8_K4 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M8_N8_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M8_N8_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M4_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M4_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M8_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M8_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M8_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M8_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M5_N17_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M5_N17_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M9_N33_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M9_N33_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M8_N32_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M8_N32_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M16_N64_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M16_N64_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M32_N128_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M32_N128_K32 (1 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M64_N256_K64
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M64_N256_K64 (11 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M128_N512_K128
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M128_N512_K128 (80 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M4_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M4_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M8_N16_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M8_N16_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M16_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0._/_M16_N32_K8 (0 ms)
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f16f16f16_m4n16k8_exact_bias_clip_b0 (95 ms total)
+
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M1_N1_K1
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M1_N1_K1 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M4_N8_K4
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M4_N8_K4 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M8_N8_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M8_N8_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M4_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M4_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M8_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M8_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M8_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M8_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M5_N17_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M5_N17_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M9_N33_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M9_N33_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M8_N32_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M8_N32_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M16_N64_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M16_N64_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M32_N128_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M32_N128_K32 (1 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M64_N256_K64
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M64_N256_K64 (10 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M128_N512_K128
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M128_N512_K128 (79 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M4_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M4_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M8_N16_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M8_N16_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M16_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar._/_M16_N32_K8 (0 ms)
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f16f16f16_m8n16k8_exact_mulscalar (94 ms total)
+
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M1_N1_K1
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M1_N1_K1 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M4_N8_K4
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M4_N8_K4 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M8_N8_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M8_N8_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M4_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M4_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M8_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M8_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M8_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M8_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M5_N17_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M5_N17_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M9_N33_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M9_N33_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M8_N32_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M8_N32_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M16_N64_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M16_N64_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M32_N128_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M32_N128_K32 (1 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M64_N256_K64
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M64_N256_K64 (11 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M128_N512_K128
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M128_N512_K128 (80 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M4_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M4_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M8_N16_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M8_N16_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M16_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0._/_M16_N32_K8 (0 ms)
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b0 (96 ms total)
+
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M1_N1_K1
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M1_N1_K1 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M4_N8_K4
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M4_N8_K4 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M8_N8_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M8_N8_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M4_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M4_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M8_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M8_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M8_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M8_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M5_N17_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M5_N17_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M9_N33_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M9_N33_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M8_N32_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M8_N32_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M16_N64_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M16_N64_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M32_N128_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M32_N128_K32 (1 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M64_N256_K64
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M64_N256_K64 (11 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M128_N512_K128
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M128_N512_K128 (80 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M4_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M4_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M8_N16_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M8_N16_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M16_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0._/_M16_N32_K8 (0 ms)
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b0 (95 ms total)
+
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M1_N1_K1
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M1_N1_K1 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M4_N8_K4
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M4_N8_K4 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M8_N8_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M8_N8_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M4_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M4_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M8_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M8_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M8_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M8_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M5_N17_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M5_N17_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M9_N33_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M9_N33_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M8_N32_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M8_N32_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M16_N64_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M16_N64_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M32_N128_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M32_N128_K32 (1 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M64_N256_K64
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M64_N256_K64 (11 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M128_N512_K128
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M128_N512_K128 (81 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M4_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M4_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M8_N16_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M8_N16_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M16_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1._/_M16_N32_K8 (0 ms)
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_aligned_bias_clip_b1 (97 ms total)
+
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M1_N1_K1
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M1_N1_K1 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M4_N8_K4
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M4_N8_K4 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M8_N8_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M8_N8_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M4_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M4_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M8_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M8_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M8_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M8_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M5_N17_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M5_N17_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M9_N33_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M9_N33_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M8_N32_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M8_N32_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M16_N64_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M16_N64_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M32_N128_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M32_N128_K32 (1 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M64_N256_K64
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M64_N256_K64 (11 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M128_N512_K128
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M128_N512_K128 (81 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M4_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M4_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M8_N16_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M8_N16_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M16_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1._/_M16_N32_K8 (0 ms)
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_bias_clip_b1 (98 ms total)
+
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M1_N1_K1
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M1_N1_K1 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M4_N8_K4
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M4_N8_K4 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M8_N8_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M8_N8_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M4_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M4_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M8_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M8_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M8_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M8_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M5_N17_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M5_N17_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M9_N33_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M9_N33_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M8_N32_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M8_N32_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M16_N64_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M16_N64_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M32_N128_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M32_N128_K32 (1 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M64_N256_K64
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M64_N256_K64 (11 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M128_N512_K128
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M128_N512_K128 (80 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M4_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M4_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M8_N16_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M8_N16_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M16_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0._/_M16_N32_K8 (0 ms)
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_aligned_bias_clip_b0 (96 ms total)
+
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M1_N1_K1
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M1_N1_K1 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M4_N8_K4
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M4_N8_K4 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M8_N8_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M8_N8_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M4_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M4_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M8_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M8_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M8_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M8_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M5_N17_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M5_N17_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M9_N33_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M9_N33_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M8_N32_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M8_N32_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M16_N64_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M16_N64_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M32_N128_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M32_N128_K32 (1 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M64_N256_K64
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M64_N256_K64 (11 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M128_N512_K128
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M128_N512_K128 (80 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M4_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M4_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M8_N16_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M8_N16_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M16_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0._/_M16_N32_K8 (0 ms)
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m4n16k8_exact_bias_clip_b0 (96 ms total)
+
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M1_N1_K1
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M1_N1_K1 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M4_N8_K4
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M4_N8_K4 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M8_N8_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M8_N8_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M4_N16_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M4_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M8_N16_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M8_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M8_N32_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M8_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M5_N17_K9
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M5_N17_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M9_N33_K9
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M9_N33_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M8_N32_K16
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M8_N32_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M16_N64_K16
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M16_N64_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M32_N128_K32
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M32_N128_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M64_N256_K64
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M64_N256_K64 (1 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M128_N512_K128
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M128_N512_K128 (5 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M4_N32_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M4_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M8_N16_K32
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M8_N16_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M16_N32_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M16_N32_K8 (0 ms)
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0 (9 ms total)
+
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M1_N1_K1
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M1_N1_K1 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M4_N8_K4
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M4_N8_K4 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M8_N8_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M8_N8_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M4_N16_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M4_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M8_N16_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M8_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M8_N32_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M8_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M5_N17_K9
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M5_N17_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M9_N33_K9
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M9_N33_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M8_N32_K16
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M8_N32_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M16_N64_K16
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M16_N64_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M32_N128_K32
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M32_N128_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M64_N256_K64
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M64_N256_K64 (1 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M128_N512_K128
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M128_N512_K128 (5 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M4_N32_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M4_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M8_N16_K32
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M8_N16_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M16_N32_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M16_N32_K8 (0 ms)
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1 (9 ms total)
+
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M1_N1_K1
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M1_N1_K1 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M4_N8_K4
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M4_N8_K4 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M8_N8_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M8_N8_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M4_N16_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M4_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M8_N16_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M8_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M8_N32_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M8_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M5_N17_K9
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M5_N17_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M9_N33_K9
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M9_N33_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M8_N32_K16
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M8_N32_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M16_N64_K16
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M16_N64_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M32_N128_K32
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M32_N128_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M64_N256_K64
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M64_N256_K64 (1 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M128_N512_K128
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M128_N512_K128 (5 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M4_N32_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M4_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M8_N16_K32
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M8_N16_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M16_N32_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M16_N32_K8 (0 ms)
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none (9 ms total)
+
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M1_N1_K1
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M1_N1_K1 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M4_N8_K4
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M4_N8_K4 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M8_N8_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M8_N8_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M4_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M4_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M8_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M8_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M8_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M8_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M5_N17_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M5_N17_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M9_N33_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M9_N33_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M8_N32_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M8_N32_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M16_N64_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M16_N64_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M32_N128_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M32_N128_K32 (1 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M64_N256_K64
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M64_N256_K64 (10 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M128_N512_K128
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M128_N512_K128 (79 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M4_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M4_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M8_N16_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M8_N16_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M16_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar._/_M16_N32_K8 (0 ms)
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_mulscalar (94 ms total)
+
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M1_N1_K1
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M1_N1_K1 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M4_N8_K4
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M4_N8_K4 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M8_N8_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M8_N8_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M4_N16_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M4_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M8_N16_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M8_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M8_N32_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M8_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M5_N17_K9
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M5_N17_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M9_N33_K9
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M9_N33_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M8_N32_K16
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M8_N32_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M16_N64_K16
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M16_N64_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M32_N128_K32
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M32_N128_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M64_N256_K64
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M64_N256_K64 (1 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M128_N512_K128
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M128_N512_K128 (5 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M4_N32_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M4_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M8_N16_K32
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M8_N16_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M16_N32_K8
+/t/build/src-main72g/tests/unit-tests/rvv/test_mmt4d_transb.cc:118: Skipped
+__riscv_vlenb() must equal vlenb!
+
+
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M16_N32_K8 (0 ms)
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar (9 ms total)
+
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M1_N1_K1
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M1_N1_K1 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M4_N8_K4
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M4_N8_K4 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M8_N8_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M8_N8_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M4_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M4_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M8_N16_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M8_N16_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M8_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M8_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M5_N17_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M5_N17_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M9_N33_K9
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M9_N33_K9 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M8_N32_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M8_N32_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M16_N64_K16
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M16_N64_K16 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M32_N128_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M32_N128_K32 (1 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M64_N256_K64
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M64_N256_K64 (10 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M128_N512_K128
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M128_N512_K128 (79 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M4_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M4_N32_K8 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M8_N16_K32
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M8_N16_K32 (0 ms)
+[ RUN      ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M16_N32_K8
+[       OK ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none._/_M16_N32_K8 (0 ms)
+[----------] 16 tests from SPINETEST/RvvMmt4dTransb_f32f32f32_m8n16k8_exact_none (95 ms total)
+
+[----------] 15 tests from SPINETEST/RvvPack_x8x8m8n8in0out0
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M1_N1
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M1_N1 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M7_N7
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M7_N7 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M7_N8
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M7_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M8_N7
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M8_N7 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M8_N8
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M8_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M8_N16
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M8_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M16_N8
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M16_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M9_N9
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M9_N9 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M9_N16
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M9_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M16_N16
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M16_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M16_N32
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M16_N32 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M32_N16
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M32_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M32_N32
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M32_N32 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M64_N64
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M64_N64 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M127_N127
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out0._/M127_N127 (2 ms)
+[----------] 15 tests from SPINETEST/RvvPack_x8x8m8n8in0out0 (5 ms total)
+
+[----------] 15 tests from SPINETEST/RvvPack_x8x8m8n8in0out1
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M1_N1
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M1_N1 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M7_N7
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M7_N7 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M7_N8
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M7_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M8_N7
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M8_N7 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M8_N8
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M8_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M8_N16
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M8_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M16_N8
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M16_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M9_N9
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M9_N9 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M9_N16
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M9_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M16_N16
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M16_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M16_N32
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M16_N32 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M32_N16
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M32_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M32_N32
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M32_N32 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M64_N64
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M64_N64 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M127_N127
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in0out1._/M127_N127 (2 ms)
+[----------] 15 tests from SPINETEST/RvvPack_x8x8m8n8in0out1 (5 ms total)
+
+[----------] 15 tests from SPINETEST/RvvPack_x8x8m8n8in1out0
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M1_N1
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M1_N1 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M7_N7
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M7_N7 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M7_N8
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M7_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M8_N7
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M8_N7 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M8_N8
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M8_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M8_N16
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M8_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M16_N8
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M16_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M9_N9
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M9_N9 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M9_N16
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M9_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M16_N16
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M16_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M16_N32
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M16_N32 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M32_N16
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M32_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M32_N32
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M32_N32 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M64_N64
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M64_N64 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M127_N127
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out0._/M127_N127 (2 ms)
+[----------] 15 tests from SPINETEST/RvvPack_x8x8m8n8in1out0 (4 ms total)
+
+[----------] 15 tests from SPINETEST/RvvPack_x8x8m8n8in1out1
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M1_N1
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M1_N1 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M7_N7
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M7_N7 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M7_N8
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M7_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M8_N7
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M8_N7 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M8_N8
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M8_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M8_N16
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M8_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M16_N8
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M16_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M9_N9
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M9_N9 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M9_N16
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M9_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M16_N16
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M16_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M16_N32
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M16_N32 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M32_N16
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M32_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M32_N32
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M32_N32 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M64_N64
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M64_N64 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M127_N127
+[       OK ] SPINETEST/RvvPack_x8x8m8n8in1out1._/M127_N127 (2 ms)
+[----------] 15 tests from SPINETEST/RvvPack_x8x8m8n8in1out1 (5 ms total)
+
+[----------] 15 tests from SPINETEST/RvvPack_x16x16m8n8in0out0
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M1_N1
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M1_N1 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M7_N7
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M7_N7 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M7_N8
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M7_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M8_N7
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M8_N7 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M8_N8
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M8_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M8_N16
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M8_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M16_N8
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M16_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M9_N9
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M9_N9 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M9_N16
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M9_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M16_N16
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M16_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M16_N32
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M16_N32 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M32_N16
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M32_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M32_N32
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M32_N32 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M64_N64
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M64_N64 (1 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M127_N127
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in0out0._/M127_N127 (3 ms)
+[----------] 15 tests from SPINETEST/RvvPack_x16x16m8n8in0out0 (7 ms total)
+
+[----------] 15 tests from SPINETEST/RvvPack_x16x16m8n8in1out0
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M1_N1
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M1_N1 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M7_N7
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M7_N7 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M7_N8
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M7_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M8_N7
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M8_N7 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M8_N8
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M8_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M8_N16
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M8_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M16_N8
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M16_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M9_N9
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M9_N9 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M9_N16
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M9_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M16_N16
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M16_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M16_N32
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M16_N32 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M32_N16
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M32_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M32_N32
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M32_N32 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M64_N64
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M64_N64 (1 ms)
+[ RUN      ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M127_N127
+[       OK ] SPINETEST/RvvPack_x16x16m8n8in1out0._/M127_N127 (2 ms)
+[----------] 15 tests from SPINETEST/RvvPack_x16x16m8n8in1out0 (6 ms total)
+
+[----------] 15 tests from SPINETEST/RvvPack_x32x32m8n8in0out0
+[ RUN      ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M1_N1
+[       OK ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M1_N1 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M7_N7
+[       OK ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M7_N7 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M7_N8
+[       OK ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M7_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M8_N7
+[       OK ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M8_N7 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M8_N8
+[       OK ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M8_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M8_N16
+[       OK ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M8_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M16_N8
+[       OK ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M16_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M9_N9
+[       OK ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M9_N9 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M9_N16
+[       OK ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M9_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M16_N16
+[       OK ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M16_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M16_N32
+[       OK ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M16_N32 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M32_N16
+[       OK ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M32_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M32_N32
+[       OK ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M32_N32 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M64_N64
+[       OK ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M64_N64 (0 ms)
+[ RUN      ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M127_N127
+[       OK ] SPINETEST/RvvPack_x32x32m8n8in0out0._/M127_N127 (3 ms)
+[----------] 15 tests from SPINETEST/RvvPack_x32x32m8n8in0out0 (6 ms total)
+
+[----------] 15 tests from SPINETEST/RvvPackSlide_x8m8n8p0p0
+[ RUN      ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M8_N8_S1
+[       OK ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M8_N8_S1 (0 ms)
+[ RUN      ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M8_N8_S2
+[       OK ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M8_N8_S2 (0 ms)
+[ RUN      ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M8_N8_S4
+[       OK ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M8_N8_S4 (0 ms)
+[ RUN      ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M9_N9_S1
+[       OK ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M9_N9_S1 (0 ms)
+[ RUN      ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M9_N16_S2
+[       OK ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M9_N16_S2 (0 ms)
+[ RUN      ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M16_N16_S1
+[       OK ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M16_N16_S1 (0 ms)
+[ RUN      ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M16_N16_S3
+[       OK ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M16_N16_S3 (0 ms)
+[ RUN      ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M16_N32_S2
+[       OK ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M16_N32_S2 (0 ms)
+[ RUN      ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M32_N32_S1
+[       OK ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M32_N32_S1 (0 ms)
+[ RUN      ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M32_N32_S4
+[       OK ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M32_N32_S4 (0 ms)
+[ RUN      ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M64_N64_S1
+[       OK ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M64_N64_S1 (0 ms)
+[ RUN      ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M64_N64_S7
+[       OK ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M64_N64_S7 (0 ms)
+[ RUN      ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M17_N17_S1
+[       OK ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M17_N17_S1 (0 ms)
+[ RUN      ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M17_N32_S2
+[       OK ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M17_N32_S2 (0 ms)
+[ RUN      ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M33_N33_S3
+[       OK ] SPINETEST/RvvPackSlide_x8m8n8p0p0._/M33_N33_S3 (0 ms)
+[----------] 15 tests from SPINETEST/RvvPackSlide_x8m8n8p0p0 (2 ms total)
+
+[----------] 49 tests from SPINETEST/RvvPermuteS8
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M1_N1_i0
+[       OK ] SPINETEST/RvvPermuteS8._/_M1_N1_i0 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M1_N15_i1
+[       OK ] SPINETEST/RvvPermuteS8._/_M1_N15_i1 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M1_N31_i2
+[       OK ] SPINETEST/RvvPermuteS8._/_M1_N31_i2 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M1_N63_i3
+[       OK ] SPINETEST/RvvPermuteS8._/_M1_N63_i3 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M1_N127_i4
+[       OK ] SPINETEST/RvvPermuteS8._/_M1_N127_i4 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M1_N129_i5
+[       OK ] SPINETEST/RvvPermuteS8._/_M1_N129_i5 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M1_N267_i6
+[       OK ] SPINETEST/RvvPermuteS8._/_M1_N267_i6 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M15_N1_i7
+[       OK ] SPINETEST/RvvPermuteS8._/_M15_N1_i7 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M15_N15_i8
+[       OK ] SPINETEST/RvvPermuteS8._/_M15_N15_i8 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M15_N31_i9
+[       OK ] SPINETEST/RvvPermuteS8._/_M15_N31_i9 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M15_N63_i10
+[       OK ] SPINETEST/RvvPermuteS8._/_M15_N63_i10 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M15_N127_i11
+[       OK ] SPINETEST/RvvPermuteS8._/_M15_N127_i11 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M15_N129_i12
+[       OK ] SPINETEST/RvvPermuteS8._/_M15_N129_i12 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M15_N267_i13
+[       OK ] SPINETEST/RvvPermuteS8._/_M15_N267_i13 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M31_N1_i14
+[       OK ] SPINETEST/RvvPermuteS8._/_M31_N1_i14 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M31_N15_i15
+[       OK ] SPINETEST/RvvPermuteS8._/_M31_N15_i15 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M31_N31_i16
+[       OK ] SPINETEST/RvvPermuteS8._/_M31_N31_i16 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M31_N63_i17
+[       OK ] SPINETEST/RvvPermuteS8._/_M31_N63_i17 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M31_N127_i18
+[       OK ] SPINETEST/RvvPermuteS8._/_M31_N127_i18 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M31_N129_i19
+[       OK ] SPINETEST/RvvPermuteS8._/_M31_N129_i19 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M31_N267_i20
+[       OK ] SPINETEST/RvvPermuteS8._/_M31_N267_i20 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M63_N1_i21
+[       OK ] SPINETEST/RvvPermuteS8._/_M63_N1_i21 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M63_N15_i22
+[       OK ] SPINETEST/RvvPermuteS8._/_M63_N15_i22 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M63_N31_i23
+[       OK ] SPINETEST/RvvPermuteS8._/_M63_N31_i23 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M63_N63_i24
+[       OK ] SPINETEST/RvvPermuteS8._/_M63_N63_i24 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M63_N127_i25
+[       OK ] SPINETEST/RvvPermuteS8._/_M63_N127_i25 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M63_N129_i26
+[       OK ] SPINETEST/RvvPermuteS8._/_M63_N129_i26 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M63_N267_i27
+[       OK ] SPINETEST/RvvPermuteS8._/_M63_N267_i27 (2 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M127_N1_i28
+[       OK ] SPINETEST/RvvPermuteS8._/_M127_N1_i28 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M127_N15_i29
+[       OK ] SPINETEST/RvvPermuteS8._/_M127_N15_i29 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M127_N31_i30
+[       OK ] SPINETEST/RvvPermuteS8._/_M127_N31_i30 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M127_N63_i31
+[       OK ] SPINETEST/RvvPermuteS8._/_M127_N63_i31 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M127_N127_i32
+[       OK ] SPINETEST/RvvPermuteS8._/_M127_N127_i32 (2 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M127_N129_i33
+[       OK ] SPINETEST/RvvPermuteS8._/_M127_N129_i33 (2 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M127_N267_i34
+[       OK ] SPINETEST/RvvPermuteS8._/_M127_N267_i34 (4 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M129_N1_i35
+[       OK ] SPINETEST/RvvPermuteS8._/_M129_N1_i35 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M129_N15_i36
+[       OK ] SPINETEST/RvvPermuteS8._/_M129_N15_i36 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M129_N31_i37
+[       OK ] SPINETEST/RvvPermuteS8._/_M129_N31_i37 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M129_N63_i38
+[       OK ] SPINETEST/RvvPermuteS8._/_M129_N63_i38 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M129_N127_i39
+[       OK ] SPINETEST/RvvPermuteS8._/_M129_N127_i39 (2 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M129_N129_i40
+[       OK ] SPINETEST/RvvPermuteS8._/_M129_N129_i40 (2 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M129_N267_i41
+[       OK ] SPINETEST/RvvPermuteS8._/_M129_N267_i41 (4 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M267_N1_i42
+[       OK ] SPINETEST/RvvPermuteS8._/_M267_N1_i42 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M267_N15_i43
+[       OK ] SPINETEST/RvvPermuteS8._/_M267_N15_i43 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M267_N31_i44
+[       OK ] SPINETEST/RvvPermuteS8._/_M267_N31_i44 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M267_N63_i45
+[       OK ] SPINETEST/RvvPermuteS8._/_M267_N63_i45 (2 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M267_N127_i46
+[       OK ] SPINETEST/RvvPermuteS8._/_M267_N127_i46 (4 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M267_N129_i47
+[       OK ] SPINETEST/RvvPermuteS8._/_M267_N129_i47 (4 ms)
+[ RUN      ] SPINETEST/RvvPermuteS8._/_M267_N267_i48
+[       OK ] SPINETEST/RvvPermuteS8._/_M267_N267_i48 (10 ms)
+[----------] 49 tests from SPINETEST/RvvPermuteS8 (61 ms total)
+
+[----------] 49 tests from SPINETEST/RvvPermuteF16
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M1_N1_i0
+[       OK ] SPINETEST/RvvPermuteF16._/_M1_N1_i0 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M1_N15_i1
+[       OK ] SPINETEST/RvvPermuteF16._/_M1_N15_i1 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M1_N31_i2
+[       OK ] SPINETEST/RvvPermuteF16._/_M1_N31_i2 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M1_N63_i3
+[       OK ] SPINETEST/RvvPermuteF16._/_M1_N63_i3 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M1_N127_i4
+[       OK ] SPINETEST/RvvPermuteF16._/_M1_N127_i4 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M1_N129_i5
+[       OK ] SPINETEST/RvvPermuteF16._/_M1_N129_i5 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M1_N267_i6
+[       OK ] SPINETEST/RvvPermuteF16._/_M1_N267_i6 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M15_N1_i7
+[       OK ] SPINETEST/RvvPermuteF16._/_M15_N1_i7 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M15_N15_i8
+[       OK ] SPINETEST/RvvPermuteF16._/_M15_N15_i8 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M15_N31_i9
+[       OK ] SPINETEST/RvvPermuteF16._/_M15_N31_i9 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M15_N63_i10
+[       OK ] SPINETEST/RvvPermuteF16._/_M15_N63_i10 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M15_N127_i11
+[       OK ] SPINETEST/RvvPermuteF16._/_M15_N127_i11 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M15_N129_i12
+[       OK ] SPINETEST/RvvPermuteF16._/_M15_N129_i12 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M15_N267_i13
+[       OK ] SPINETEST/RvvPermuteF16._/_M15_N267_i13 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M31_N1_i14
+[       OK ] SPINETEST/RvvPermuteF16._/_M31_N1_i14 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M31_N15_i15
+[       OK ] SPINETEST/RvvPermuteF16._/_M31_N15_i15 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M31_N31_i16
+[       OK ] SPINETEST/RvvPermuteF16._/_M31_N31_i16 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M31_N63_i17
+[       OK ] SPINETEST/RvvPermuteF16._/_M31_N63_i17 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M31_N127_i18
+[       OK ] SPINETEST/RvvPermuteF16._/_M31_N127_i18 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M31_N129_i19
+[       OK ] SPINETEST/RvvPermuteF16._/_M31_N129_i19 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M31_N267_i20
+[       OK ] SPINETEST/RvvPermuteF16._/_M31_N267_i20 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M63_N1_i21
+[       OK ] SPINETEST/RvvPermuteF16._/_M63_N1_i21 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M63_N15_i22
+[       OK ] SPINETEST/RvvPermuteF16._/_M63_N15_i22 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M63_N31_i23
+[       OK ] SPINETEST/RvvPermuteF16._/_M63_N31_i23 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M63_N63_i24
+[       OK ] SPINETEST/RvvPermuteF16._/_M63_N63_i24 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M63_N127_i25
+[       OK ] SPINETEST/RvvPermuteF16._/_M63_N127_i25 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M63_N129_i26
+[       OK ] SPINETEST/RvvPermuteF16._/_M63_N129_i26 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M63_N267_i27
+[       OK ] SPINETEST/RvvPermuteF16._/_M63_N267_i27 (3 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M127_N1_i28
+[       OK ] SPINETEST/RvvPermuteF16._/_M127_N1_i28 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M127_N15_i29
+[       OK ] SPINETEST/RvvPermuteF16._/_M127_N15_i29 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M127_N31_i30
+[       OK ] SPINETEST/RvvPermuteF16._/_M127_N31_i30 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M127_N63_i31
+[       OK ] SPINETEST/RvvPermuteF16._/_M127_N63_i31 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M127_N127_i32
+[       OK ] SPINETEST/RvvPermuteF16._/_M127_N127_i32 (3 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M127_N129_i33
+[       OK ] SPINETEST/RvvPermuteF16._/_M127_N129_i33 (3 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M127_N267_i34
+[       OK ] SPINETEST/RvvPermuteF16._/_M127_N267_i34 (6 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M129_N1_i35
+[       OK ] SPINETEST/RvvPermuteF16._/_M129_N1_i35 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M129_N15_i36
+[       OK ] SPINETEST/RvvPermuteF16._/_M129_N15_i36 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M129_N31_i37
+[       OK ] SPINETEST/RvvPermuteF16._/_M129_N31_i37 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M129_N63_i38
+[       OK ] SPINETEST/RvvPermuteF16._/_M129_N63_i38 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M129_N127_i39
+[       OK ] SPINETEST/RvvPermuteF16._/_M129_N127_i39 (3 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M129_N129_i40
+[       OK ] SPINETEST/RvvPermuteF16._/_M129_N129_i40 (3 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M129_N267_i41
+[       OK ] SPINETEST/RvvPermuteF16._/_M129_N267_i41 (7 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M267_N1_i42
+[       OK ] SPINETEST/RvvPermuteF16._/_M267_N1_i42 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M267_N15_i43
+[       OK ] SPINETEST/RvvPermuteF16._/_M267_N15_i43 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M267_N31_i44
+[       OK ] SPINETEST/RvvPermuteF16._/_M267_N31_i44 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M267_N63_i45
+[       OK ] SPINETEST/RvvPermuteF16._/_M267_N63_i45 (3 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M267_N127_i46
+[       OK ] SPINETEST/RvvPermuteF16._/_M267_N127_i46 (6 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M267_N129_i47
+[       OK ] SPINETEST/RvvPermuteF16._/_M267_N129_i47 (7 ms)
+[ RUN      ] SPINETEST/RvvPermuteF16._/_M267_N267_i48
+[       OK ] SPINETEST/RvvPermuteF16._/_M267_N267_i48 (14 ms)
+[----------] 49 tests from SPINETEST/RvvPermuteF16 (86 ms total)
+
+[----------] 49 tests from SPINETEST/RvvPermuteF32
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M1_N1_i0
+[       OK ] SPINETEST/RvvPermuteF32._/_M1_N1_i0 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M1_N15_i1
+[       OK ] SPINETEST/RvvPermuteF32._/_M1_N15_i1 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M1_N31_i2
+[       OK ] SPINETEST/RvvPermuteF32._/_M1_N31_i2 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M1_N63_i3
+[       OK ] SPINETEST/RvvPermuteF32._/_M1_N63_i3 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M1_N127_i4
+[       OK ] SPINETEST/RvvPermuteF32._/_M1_N127_i4 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M1_N129_i5
+[       OK ] SPINETEST/RvvPermuteF32._/_M1_N129_i5 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M1_N267_i6
+[       OK ] SPINETEST/RvvPermuteF32._/_M1_N267_i6 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M15_N1_i7
+[       OK ] SPINETEST/RvvPermuteF32._/_M15_N1_i7 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M15_N15_i8
+[       OK ] SPINETEST/RvvPermuteF32._/_M15_N15_i8 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M15_N31_i9
+[       OK ] SPINETEST/RvvPermuteF32._/_M15_N31_i9 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M15_N63_i10
+[       OK ] SPINETEST/RvvPermuteF32._/_M15_N63_i10 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M15_N127_i11
+[       OK ] SPINETEST/RvvPermuteF32._/_M15_N127_i11 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M15_N129_i12
+[       OK ] SPINETEST/RvvPermuteF32._/_M15_N129_i12 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M15_N267_i13
+[       OK ] SPINETEST/RvvPermuteF32._/_M15_N267_i13 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M31_N1_i14
+[       OK ] SPINETEST/RvvPermuteF32._/_M31_N1_i14 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M31_N15_i15
+[       OK ] SPINETEST/RvvPermuteF32._/_M31_N15_i15 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M31_N31_i16
+[       OK ] SPINETEST/RvvPermuteF32._/_M31_N31_i16 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M31_N63_i17
+[       OK ] SPINETEST/RvvPermuteF32._/_M31_N63_i17 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M31_N127_i18
+[       OK ] SPINETEST/RvvPermuteF32._/_M31_N127_i18 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M31_N129_i19
+[       OK ] SPINETEST/RvvPermuteF32._/_M31_N129_i19 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M31_N267_i20
+[       OK ] SPINETEST/RvvPermuteF32._/_M31_N267_i20 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M63_N1_i21
+[       OK ] SPINETEST/RvvPermuteF32._/_M63_N1_i21 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M63_N15_i22
+[       OK ] SPINETEST/RvvPermuteF32._/_M63_N15_i22 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M63_N31_i23
+[       OK ] SPINETEST/RvvPermuteF32._/_M63_N31_i23 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M63_N63_i24
+[       OK ] SPINETEST/RvvPermuteF32._/_M63_N63_i24 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M63_N127_i25
+[       OK ] SPINETEST/RvvPermuteF32._/_M63_N127_i25 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M63_N129_i26
+[       OK ] SPINETEST/RvvPermuteF32._/_M63_N129_i26 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M63_N267_i27
+[       OK ] SPINETEST/RvvPermuteF32._/_M63_N267_i27 (3 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M127_N1_i28
+[       OK ] SPINETEST/RvvPermuteF32._/_M127_N1_i28 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M127_N15_i29
+[       OK ] SPINETEST/RvvPermuteF32._/_M127_N15_i29 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M127_N31_i30
+[       OK ] SPINETEST/RvvPermuteF32._/_M127_N31_i30 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M127_N63_i31
+[       OK ] SPINETEST/RvvPermuteF32._/_M127_N63_i31 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M127_N127_i32
+[       OK ] SPINETEST/RvvPermuteF32._/_M127_N127_i32 (3 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M127_N129_i33
+[       OK ] SPINETEST/RvvPermuteF32._/_M127_N129_i33 (3 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M127_N267_i34
+[       OK ] SPINETEST/RvvPermuteF32._/_M127_N267_i34 (7 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M129_N1_i35
+[       OK ] SPINETEST/RvvPermuteF32._/_M129_N1_i35 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M129_N15_i36
+[       OK ] SPINETEST/RvvPermuteF32._/_M129_N15_i36 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M129_N31_i37
+[       OK ] SPINETEST/RvvPermuteF32._/_M129_N31_i37 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M129_N63_i38
+[       OK ] SPINETEST/RvvPermuteF32._/_M129_N63_i38 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M129_N127_i39
+[       OK ] SPINETEST/RvvPermuteF32._/_M129_N127_i39 (3 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M129_N129_i40
+[       OK ] SPINETEST/RvvPermuteF32._/_M129_N129_i40 (3 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M129_N267_i41
+[       OK ] SPINETEST/RvvPermuteF32._/_M129_N267_i41 (7 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M267_N1_i42
+[       OK ] SPINETEST/RvvPermuteF32._/_M267_N1_i42 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M267_N15_i43
+[       OK ] SPINETEST/RvvPermuteF32._/_M267_N15_i43 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M267_N31_i44
+[       OK ] SPINETEST/RvvPermuteF32._/_M267_N31_i44 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M267_N63_i45
+[       OK ] SPINETEST/RvvPermuteF32._/_M267_N63_i45 (3 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M267_N127_i46
+[       OK ] SPINETEST/RvvPermuteF32._/_M267_N127_i46 (7 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M267_N129_i47
+[       OK ] SPINETEST/RvvPermuteF32._/_M267_N129_i47 (7 ms)
+[ RUN      ] SPINETEST/RvvPermuteF32._/_M267_N267_i48
+[       OK ] SPINETEST/RvvPermuteF32._/_M267_N267_i48 (15 ms)
+[----------] 49 tests from SPINETEST/RvvPermuteF32 (92 ms total)
+
+[----------] 49 tests from SPINETEST/RvvPermuteI64
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M1_N1_i0
+[       OK ] SPINETEST/RvvPermuteI64._/_M1_N1_i0 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M1_N15_i1
+[       OK ] SPINETEST/RvvPermuteI64._/_M1_N15_i1 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M1_N31_i2
+[       OK ] SPINETEST/RvvPermuteI64._/_M1_N31_i2 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M1_N63_i3
+[       OK ] SPINETEST/RvvPermuteI64._/_M1_N63_i3 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M1_N127_i4
+[       OK ] SPINETEST/RvvPermuteI64._/_M1_N127_i4 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M1_N129_i5
+[       OK ] SPINETEST/RvvPermuteI64._/_M1_N129_i5 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M1_N267_i6
+[       OK ] SPINETEST/RvvPermuteI64._/_M1_N267_i6 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M15_N1_i7
+[       OK ] SPINETEST/RvvPermuteI64._/_M15_N1_i7 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M15_N15_i8
+[       OK ] SPINETEST/RvvPermuteI64._/_M15_N15_i8 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M15_N31_i9
+[       OK ] SPINETEST/RvvPermuteI64._/_M15_N31_i9 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M15_N63_i10
+[       OK ] SPINETEST/RvvPermuteI64._/_M15_N63_i10 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M15_N127_i11
+[       OK ] SPINETEST/RvvPermuteI64._/_M15_N127_i11 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M15_N129_i12
+[       OK ] SPINETEST/RvvPermuteI64._/_M15_N129_i12 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M15_N267_i13
+[       OK ] SPINETEST/RvvPermuteI64._/_M15_N267_i13 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M31_N1_i14
+[       OK ] SPINETEST/RvvPermuteI64._/_M31_N1_i14 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M31_N15_i15
+[       OK ] SPINETEST/RvvPermuteI64._/_M31_N15_i15 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M31_N31_i16
+[       OK ] SPINETEST/RvvPermuteI64._/_M31_N31_i16 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M31_N63_i17
+[       OK ] SPINETEST/RvvPermuteI64._/_M31_N63_i17 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M31_N127_i18
+[       OK ] SPINETEST/RvvPermuteI64._/_M31_N127_i18 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M31_N129_i19
+[       OK ] SPINETEST/RvvPermuteI64._/_M31_N129_i19 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M31_N267_i20
+[       OK ] SPINETEST/RvvPermuteI64._/_M31_N267_i20 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M63_N1_i21
+[       OK ] SPINETEST/RvvPermuteI64._/_M63_N1_i21 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M63_N15_i22
+[       OK ] SPINETEST/RvvPermuteI64._/_M63_N15_i22 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M63_N31_i23
+[       OK ] SPINETEST/RvvPermuteI64._/_M63_N31_i23 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M63_N63_i24
+[       OK ] SPINETEST/RvvPermuteI64._/_M63_N63_i24 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M63_N127_i25
+[       OK ] SPINETEST/RvvPermuteI64._/_M63_N127_i25 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M63_N129_i26
+[       OK ] SPINETEST/RvvPermuteI64._/_M63_N129_i26 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M63_N267_i27
+[       OK ] SPINETEST/RvvPermuteI64._/_M63_N267_i27 (3 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M127_N1_i28
+[       OK ] SPINETEST/RvvPermuteI64._/_M127_N1_i28 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M127_N15_i29
+[       OK ] SPINETEST/RvvPermuteI64._/_M127_N15_i29 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M127_N31_i30
+[       OK ] SPINETEST/RvvPermuteI64._/_M127_N31_i30 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M127_N63_i31
+[       OK ] SPINETEST/RvvPermuteI64._/_M127_N63_i31 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M127_N127_i32
+[       OK ] SPINETEST/RvvPermuteI64._/_M127_N127_i32 (3 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M127_N129_i33
+[       OK ] SPINETEST/RvvPermuteI64._/_M127_N129_i33 (3 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M127_N267_i34
+[       OK ] SPINETEST/RvvPermuteI64._/_M127_N267_i34 (6 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M129_N1_i35
+[       OK ] SPINETEST/RvvPermuteI64._/_M129_N1_i35 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M129_N15_i36
+[       OK ] SPINETEST/RvvPermuteI64._/_M129_N15_i36 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M129_N31_i37
+[       OK ] SPINETEST/RvvPermuteI64._/_M129_N31_i37 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M129_N63_i38
+[       OK ] SPINETEST/RvvPermuteI64._/_M129_N63_i38 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M129_N127_i39
+[       OK ] SPINETEST/RvvPermuteI64._/_M129_N127_i39 (3 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M129_N129_i40
+[       OK ] SPINETEST/RvvPermuteI64._/_M129_N129_i40 (3 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M129_N267_i41
+[       OK ] SPINETEST/RvvPermuteI64._/_M129_N267_i41 (7 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M267_N1_i42
+[       OK ] SPINETEST/RvvPermuteI64._/_M267_N1_i42 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M267_N15_i43
+[       OK ] SPINETEST/RvvPermuteI64._/_M267_N15_i43 (0 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M267_N31_i44
+[       OK ] SPINETEST/RvvPermuteI64._/_M267_N31_i44 (1 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M267_N63_i45
+[       OK ] SPINETEST/RvvPermuteI64._/_M267_N63_i45 (3 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M267_N127_i46
+[       OK ] SPINETEST/RvvPermuteI64._/_M267_N127_i46 (6 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M267_N129_i47
+[       OK ] SPINETEST/RvvPermuteI64._/_M267_N129_i47 (6 ms)
+[ RUN      ] SPINETEST/RvvPermuteI64._/_M267_N267_i48
+[       OK ] SPINETEST/RvvPermuteI64._/_M267_N267_i48 (14 ms)
+[----------] 49 tests from SPINETEST/RvvPermuteI64 (85 ms total)
+
+[----------] 17 tests from SPINETEST/RvvRepack_x8mb32nb16
+[ RUN      ] SPINETEST/RvvRepack_x8mb32nb16._/M1_N1
+[       OK ] SPINETEST/RvvRepack_x8mb32nb16._/M1_N1 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb32nb16._/M1_N4
+[       OK ] SPINETEST/RvvRepack_x8mb32nb16._/M1_N4 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb32nb16._/M3_N3
+[       OK ] SPINETEST/RvvRepack_x8mb32nb16._/M3_N3 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb32nb16._/M4_N1
+[       OK ] SPINETEST/RvvRepack_x8mb32nb16._/M4_N1 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb32nb16._/M4_N4
+[       OK ] SPINETEST/RvvRepack_x8mb32nb16._/M4_N4 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb32nb16._/M5_N3
+[       OK ] SPINETEST/RvvRepack_x8mb32nb16._/M5_N3 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb32nb16._/M7_N8
+[       OK ] SPINETEST/RvvRepack_x8mb32nb16._/M7_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb32nb16._/M8_N7
+[       OK ] SPINETEST/RvvRepack_x8mb32nb16._/M8_N7 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb32nb16._/M8_N8
+[       OK ] SPINETEST/RvvRepack_x8mb32nb16._/M8_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb32nb16._/M8_N16
+[       OK ] SPINETEST/RvvRepack_x8mb32nb16._/M8_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb32nb16._/M16_N8
+[       OK ] SPINETEST/RvvRepack_x8mb32nb16._/M16_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb32nb16._/M16_N16
+[       OK ] SPINETEST/RvvRepack_x8mb32nb16._/M16_N16 (1 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb32nb16._/M16_N32
+[       OK ] SPINETEST/RvvRepack_x8mb32nb16._/M16_N32 (1 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb32nb16._/M32_N16
+[       OK ] SPINETEST/RvvRepack_x8mb32nb16._/M32_N16 (2 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb32nb16._/M32_N32
+[       OK ] SPINETEST/RvvRepack_x8mb32nb16._/M32_N32 (3 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb32nb16._/M64_N16
+[       OK ] SPINETEST/RvvRepack_x8mb32nb16._/M64_N16 (4 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb32nb16._/M16_N64
+[       OK ] SPINETEST/RvvRepack_x8mb32nb16._/M16_N64 (4 ms)
+[----------] 17 tests from SPINETEST/RvvRepack_x8mb32nb16 (20 ms total)
+
+[----------] 17 tests from SPINETEST/RvvRepack_x8mb16nb16
+[ RUN      ] SPINETEST/RvvRepack_x8mb16nb16._/M1_N1
+[       OK ] SPINETEST/RvvRepack_x8mb16nb16._/M1_N1 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb16nb16._/M1_N4
+[       OK ] SPINETEST/RvvRepack_x8mb16nb16._/M1_N4 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb16nb16._/M3_N3
+[       OK ] SPINETEST/RvvRepack_x8mb16nb16._/M3_N3 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb16nb16._/M4_N1
+[       OK ] SPINETEST/RvvRepack_x8mb16nb16._/M4_N1 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb16nb16._/M4_N4
+[       OK ] SPINETEST/RvvRepack_x8mb16nb16._/M4_N4 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb16nb16._/M5_N3
+[       OK ] SPINETEST/RvvRepack_x8mb16nb16._/M5_N3 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb16nb16._/M7_N8
+[       OK ] SPINETEST/RvvRepack_x8mb16nb16._/M7_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb16nb16._/M8_N7
+[       OK ] SPINETEST/RvvRepack_x8mb16nb16._/M8_N7 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb16nb16._/M8_N8
+[       OK ] SPINETEST/RvvRepack_x8mb16nb16._/M8_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb16nb16._/M8_N16
+[       OK ] SPINETEST/RvvRepack_x8mb16nb16._/M8_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb16nb16._/M16_N8
+[       OK ] SPINETEST/RvvRepack_x8mb16nb16._/M16_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb16nb16._/M16_N16
+[       OK ] SPINETEST/RvvRepack_x8mb16nb16._/M16_N16 (1 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb16nb16._/M16_N32
+[       OK ] SPINETEST/RvvRepack_x8mb16nb16._/M16_N32 (2 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb16nb16._/M32_N16
+[       OK ] SPINETEST/RvvRepack_x8mb16nb16._/M32_N16 (2 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb16nb16._/M32_N32
+[       OK ] SPINETEST/RvvRepack_x8mb16nb16._/M32_N32 (4 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb16nb16._/M64_N16
+[       OK ] SPINETEST/RvvRepack_x8mb16nb16._/M64_N16 (3 ms)
+[ RUN      ] SPINETEST/RvvRepack_x8mb16nb16._/M16_N64
+[       OK ] SPINETEST/RvvRepack_x8mb16nb16._/M16_N64 (3 ms)
+[----------] 17 tests from SPINETEST/RvvRepack_x8mb16nb16 (20 ms total)
+
+[----------] 17 tests from SPINETEST/RvvRepack_x16mb16nb8
+[ RUN      ] SPINETEST/RvvRepack_x16mb16nb8._/M1_N1
+[       OK ] SPINETEST/RvvRepack_x16mb16nb8._/M1_N1 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x16mb16nb8._/M1_N4
+[       OK ] SPINETEST/RvvRepack_x16mb16nb8._/M1_N4 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x16mb16nb8._/M3_N3
+[       OK ] SPINETEST/RvvRepack_x16mb16nb8._/M3_N3 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x16mb16nb8._/M4_N1
+[       OK ] SPINETEST/RvvRepack_x16mb16nb8._/M4_N1 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x16mb16nb8._/M4_N4
+[       OK ] SPINETEST/RvvRepack_x16mb16nb8._/M4_N4 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x16mb16nb8._/M5_N3
+[       OK ] SPINETEST/RvvRepack_x16mb16nb8._/M5_N3 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x16mb16nb8._/M7_N8
+[       OK ] SPINETEST/RvvRepack_x16mb16nb8._/M7_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x16mb16nb8._/M8_N7
+[       OK ] SPINETEST/RvvRepack_x16mb16nb8._/M8_N7 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x16mb16nb8._/M8_N8
+[       OK ] SPINETEST/RvvRepack_x16mb16nb8._/M8_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x16mb16nb8._/M8_N16
+[       OK ] SPINETEST/RvvRepack_x16mb16nb8._/M8_N16 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x16mb16nb8._/M16_N8
+[       OK ] SPINETEST/RvvRepack_x16mb16nb8._/M16_N8 (0 ms)
+[ RUN      ] SPINETEST/RvvRepack_x16mb16nb8._/M16_N16
+[       OK ] SPINETEST/RvvRepack_x16mb16nb8._/M16_N16 (1 ms)
+[ RUN      ] SPINETEST/RvvRepack_x16mb16nb8._/M16_N32
+[       OK ] SPINETEST/RvvRepack_x16mb16nb8._/M16_N32 (2 ms)
+[ RUN      ] SPINETEST/RvvRepack_x16mb16nb8._/M32_N16
+[       OK ] SPINETEST/RvvRepack_x16mb16nb8._/M32_N16 (2 ms)
+[ RUN      ] SPINETEST/RvvRepack_x16mb16nb8._/M32_N32
+[       OK ] SPINETEST/RvvRepack_x16mb16nb8._/M32_N32 (5 ms)
+[ RUN      ] SPINETEST/RvvRepack_x16mb16nb8._/M64_N16
+[       OK ] SPINETEST/RvvRepack_x16mb16nb8._/M64_N16 (5 ms)
+[ RUN      ] SPINETEST/RvvRepack_x16mb16nb8._/M16_N64
+[       OK ] SPINETEST/RvvRepack_x16mb16nb8._/M16_N64 (5 ms)
+[----------] 17 tests from SPINETEST/RvvRepack_x16mb16nb8 (28 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1180 tests from 87 test suites ran. (12033 ms total)
+[  PASSED  ] 1115 tests.
+[  SKIPPED ] 65 tests, listed below:
+[  SKIPPED ] RvvMmt4dAddV2.Fp32M8N32K8Vlen1024
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M1_N1_K1
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M4_N8_K4
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M8_N8_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M4_N16_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M8_N16_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M8_N32_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M5_N17_K9
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M9_N33_K9
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M8_N32_K16
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M16_N64_K16
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M32_N128_K32
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M64_N256_K64
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M128_N512_K128
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M4_N32_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M8_N16_K32
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b0._/_M16_N32_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M1_N1_K1
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M4_N8_K4
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M8_N8_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M4_N16_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M8_N16_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M8_N32_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M5_N17_K9
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M9_N33_K9
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M8_N32_K16
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M16_N64_K16
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M32_N128_K32
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M64_N256_K64
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M128_N512_K128
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M4_N32_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M8_N16_K32
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_bias_clip_b1._/_M16_N32_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M1_N1_K1
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M4_N8_K4
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M8_N8_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M4_N16_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M8_N16_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M8_N32_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M5_N17_K9
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M9_N33_K9
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M8_N32_K16
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M16_N64_K16
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M32_N128_K32
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M64_N256_K64
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M128_N512_K128
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M4_N32_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M8_N16_K32
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_none._/_M16_N32_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M1_N1_K1
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M4_N8_K4
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M8_N8_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M4_N16_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M8_N16_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M8_N32_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M5_N17_K9
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M9_N33_K9
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M8_N32_K16
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M16_N64_K16
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M32_N128_K32
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M64_N256_K64
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M128_N512_K128
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M4_N32_K8
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M8_N16_K32
+[  SKIPPED ] SPINETEST/RvvMmt4dTransb_f32f32f32_m8n32k8_exact_mulscalar._/_M16_N32_K8

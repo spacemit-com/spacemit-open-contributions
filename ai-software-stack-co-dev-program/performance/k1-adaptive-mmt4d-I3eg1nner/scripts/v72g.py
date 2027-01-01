@@ -44,9 +44,9 @@ def ml(*segs):
         tok={'lit':f'"{val}"','alias':val,'par':f'#{val}','reg':val}[kind]
         if prev is not None:out+=' '
         out+=tok;prev=tok
-    pad=NT-len(out)-1
-    if out.endswith('"'):out=out[:-1]+' '*max(pad,0)+'\\n\\t"'
-    else:out+='"'+' '*max(pad,0)+'\\n\\t"'
+    if out.endswith('"'):
+        pad=NT-len(out)+1;out=out[:-1]+' '*max(pad,0)+'\\n\\t"'   # the escape continues the literal
+    else:pad=NT-len(out)-1;out+='"'+' '*max(pad,0)+'\\n\\t"'                       # escape opens a new literal
     out+=' '*max(1,BACK-len(out))+'\\'
     return out
 def dfl(name):
@@ -96,7 +96,11 @@ body=['// ========== MMT4D QUANTIZE M8N16K8 small-M (mr <= 4) Modular Macros ===
       '// COMPUTE: four K8 tiles per iteration. IME1 computes four rows per A register, so',
       '// only the first 32 bytes of each 64-byte packed LHS tile are read. The pairs',
       '// v16:v17, v18:v19, v20:v21 and v22:v23 accumulate four adjacent column groups.',
-      '// `tag` prefixes the loop, remainder and extract labels.',
+      '// `tag` prefixes the loop, remainder and extract labels. Like the M8N16K8 macros',
+      '// above, these rely on the IME1 vector length of 256 bits (a precondition of the',
+      '// IME1 backend): one 128-byte RHS tile fills v0..v3 (vl4re8.v), and each',
+      '// accumulator pair holds four rows of four INT32 lanes each, consecutive rows in',
+      '// the low and high half of a register.',
       dfl('MMT4D_QUANTIZE_M8N16K8_SMALLM_COMPUTE_S8(tag)'),
       ml(op17('mv'),('alias','_SM_A'),('lit',', '),('alias','_A')),
       ml(op17('mv'),('alias','_SM_B'),('lit',', '),('alias','_B')),

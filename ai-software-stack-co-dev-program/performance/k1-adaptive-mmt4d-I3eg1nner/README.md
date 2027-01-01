@@ -40,7 +40,7 @@ I3eg1nner：选题、实验环境与提交。使用 AI 智能体辅助内核实�
 3. 唯一 <0.95 的格是 `K1_R2` `(127,512,64)` **0.9435**（MAD 0.1284，批间方向 1/5；首轮 `results/v7-formal.csv` 口径）；同组 M=127/128/129 在两板上互相矛盾，MAD 0.07–0.19。
 4. 首轮回退项在完整复测中为 0.9841×。另一个跨日形状集（54 形状，N=384/768、K=96/320/768）五批合并后两板非目标组中位为 1.0012 / 1.0026。仍需考虑分派开销和测量噪声。
 
-**拟合入版本**：上游 PR **[spacemit-com/spine-kernel#18](https://github.com/spacemit-com/spine-kernel/pull/18)** 提交的是 [V72f](patches/v72f.patch)：在 V7 基础上增加注释、统一使用 `%=` 局部标签、将上游单测形状从 4 组扩到 9 组，并按上游 pre-commit 钩子（clang-format 19.1.6）规整格式；相对 [V72](patches/v72.patch) 只有空白差异。正式实测版本是 V7：V72、V72f 的正式驱动 `.text` 与 V7 逐字节一致（155,780 字节，`results/v72f-text.sha256`），V72f 的正式驱动 ELF 更与 V72 整文件相同；V72f 在两板各通过完整 IME1 单测 2,623 项与差分 9,664 组，基于 main `f9db9eba` 重建的套件两板各 2,888 项通过（`results/K1_R*-full-cmake-main72f-*.txt`）。按上游评审意见，PR 的第二个提交是源码级重构 [V72g](patches/v72g.patch)：两段相同的 K 循环合并为带标签参数的宏，逐行后处理参数化，汇编串按 IME1 列布局对齐，并增加 `{1,15,41}`、`{5,15,41}` 两组测试形状；展开后的指令序列与 V72f 完全一致，正式驱动 `.text` 仍与 V7 相同（`results/v72g-text.sha256`），两板单测 2,623 项、差分与 main 上的 2,888 项均通过。见[上游说明](submission/UPSTREAM.md)与[复测及自对照](submission/VALIDATION.md)。
+**拟合入版本**：上游 PR **[spacemit-com/spine-kernel#18](https://github.com/spacemit-com/spine-kernel/pull/18)** 提交的是 [V72f](patches/v72f.patch)：在 V7 基础上增加注释、统一使用 `%=` 局部标签、将上游单测形状从 4 组扩到 9 组，并按上游 pre-commit 钩子（clang-format 19.1.6）规整格式；相对 [V72](patches/v72.patch) 只有空白差异。正式实测版本是 V7：V72、V72f 的正式驱动 `.text` 与 V7 逐字节一致（155,780 字节，`results/v72f-text.sha256`），V72f 的正式驱动 ELF 更与 V72 整文件相同；V72f 在两板各通过完整 IME1 单测 2,623 项与差分 9,664 组，基于 main `f9db9eba` 重建的套件两板各 2,888 项通过（`results/K1_R*-full-cmake-main72f-*.txt`）。按上游评审意见，PR 的第二、三个提交是源码级重构 [V72g](patches/v72g.patch)：两段相同的 K 循环合并为带标签参数的宏，逐行后处理参数化，汇编串按 IME1 列布局对齐，并增加 `{1,15,41}`、`{5,15,41}` 两组测试形状，宏旁注明 VLEN=256 的前提、宏内 `\n\t` 对齐；展开后的指令序列与 V72f 完全一致，正式驱动 `.text` 仍与 V7 相同（`results/v72g-text.sha256`），两板单测 2,623 项、差分与 main 上的 2,888 项均通过。见[上游说明](submission/UPSTREAM.md)与[复测及自对照](submission/VALIDATION.md)。
 
 **K3 X100 补验（单独列示）**：同一 V72 对原版，X100 单核 CPU7、五批 76 形状：M≤4 的 16 形状 **1.3856×**，全 76 形状 **1.0976×**，最大格 `(M=1, N=512, K=64)` **2.6986×**，最低 0.9698×；两版各通过完整 IME1 测试 2,623 项与差分 9,664 项。单板、单时段、有并行负载、无自对照，不并入上表。复算 `python3 scripts/k3-report.py`（`k3-x100-supplement.zip`），重跑 `K3_SSH=<别名> bash scripts/k3-verify.sh`。
 
@@ -159,6 +159,19 @@ I3eg1nner：选题、实验环境与提交。使用 AI 智能体辅助内核实�
 
 *图 6：判定图。横轴为 30 轮中位倍率，纵轴为 MAD；斜线下方的绿色区域为 gain（倍率 > 1 + max(3%, 2·MAD)，即 MAD < (倍率−1)/2），红色为 <0.95 的 regression，其余为 uncertain。*
 
+**余数深度补充扫描**（上游评审后补测；基线 V0 对上游 PR 当前内容 V72g，驱动 `scripts/formal-rem.cc`，协议与正式对照相同：双板各 5 批 × 6 轮，N=512，K ∈ {8,24,25,33,41,56,65} 即 K8 tile 数 1,3,4,5,6,7,9，使 mr≤4 路径的尾循环以 1–3 个余数 tile 执行；M ∈ {1,2,3,4,5,7,8,9}）：
+
+| | K1_R1 | K1_R2 |
+|---|---:|---:|
+| M=1–4，全部 28 形状：gain 数 / 几何平均 / 最小 | 28/28，1.566×，1.239× | 28/28，1.569×，1.223× |
+| M=1–4，仅非空余数（24 形状，K=25 无余数）：gain 数 / 几何平均 | 24/24，1.556× | 24/24，1.561× |
+| M=1，K=41（4 tile + 2） | 1.893× | 1.901× |
+| M=4，K=41 | 1.321× | 1.314× |
+| M=5、7、8（原 M8 路径，21 形状）：范围 | 0.985–1.019× | 0.981–1.010× |
+| M=9（整块 + 1 行尾，7 形状）：范围 | 1.184–1.395× | 1.180–1.400× |
+
+逐形状数据 `results/rem-v72g-rem-formal.csv`，原始日志 `results/rem-K1_R*-pair-v72g-formal-rem-v0-*.txt`。
+
 ![图 7 V7 与 A/A 的分布](figures/fig7_aa_ecdf.png)
 
 *图 7：V7 与同二进制 A/A（原版复制为两个角色）各 152 个倍率的累计分布（范围见标题）。A/A 集中在 1.0 附近；V7 的右尾是 M≤4 的目标形状。*
@@ -177,6 +190,8 @@ I3eg1nner：选题、实验环境与提交。使用 AI 智能体辅助内核实�
 | 官方单测日志 | `results/K1_R{1,2}-test-cmake-v7-20261231T010620Z.txt` |
 | 跨日批复算 | `scripts/armstate.py`、`results/*-pair-v7-fresh-v0-*.txt` |
 | 补丁 | `patches/v7.patch`（正式实测）、`patches/v72.patch`、`patches/v72f.patch`（clang-format 19.1.6 规整）、`patches/v72g.patch`（上游 PR 当前内容 = V72f + 评审后源码级重构） |
+| 余数深度扫描 | `scripts/formal-rem.cc`；`results/rem-v72g-rem-formal.{csv,md}`；`results/rem-K1_R*-pair-v72g-formal-rem-v0-*.txt` |
+| RVV-only 构建 | `results/K1_R1-full-cmake-rvvonly-main72g-*.txt`（IME1/IME2 关闭：1,115 通过、65 跳过、0 失败） |
 | V72f / V72g 核对 | `.text` 摘要 `results/v72f-text.sha256`、`results/v72g-text.sha256`；单测 `results/K1_R*-full-cmake-v72{f,g}-*.txt`、`results/K1_R*-full-cmake-main72{f,g}-*.txt`（main `f9db9eba`，2,888 项）；差分 `results/K1_R*-diff-v72{f,g}-*.txt` |
 | 图表 | `figures/fig1…fig9*.png`，生成脚本 `scripts/figures.py` |
 | 脚本 | `scripts/{formal.cc,formal.sh,formal_report.py,formal_audit.py,build.sh,pair.sh,check.sh,scan-build.sh,upstream.py}` |

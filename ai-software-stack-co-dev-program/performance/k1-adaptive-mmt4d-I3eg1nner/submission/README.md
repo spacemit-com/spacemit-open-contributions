@@ -172,6 +172,23 @@ I3eg1nner：选题、实验环境与提交。使用 AI 智能体辅助内核实�
 
 逐形状数据 `../results/rem-v72g-rem-formal.csv`，原始日志 `../results/rem-K1_R*-pair-v72g-formal-rem-v0-*.txt`。
 
+**小宽度补充扫描**（上游自动评审点名"15 列、深度 32 与 41"；驱动 `../scripts/formal-tiny.cc`，协议同上，N ∈ {15,17}，K ∈ {32,41}，M ∈ {1,2,3,4,5,7,8,9}；单元格为两板 30 轮中位的范围）：
+
+| M | N = 15, K = 32 | N = 15, K = 41 | N = 17, K = 32 | N = 17, K = 41 |
+|---|---:|---:|---:|---:|
+| 1 | 1.630x | 1.600-1.604x | 1.793-1.794x | 1.744x |
+| 2 | 1.441-1.442x | 1.433x | 1.536-1.538x | 1.516-1.518x |
+| 3 | 1.340x | 1.347-1.348x | 1.411-1.413x | 1.383-1.385x |
+| 4 | 1.227x | 1.224-1.226x | 1.261x | 1.249-1.250x |
+| 5 | 0.993-0.994x | 0.994x | 0.992-0.996x | 0.994-0.995x |
+| 7 | 0.993-0.994x | 0.995-0.996x | 0.994-0.995x | 0.995x |
+| 8 | 0.995x | 0.995x | 0.995x | 0.994-0.995x |
+| 9 | 1.279-1.281x | 1.268-1.269x | 1.308x | 1.288-1.291x |
+
+基线调用 0.33–1.17 µs、改动版 0.20–0.90 µs；M=5/7/8 为 0.992–0.996×（未达 0.95× 回退线），M=1–4 最小 1.224×，M=9 1.27–1.31×。逐形状数据 `../results/tiny-v72g-tiny-formal.csv`，原始日志 `../results/tiny-K1_R*-pair-v72g-formal-tiny-v0-*.txt`。
+
+**重构前后生成代码比较**（上游提交 `88f98ab` 对 `f94ae9f`）：用两个 riscv64 CI job 的工具链、构建类型与选项（依赖取自同哈希本地副本）分别构建 `libspekernel.a`，GCC 与 Clang 各 154 个成员中 153 个逐字节相同；唯一不同的是含改动内核的 IME1 `spe_mmt4d_quantize_v2.cc.o`，仅符号表/字符串表不同（单行路径两个汇编标签改名，`%=` 标签无 `.L` 前缀故进入符号表），所有代码段原始字节相同。记录 `../results/v72g-objcmp.txt`、`../results/v72g-objcmp-member115.txt`。
+
 ![图 7 V7 与 A/A 的分布](../figures/fig7_aa_ecdf.png)
 
 *图 7：V7 与同二进制 A/A（原版复制为两个角色）各 152 个倍率的累计分布（范围见标题）。A/A 集中在 1.0 附近；V7 的右尾是 M≤4 的目标形状。*
@@ -190,6 +207,8 @@ I3eg1nner：选题、实验环境与提交。使用 AI 智能体辅助内核实�
 | 官方单测日志 | `../results/K1_R{1,2}-test-cmake-v7-20261231T010620Z.txt` |
 | 跨日批复算 | `../scripts/armstate.py`、`../results/*-pair-v7-fresh-v0-*.txt` |
 | 补丁 | `../patches/v7.patch`（正式实测）、`../patches/v72.patch`、`../patches/v72f.patch`（clang-format 19.1.6 规整）、`../patches/v72g.patch`（上游 PR 当前内容 = V72f + 评审后源码级重构） |
+| 小宽度扫描 | `../scripts/formal-tiny.cc`；`../results/tiny-v72g-tiny-formal.{{csv,md}}`；`../results/tiny-K1_R*-pair-v72g-formal-tiny-v0-*.txt` |
+| 生成代码比较 | `../results/v72g-objcmp.txt`、`../results/v72g-objcmp-member115.txt` |
 | 余数深度扫描 | `../scripts/formal-rem.cc`；`../results/rem-v72g-rem-formal.{csv,md}`；`../results/rem-K1_R*-pair-v72g-formal-rem-v0-*.txt` |
 | RVV-only 构建 | `../results/K1_R1-full-cmake-rvvonly-main72g-*.txt`（IME1/IME2 关闭：1,115 通过、65 跳过、0 失败） |
 | V72f / V72g 核对 | `.text` 摘要 `../results/v72f-text.sha256`、`../results/v72g-text.sha256`；单测 `../results/K1_R*-full-cmake-v72{f,g}-*.txt`、`../results/K1_R*-full-cmake-main72{f,g}-*.txt`（main `f9db9eba`，2,888 项）；差分 `../results/K1_R*-diff-v72{f,g}-*.txt` |

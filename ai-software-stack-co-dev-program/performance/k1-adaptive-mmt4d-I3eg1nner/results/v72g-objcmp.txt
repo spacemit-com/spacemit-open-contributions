@@ -1,0 +1,11 @@
+gcc: members 154, identical=153 differing=1: 115_spe_mmt4d_quantize_v2.cc.o
+cmp: EOF on ma/115_spe_mmt4d_quantize_v2.cc.o after byte 201672
+   115_spe_mmt4d_quantize_v2.cc.o: 201672 vs 201680 bytes; differing bytes 93012
+      symbols only in A: L_dq1_clip2284 L_dq1_clip2352 L_dq1_scaled2284 L_dq1_scaled2352 
+      symbols only in B: L_dq1_nobias02284 L_dq1_nobias02352 L_dq1_norow02284 L_dq1_norow02352 
+clang: members 154, identical=153 differing=1: 115_spe_mmt4d_quantize_v2.cc.o
+   115_spe_mmt4d_quantize_v2.cc.o: 154720 vs 154720 bytes; differing bytes 1611
+      .gcc_except_table identical
+      .text          identical
+      symbols only in A: L_dq1_clip4 L_dq1_scaled4 
+      symbols only in B: L_dq1_nobias04 L_dq1_norow04 

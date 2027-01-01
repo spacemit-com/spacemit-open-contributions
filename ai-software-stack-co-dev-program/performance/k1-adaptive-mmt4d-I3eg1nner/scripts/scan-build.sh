@@ -24,6 +24,10 @@ elif [[ $MODE == formalrem ]]; then
     # Remainder-depth variant of the formal driver (non-empty K tails).
     output=formal-rem
     extra=(scripts/formal-rem.cc)
+elif [[ $MODE == formaltiny ]]; then
+    # Small-width variant of the formal driver (15 and 17 columns).
+    output=formal-tiny
+    extra=(scripts/formal-tiny.cc)
 elif [[ $MODE == formalrq ]]; then
     # Requant counterpart of the formal driver; see notes/v73-prereg.md.
     output=formal-rq

@@ -1,0 +1,43 @@
+# IME1 spe_mmt4d_quantize_v2.cc.o (archive member #115 of libspekernel.a), 88f98ab vs f94ae9f,
+# CI toolchain/build type/options, GCC 15.2 and Clang 21.1. Source: build/cmp-objfiles.sh, build/cmp-member115.txt.
+
+## Archive member comparison (both compilers)
+gcc: members 154, identical=153 differing=1: 115_spe_mmt4d_quantize_v2.cc.o
+clang: members 154, identical=153 differing=1: 115_spe_mmt4d_quantize_v2.cc.o
+
+    == gcc: section-size table differences:
+       raw code bytes of all .text* sections (objdump -s over every .text section) identical: 3511f35aabdc3519 3511f35aabdc3519 
+    == clang: section-size table differences:
+       raw code bytes of all .text* sections (objdump -s over every .text section) identical: 661352599414b002 661352599414b002 
+
+## Disassembly differences after normalising the file name (label names only)
+    < x/spe_mmt4d_quantize_v2.cc.o  :
+    > y/spe_mmt4d_quantize_v2.cc.o  :
+    <      216:	beqz	a0,220 <L_dq1_scaled2284>
+    >      216:	beqz	a0,220 <L_dq1_norow02284>
+    < 0000000000000220 <L_dq1_scaled2284>:
+    > 0000000000000220 <L_dq1_norow02284>:
+    <      22c:	beqz	a7,238 <L_dq1_clip2284>
+    >      22c:	beqz	a7,238 <L_dq1_nobias02284>
+    < 0000000000000238 <L_dq1_clip2284>:
+    > 0000000000000238 <L_dq1_nobias02284>:
+    <      b48:	beqz	a0,b52 <L_dq1_scaled2352>
+    >      b48:	beqz	a0,b52 <L_dq1_norow02352>
+    < 0000000000000b52 <L_dq1_scaled2352>:
+    > 0000000000000b52 <L_dq1_norow02352>:
+    <      b5e:	beqz	a7,b6a <L_dq1_clip2352>
+    >      b5e:	beqz	a7,b6a <L_dq1_nobias02352>
+    < 0000000000000b6a <L_dq1_clip2352>:
+    > 0000000000000b6a <L_dq1_nobias02352>:
+    < x/spe_mmt4d_quantize_v2.cc.o  :
+    > y/spe_mmt4d_quantize_v2.cc.o  :
+    <  22e:	beqz	s0,238 <L_dq1_scaled4>
+    >  22e:	beqz	s0,238 <L_dq1_norow04>
+    < 0000000000000238 <L_dq1_scaled4>:
+    > 0000000000000238 <L_dq1_norow04>:
+    <  244:	beqz	ra,250 <L_dq1_clip4>
+    >  244:	beqz	ra,250 <L_dq1_nobias04>
+    < 0000000000000250 <L_dq1_clip4>:
+    > 0000000000000250 <L_dq1_nobias04>:
+    <  25c:	j	25c <L_dq1_clip4+0xc>
+    >  25c:	j	25c <L_dq1_nobias04+0xc>

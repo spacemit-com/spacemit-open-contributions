@@ -9,6 +9,7 @@ prefix=os.environ.get('SERIES','')
 fam=os.environ.get('FAMILY','formal-');ref=os.environ.get('BASE','v0');tag=os.environ.get('TAG','')
 expected=set((m,n,k) for m in (1,2,3,4,5,7,8,9,11,15,16,17,31,32,33,64,127,128,129) for n,k in [(512,64),(512,512),(2048,1024),(1024,2048)])
 if os.environ.get('SHAPES')=='rem':expected=set((m,512,k) for m in (1,2,3,4,5,7,8,9) for k in (8,24,25,33,41,56,65))  # remainder-depth sweep
+if os.environ.get('SHAPES')=='tiny':expected=set((m,n,k) for m in (1,2,3,4,5,7,8,9) for n,k in ((15,32),(15,41),(17,32),(17,41)))  # small-width sweep
 med=st.median
 geo=st.geometric_mean
 def parse(path):

@@ -39,6 +39,9 @@ NKS = ((512, 64), (512, 512), (2048, 1024), (1024, 2048))
 if os.environ.get('SHAPES') == 'rem':  # remainder-depth sweep (scripts/formal-rem.cc)
     MS = (1, 2, 3, 4, 5, 7, 8, 9)
     NKS = tuple((512, k) for k in (8, 24, 25, 33, 41, 56, 65))
+if os.environ.get('SHAPES') == 'tiny':  # small-width sweep (scripts/formal-tiny.cc)
+    MS = (1, 2, 3, 4, 5, 7, 8, 9)
+    NKS = ((15, 32), (15, 41), (17, 32), (17, 41))
 EXPECTED_KEYS = {(m, n, k) for m in MS for n, k in NKS}
 CSV_HEADER = (
     "board m n k base_us opt_us speedup mad positive_batches "

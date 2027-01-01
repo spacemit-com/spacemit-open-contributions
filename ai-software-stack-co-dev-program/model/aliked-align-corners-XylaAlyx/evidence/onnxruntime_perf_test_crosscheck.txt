@@ -1,0 +1,104 @@
+=== perf_test baseline -x 1 -t 8 ===
+2026-12-31 16:19:53.291258434 [W:onnxruntime:Default, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0
+2026-12-31 16:19:53.318501830 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten
+2026-12-31 16:19:53.433368378 [W:onnxruntime:, session_state.cc:1598 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.
+2026-12-31 16:19:53.433419583 [W:onnxruntime:, session_state.cc:1600 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.
+[Plugin EP] EP Device [Index: 1, Name: SpacemiTExecutionProvider] has been added to session.
+Setting intra_op_num_threads to 1
+Session creation time cost: 0.11743 s
+First inference time cost: 308 ms
+Total inference time cost: 2.64723 s
+Total inference requests: 10
+Average inference time cost total: 264.723142 ms
+Total inference run time: 2.64732 s
+Number of inferences per second: 3.77741 
+Avg CPU usage: 70 %
+Peak working set size: 439377920 bytes
+Avg CPU usage:70
+Peak working set size:439377920
+Runs:10
+Min Latency: 0.261292 s
+Max Latency: 0.289906 s
+P50 Latency: 0.262071 s
+P90 Latency: 0.289906 s
+P95 Latency: 0.289906 s
+P99 Latency: 0.289906 s
+P999 Latency: 0.289906 s
+=== perf_test patched -x 1 -t 8 ===
+2026-12-31 16:19:56.550246547 [W:onnxruntime:Default, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0
+2026-12-31 16:19:56.577549190 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten
+2026-12-31 16:19:56.694544244 [W:onnxruntime:, session_state.cc:1598 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.
+2026-12-31 16:19:56.694590866 [W:onnxruntime:, session_state.cc:1600 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.
+[Plugin EP] EP Device [Index: 1, Name: SpacemiTExecutionProvider] has been added to session.
+Setting intra_op_num_threads to 1
+Session creation time cost: 0.118097 s
+First inference time cost: 167 ms
+Total inference time cost: 1.39108 s
+Total inference requests: 10
+Average inference time cost total: 139.108153 ms
+Total inference run time: 1.39117 s
+Number of inferences per second: 7.18818 
+Avg CPU usage: 110 %
+Peak working set size: 337068032 bytes
+Avg CPU usage:110
+Peak working set size:337068032
+Runs:10
+Min Latency: 0.13732 s
+Max Latency: 0.149639 s
+P50 Latency: 0.137852 s
+P90 Latency: 0.149639 s
+P95 Latency: 0.149639 s
+P99 Latency: 0.149639 s
+P999 Latency: 0.149639 s
+=== perf_test baseline -x 1 -t 4 ===
+2026-12-31 16:19:58.394817516 [W:onnxruntime:Default, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0
+2026-12-31 16:19:58.420896603 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten
+2026-12-31 16:19:58.535607367 [W:onnxruntime:, session_state.cc:1598 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.
+2026-12-31 16:19:58.535653656 [W:onnxruntime:, session_state.cc:1600 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.
+[Plugin EP] EP Device [Index: 1, Name: SpacemiTExecutionProvider] has been added to session.
+Setting intra_op_num_threads to 1
+Session creation time cost: 0.117104 s
+First inference time cost: 441 ms
+Total inference time cost: 3.84084 s
+Total inference requests: 10
+Average inference time cost total: 384.083564 ms
+Total inference run time: 3.84092 s
+Number of inferences per second: 2.60354 
+Avg CPU usage: 48 %
+Peak working set size: 438640640 bytes
+Avg CPU usage:48
+Peak working set size:438640640
+Runs:10
+Min Latency: 0.379674 s
+Max Latency: 0.412428 s
+P50 Latency: 0.380744 s
+P90 Latency: 0.412428 s
+P95 Latency: 0.412428 s
+P99 Latency: 0.412428 s
+P999 Latency: 0.412428 s
+=== perf_test patched -x 1 -t 4 ===
+2026-12-31 16:20:02.976441937 [W:onnxruntime:Default, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0
+2026-12-31 16:20:03.003625837 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten
+2026-12-31 16:20:03.120261577 [W:onnxruntime:, session_state.cc:1598 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.
+2026-12-31 16:20:03.120308908 [W:onnxruntime:, session_state.cc:1600 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.
+[Plugin EP] EP Device [Index: 1, Name: SpacemiTExecutionProvider] has been added to session.
+Setting intra_op_num_threads to 1
+Session creation time cost: 0.117739 s
+First inference time cost: 295 ms
+Total inference time cost: 2.49471 s
+Total inference requests: 10
+Average inference time cost total: 249.470743 ms
+Total inference run time: 2.49479 s
+Number of inferences per second: 4.00835 
+Avg CPU usage: 61 %
+Peak working set size: 336461824 bytes
+Avg CPU usage:61
+Peak working set size:336461824
+Runs:10
+Min Latency: 0.246327 s
+Max Latency: 0.27018 s
+P50 Latency: 0.247509 s
+P90 Latency: 0.27018 s
+P95 Latency: 0.27018 s
+P99 Latency: 0.27018 s
+P999 Latency: 0.27018 s

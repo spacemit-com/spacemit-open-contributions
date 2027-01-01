@@ -1,0 +1,29 @@
+Running main() from build/rv64-native/_deps/googletest-src/googletest/src/gtest_main.cc
+[==========] Running 10 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 10 tests from SpeResize2dRvvTest
+[ RUN      ] SpeResize2dRvvTest.NearestF32MatchesScalarAndGolden
+[       OK ] SpeResize2dRvvTest.NearestF32MatchesScalarAndGolden (12 ms)
+[ RUN      ] SpeResize2dRvvTest.NearestF16MatchesScalarAndGolden
+[       OK ] SpeResize2dRvvTest.NearestF16MatchesScalarAndGolden (8 ms)
+[ RUN      ] SpeResize2dRvvTest.NearestI8MatchesScalarAndGolden
+[       OK ] SpeResize2dRvvTest.NearestI8MatchesScalarAndGolden (7 ms)
+[ RUN      ] SpeResize2dRvvTest.LinearF32MatchesScalarAndGolden
+[       OK ] SpeResize2dRvvTest.LinearF32MatchesScalarAndGolden (6 ms)
+[ RUN      ] SpeResize2dRvvTest.LinearF16MatchesScalarAndGolden
+[       OK ] SpeResize2dRvvTest.LinearF16MatchesScalarAndGolden (6 ms)
+[ RUN      ] SpeResize2dRvvTest.LinearI8ScalarGolden
+[       OK ] SpeResize2dRvvTest.LinearI8ScalarGolden (3 ms)
+[ RUN      ] SpeResize2dRvvTest.TiledViewEqualsGlobalAllModes
+[       OK ] SpeResize2dRvvTest.TiledViewEqualsGlobalAllModes (22 ms)
+[ RUN      ] SpeResize2dRvvTest.LinearF32AlignCornersMatchesScalarAndGolden
+[       OK ] SpeResize2dRvvTest.LinearF32AlignCornersMatchesScalarAndGolden (18 ms)
+[ RUN      ] SpeResize2dRvvTest.LinearF16AlignCornersMatchesScalarAndGolden
+[       OK ] SpeResize2dRvvTest.LinearF16AlignCornersMatchesScalarAndGolden (19 ms)
+[ RUN      ] SpeResize2dRvvTest.LinearI8AlignCornersScalarGolden
+[       OK ] SpeResize2dRvvTest.LinearI8AlignCornersScalarGolden (12 ms)
+[----------] 10 tests from SpeResize2dRvvTest (119 ms total)
+
+[----------] Global test environment tear-down
+[==========] 10 tests from 1 test suite ran. (119 ms total)
+[  PASSED  ] 10 tests.

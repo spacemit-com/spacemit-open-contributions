@@ -1,0 +1,142 @@
+Running main() from build/rv64-native/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = *Resize*
+[==========] Running 63 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from OperatorResizeAlignCorners
+[ RUN      ] OperatorResizeAlignCorners.BoundaryAndSingleElementAxes
+[       OK ] OperatorResizeAlignCorners.BoundaryAndSingleElementAxes (3490 ms)
+[----------] 1 test from OperatorResizeAlignCorners (3490 ms total)
+
+[----------] 2 tests from DefaultInternalLayout
+[ RUN      ] DefaultInternalLayout.PitchedResizeRanksUseSeparateInputAndOutputSpatialPitches
+[       OK ] DefaultInternalLayout.PitchedResizeRanksUseSeparateInputAndOutputSpatialPitches (14 ms)
+[ RUN      ] DefaultInternalLayout.ShortResizeRowsPreserveChannelTailsAndPixelHoles
+[       OK ] DefaultInternalLayout.ShortResizeRowsPreserveChannelTailsAndPixelHoles (13 ms)
+[----------] 2 tests from DefaultInternalLayout (28 ms total)
+
+[----------] 60 tests from All/OperatorResize
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f32_linear_asymmetric_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f32_linear_asymmetric_floor (2 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f32_nearest_asymmetric_round
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f32_nearest_asymmetric_round (1 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f32_nearest_asymmetric_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f32_nearest_asymmetric_floor (1 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f32_linear_half_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f32_linear_half_floor (1 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f32_nearest_half_round
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f32_nearest_half_round (1 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f32_nearest_half_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f32_nearest_half_floor (1 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f16_linear_asymmetric_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f16_linear_asymmetric_floor (1 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f16_nearest_asymmetric_round
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f16_nearest_asymmetric_round (1 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f16_nearest_asymmetric_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f16_nearest_asymmetric_floor (1 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f16_linear_half_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f16_linear_half_floor (1 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f16_nearest_half_round
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f16_nearest_half_round (1 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f16_nearest_half_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_f16_nearest_half_floor (1 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_i8_linear_asymmetric_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_i8_linear_asymmetric_floor (1 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_i8_nearest_asymmetric_round
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_i8_nearest_asymmetric_round (1 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_i8_nearest_asymmetric_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_i8_nearest_asymmetric_floor (1 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_i8_linear_half_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_i8_linear_half_floor (1 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_i8_nearest_half_round
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_i8_nearest_half_round (1 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_i8_nearest_half_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_i8_nearest_half_floor (1 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_i8_nearest_half_round_qdq
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize1D_i8_nearest_half_round_qdq (1 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f32_linear_asymmetric_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f32_linear_asymmetric_floor (8 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f32_nearest_asymmetric_round
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f32_nearest_asymmetric_round (4 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f32_nearest_asymmetric_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f32_nearest_asymmetric_floor (4 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f32_linear_half_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f32_linear_half_floor (7 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f32_nearest_half_round
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f32_nearest_half_round (4 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f32_nearest_half_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f32_nearest_half_floor (4 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f16_linear_asymmetric_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f16_linear_asymmetric_floor (7 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f16_nearest_asymmetric_round
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f16_nearest_asymmetric_round (4 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f16_nearest_asymmetric_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f16_nearest_asymmetric_floor (4 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f16_linear_half_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f16_linear_half_floor (7 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f16_nearest_half_round
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f16_nearest_half_round (4 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f16_nearest_half_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f16_nearest_half_floor (4 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_i8_linear_asymmetric_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_i8_linear_asymmetric_floor (7 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_i8_nearest_asymmetric_round
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_i8_nearest_asymmetric_round (4 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_i8_nearest_asymmetric_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_i8_nearest_asymmetric_floor (4 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_i8_linear_half_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_i8_linear_half_floor (7 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_i8_nearest_half_round
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_i8_nearest_half_round (4 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_i8_nearest_half_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_i8_nearest_half_floor (4 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_i8_nearest_half_round_qdq
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_i8_nearest_half_round_qdq (4 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f32_linear_asymmetric_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f32_linear_asymmetric_floor (47 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f32_nearest_asymmetric_round
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f32_nearest_asymmetric_round (16 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f32_nearest_asymmetric_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f32_nearest_asymmetric_floor (15 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f32_linear_half_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f32_linear_half_floor (47 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f32_nearest_half_round
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f32_nearest_half_round (16 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f32_nearest_half_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f32_nearest_half_floor (15 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f16_linear_asymmetric_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f16_linear_asymmetric_floor (46 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f16_nearest_asymmetric_round
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f16_nearest_asymmetric_round (16 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f16_nearest_asymmetric_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f16_nearest_asymmetric_floor (15 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f16_linear_half_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f16_linear_half_floor (47 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f16_nearest_half_round
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f16_nearest_half_round (16 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f16_nearest_half_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_f16_nearest_half_floor (15 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_i8_linear_asymmetric_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_i8_linear_asymmetric_floor (46 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_i8_nearest_asymmetric_round
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_i8_nearest_asymmetric_round (16 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_i8_nearest_asymmetric_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_i8_nearest_asymmetric_floor (15 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_i8_linear_half_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_i8_linear_half_floor (47 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_i8_nearest_half_round
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_i8_nearest_half_round (16 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_i8_nearest_half_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_i8_nearest_half_floor (15 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_i8_nearest_half_round_qdq
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize3D_i8_nearest_half_round_qdq (16 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f32_linear_align_corners_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f32_linear_align_corners_floor (7 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f16_linear_align_corners_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_f16_linear_align_corners_floor (7 ms)
+[ RUN      ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_i8_linear_align_corners_floor
+[       OK ] All/OperatorResize.MatchesOnnxInterpolation/Resize2D_i8_linear_align_corners_floor (7 ms)
+[----------] 60 tests from All/OperatorResize (640 ms total)
+
+[----------] Global test environment tear-down
+[==========] 63 tests from 3 test suites ran. (4159 ms total)
+[  PASSED  ] 63 tests.

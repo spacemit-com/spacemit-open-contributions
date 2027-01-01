@@ -1,0 +1,513 @@
+diff --git a/src/backend/default/impl/spine_compute_resize_impl.cc b/src/backend/default/impl/spine_compute_resize_impl.cc
+index da38432..11a052a 100644
+--- a/src/backend/default/impl/spine_compute_resize_impl.cc
++++ b/src/backend/default/impl/spine_compute_resize_impl.cc
+@@ -101,9 +101,15 @@ template <size_t Rank> class SpineResizeDispatch final : public ComputeDispatch
+                        Select<T, coordinate, Nearest::NEAREST_MODE_ROUND_PREFER_FLOOR, false>(arch);
+     }
+ 
+-    template <typename T> static Function SelectType(uint64_t arch, bool linear, bool half, bool floor) {
+-        return half ? SelectMode<T, Coord::COORDINATE_MODE_HALF_PIXEL>(arch, linear, floor) :
+-                      SelectMode<T, Coord::COORDINATE_MODE_ASYMMETRIC>(arch, linear, floor);
++    template <typename T> static Function SelectType(uint64_t arch, bool linear, Coord coord, bool floor) {
++        if constexpr (Rank == 2) {
++            if (linear && coord == Coord::COORDINATE_MODE_ALIGN_CORNERS) {
++                return Select<T, Coord::COORDINATE_MODE_ALIGN_CORNERS, Nearest::NEAREST_MODE_FLOOR, true>(arch);
++            }
++        }
++        return coord == Coord::COORDINATE_MODE_HALF_PIXEL
++                   ? SelectMode<T, Coord::COORDINATE_MODE_HALF_PIXEL>(arch, linear, floor)
++                   : SelectMode<T, Coord::COORDINATE_MODE_ASYMMETRIC>(arch, linear, floor);
+     }
+ 
+     struct Selection {
+@@ -113,33 +119,38 @@ template <size_t Rank> class SpineResizeDispatch final : public ComputeDispatch
+ 
+     static Selection SelectKernels(const OperatorItem & item, DLDataType dtype, uint64_t arch) {
+         ValidateDataSlots(item, 1);
+-        const auto   mode       = item.GetStringAttribute("mode", "nearest");
+-        const auto   coordinate = item.GetStringAttribute("coordinate_transformation_mode", "half_pixel");
+-        const auto   nearest    = item.GetStringAttribute("nearest_mode", "round_prefer_floor");
+-        const char * format     = Rank == 1 ? "NWC" : Rank == 2 ? "NHWC" : "NDHWC";
++        const auto   mode        = item.GetStringAttribute("mode", "nearest");
++        const auto   coordinate  = item.GetStringAttribute("coordinate_transformation_mode", "half_pixel");
++        const auto   nearest     = item.GetStringAttribute("nearest_mode", "round_prefer_floor");
++        const char * format      = Rank == 1 ? "NWC" : Rank == 2 ? "NHWC" : "NDHWC";
++        const bool   valid_coord = coordinate == "asymmetric" || coordinate == "half_pixel" ||
++                                   (Rank == 2 && mode == "linear" && coordinate == "align_corners");
+         SPINE_EXPECT(
+-            (mode == "linear" || mode == "nearest") && (coordinate == "asymmetric" || coordinate == "half_pixel") &&
++            (mode == "linear" || mode == "nearest") && valid_coord &&
+                 (mode == "linear" || nearest == "floor" || nearest == "round_prefer_floor") &&
+                 item.GetStringAttribute("data_format", format) == format && !item.GetIntAttribute("antialias", 0) &&
+                 !item.GetIntAttribute("exclude_outside", 0) && !item.HasAttribute("axes") &&
+                 item.GetStringAttribute("keep_aspect_ratio_policy", "stretch") == "stretch",
+             "unsupported Default Resize interpolation semantics");
+-        const bool linear = mode == "linear", half = coordinate == "half_pixel", floor = nearest == "floor";
+-        Selection  selection{};
++        const bool  linear = mode == "linear", floor = nearest == "floor";
++        const Coord coord = coordinate == "half_pixel"    ? Coord::COORDINATE_MODE_HALF_PIXEL :
++                            coordinate == "align_corners" ? Coord::COORDINATE_MODE_ALIGN_CORNERS :
++                                                            Coord::COORDINATE_MODE_ASYMMETRIC;
++        Selection   selection{};
+         switch (core::DTypeKey(dtype)) {
+             case core::DTypeKey(core::dtype::kFloat32):
+-                selection.resize = SelectType<float>(arch, linear, half, floor);
++                selection.resize = SelectType<float>(arch, linear, coord, floor);
+                 break;
+             case core::DTypeKey(core::dtype::kFloat16):
+-                selection.resize = SelectType<_spe_fp16_>(arch, linear, half, floor);
++                selection.resize = SelectType<_spe_fp16_>(arch, linear, coord, floor);
+                 break;
+             case core::DTypeKey(core::dtype::kInt8):
+-                selection.resize = SelectType<int8_t>(arch, linear, half, floor);
++                selection.resize = SelectType<int8_t>(arch, linear, coord, floor);
+                 break;
+             default:
+                 SPINE_THROW_INVALID_ARGUMENT("unsupported Default Resize dtype");
+         }
+-        if (Rank == 2 && !linear && !half && floor) {
++        if (Rank == 2 && !linear && coord == Coord::COORDINATE_MODE_ASYMMETRIC && floor) {
+             selection.copy = sk::get_spe_memcpy2d_function(arch, 1);
+             SPINE_EXPECT(selection.copy, "Resize input staging copy is unavailable");
+         }
+diff --git a/src/backend/default/spine_default_capability.cc b/src/backend/default/spine_default_capability.cc
+index a64b48b..37fbca3 100644
+--- a/src/backend/default/spine_default_capability.cc
++++ b/src/backend/default/spine_default_capability.cc
+@@ -585,7 +585,9 @@ bool SupportsResize(const framework::SpineNode & node, const framework::SpineGra
+     const auto coord   = text("coordinate_transformation_mode", "half_pixel");
+     const auto nearest = text("nearest_mode", "round_prefer_floor");
+     const auto fmt     = rank == 3 ? "NWC" : rank == 4 ? "NHWC" : "NDHWC";
+-    if ((mode != "nearest" && mode != "linear") || (coord != "asymmetric" && coord != "half_pixel") ||
++    const bool valid_coord =
++        coord == "asymmetric" || coord == "half_pixel" || (rank == 4 && mode == "linear" && coord == "align_corners");
++    if ((mode != "nearest" && mode != "linear") || !valid_coord ||
+         (mode == "nearest" && nearest != "floor" && nearest != "round_prefer_floor") ||
+         text("data_format", fmt) != fmt || attrs.count("axes") ||
+         text("keep_aspect_ratio_policy", "stretch") != "stretch") {
+diff --git a/src/spine_kernel_ext/src/rvv/spe_resize2d_linear_nc.cc b/src/spine_kernel_ext/src/rvv/spe_resize2d_linear_nc.cc
+index 89e0b52..1e7a2e9 100644
+--- a/src/spine_kernel_ext/src/rvv/spe_resize2d_linear_nc.cc
++++ b/src/spine_kernel_ext/src/rvv/spe_resize2d_linear_nc.cc
+@@ -44,7 +44,7 @@ inline void ResizeLinearRowF32(const float * row0,
+         const size_t vl    = __riscv_vsetvl_e32m2(cin - c);
+         int64_t      num_w = 0, den_w = 0;
+         ResizeSrcCoord<coordinate_mode>(o_start_w, i_full_w, o_full_w, &num_w, &den_w);
+-        ResizeCoordStepper w = ResizeCoordStepper::Init(num_w, den_w, ResizeCoordStep<coordinate_mode>(i_full_w));
++        ResizeCoordStepper w = ResizeCoordStepper::Init(num_w, den_w, ResizeCoordStep<coordinate_mode>(i_full_w, o_full_w));
+         int64_t            cached_l0 = -1, cached_l1 = -1;
+         vfloat32m2_t       va, vb, vd, ve;
+         for (int64_t owi = 0; owi < o_size_w; ++owi, w.Step()) {
+@@ -93,7 +93,7 @@ inline void ResizeLinearRowF16(const _spe_fp16_ * row0,
+         const size_t vl    = __riscv_vsetvl_e16m2(cin - c);
+         int64_t      num_w = 0, den_w = 0;
+         ResizeSrcCoord<coordinate_mode>(o_start_w, i_full_w, o_full_w, &num_w, &den_w);
+-        ResizeCoordStepper w = ResizeCoordStepper::Init(num_w, den_w, ResizeCoordStep<coordinate_mode>(i_full_w));
++        ResizeCoordStepper w = ResizeCoordStepper::Init(num_w, den_w, ResizeCoordStep<coordinate_mode>(i_full_w, o_full_w));
+         int64_t            cached_l0 = -1, cached_l1 = -1;
+         vfloat32m4_t       va, vb, vd, ve;
+         for (int64_t owi = 0; owi < o_size_w; ++owi, w.Step()) {
+@@ -139,7 +139,7 @@ inline void ResizeLinearBody(const T *              in,
+     // stepper remainder. The scalar oracle keeps the division form.
+     int64_t num_h = 0, den_h = 0;
+     ResizeSrcCoord<coordinate_mode>(o_start[0], i_full[0], o_full[0], &num_h, &den_h);
+-    ResizeCoordStepper h = ResizeCoordStepper::Init(num_h, den_h, ResizeCoordStep<coordinate_mode>(i_full[0]));
++    ResizeCoordStepper h = ResizeCoordStepper::Init(num_h, den_h, ResizeCoordStep<coordinate_mode>(i_full[0], o_full[0]));
+     for (int64_t ohi = 0; ohi < o_size[0]; ++ohi, h.Step()) {
+         const int64_t l0h     = ResizeClampView(h.quot, i_origin[0], i_view[0]);
+         const int64_t l1h     = ResizeClampView(h.quot + 1, i_origin[0], i_view[0]);
+@@ -172,8 +172,10 @@ inline void ResizeLinearBody(const T *              in,
+ 
+ DEFINE_RVV_RESIZE2D_LINEAR(float, COORDINATE_MODE_ASYMMETRIC);
+ DEFINE_RVV_RESIZE2D_LINEAR(float, COORDINATE_MODE_HALF_PIXEL);
++DEFINE_RVV_RESIZE2D_LINEAR(float, COORDINATE_MODE_ALIGN_CORNERS);
+ DEFINE_RVV_RESIZE2D_LINEAR(_spe_fp16_, COORDINATE_MODE_ASYMMETRIC);
+ DEFINE_RVV_RESIZE2D_LINEAR(_spe_fp16_, COORDINATE_MODE_HALF_PIXEL);
++DEFINE_RVV_RESIZE2D_LINEAR(_spe_fp16_, COORDINATE_MODE_ALIGN_CORNERS);
+ 
+ #undef DEFINE_RVV_RESIZE2D_LINEAR
+ 
+diff --git a/src/spine_kernel_ext/src/scalar/spe_resize2d_linear_nc.cc b/src/spine_kernel_ext/src/scalar/spe_resize2d_linear_nc.cc
+index 5ae2023..8ea859a 100644
+--- a/src/spine_kernel_ext/src/scalar/spe_resize2d_linear_nc.cc
++++ b/src/spine_kernel_ext/src/scalar/spe_resize2d_linear_nc.cc
+@@ -84,9 +84,12 @@ inline void spe_resize2d_linear_nc(void *                 in,
+ 
+ INSTANTIATE_RESIZE2D_LINEAR(float, COORDINATE_MODE_ASYMMETRIC);
+ INSTANTIATE_RESIZE2D_LINEAR(float, COORDINATE_MODE_HALF_PIXEL);
++INSTANTIATE_RESIZE2D_LINEAR(float, COORDINATE_MODE_ALIGN_CORNERS);
+ INSTANTIATE_RESIZE2D_LINEAR(_spe_fp16_, COORDINATE_MODE_ASYMMETRIC);
+ INSTANTIATE_RESIZE2D_LINEAR(_spe_fp16_, COORDINATE_MODE_HALF_PIXEL);
++INSTANTIATE_RESIZE2D_LINEAR(_spe_fp16_, COORDINATE_MODE_ALIGN_CORNERS);
+ INSTANTIATE_RESIZE2D_LINEAR(int8_t, COORDINATE_MODE_ASYMMETRIC);
+ INSTANTIATE_RESIZE2D_LINEAR(int8_t, COORDINATE_MODE_HALF_PIXEL);
++INSTANTIATE_RESIZE2D_LINEAR(int8_t, COORDINATE_MODE_ALIGN_CORNERS);
+ 
+ #undef INSTANTIATE_RESIZE2D_LINEAR
+diff --git a/src/spine_kernel_ext/src/spe_kernel_artifacts.cc b/src/spine_kernel_ext/src/spe_kernel_artifacts.cc
+index 332a2e1..4d47425 100644
+--- a/src/spine_kernel_ext/src/spe_kernel_artifacts.cc
++++ b/src/spine_kernel_ext/src/spe_kernel_artifacts.cc
+@@ -900,10 +900,14 @@ void RetainRvvExtensionKernels() {
+         float, 32, mlir::speir::spekernel::spe_resize_op_coordinate_mode::COORDINATE_MODE_ASYMMETRIC>>();
+     RetainKernel<&mlir::speir::spekernel_ext::rvv::spe_resize2d_linear_nc<
+         float, 32, mlir::speir::spekernel::spe_resize_op_coordinate_mode::COORDINATE_MODE_HALF_PIXEL>>();
++    RetainKernel<&mlir::speir::spekernel_ext::rvv::spe_resize2d_linear_nc<
++        float, 32, mlir::speir::spekernel::spe_resize_op_coordinate_mode::COORDINATE_MODE_ALIGN_CORNERS>>();
+     RetainKernel<&mlir::speir::spekernel_ext::rvv::spe_resize2d_linear_nc<
+         _spe_fp16_, 32, mlir::speir::spekernel::spe_resize_op_coordinate_mode::COORDINATE_MODE_ASYMMETRIC>>();
+     RetainKernel<&mlir::speir::spekernel_ext::rvv::spe_resize2d_linear_nc<
+         _spe_fp16_, 32, mlir::speir::spekernel::spe_resize_op_coordinate_mode::COORDINATE_MODE_HALF_PIXEL>>();
++    RetainKernel<&mlir::speir::spekernel_ext::rvv::spe_resize2d_linear_nc<
++        _spe_fp16_, 32, mlir::speir::spekernel::spe_resize_op_coordinate_mode::COORDINATE_MODE_ALIGN_CORNERS>>();
+     RetainKernel<&mlir::speir::spekernel_ext::rvv::spe_resize2d_nearest_nc<
+         float, 32, mlir::speir::spekernel::spe_resize_op_coordinate_mode::COORDINATE_MODE_ASYMMETRIC,
+         mlir::speir::spekernel_ext::spe_resize2d_nearest_mode::NEAREST_MODE_FLOOR>>();
+@@ -1662,8 +1666,10 @@ SpeKernelNs SelectSpeResize2dLinearNcNs(SpeKernelTarget arch, int dtype, int nb,
+     static constexpr std::array kArtifacts = {
+         Artifact(SpeKernelArch::kRvv, 0, DType(SpeKernelDType::kFloat32), 32, 0),
+         Artifact(SpeKernelArch::kRvv, 0, DType(SpeKernelDType::kFloat32), 32, 1),
++        Artifact(SpeKernelArch::kRvv, 0, DType(SpeKernelDType::kFloat32), 32, 2),
+         Artifact(SpeKernelArch::kRvv, 0, DType(SpeKernelDType::kFloat16), 32, 0),
+         Artifact(SpeKernelArch::kRvv, 0, DType(SpeKernelDType::kFloat16), 32, 1),
++        Artifact(SpeKernelArch::kRvv, 0, DType(SpeKernelDType::kFloat16), 32, 2),
+     };
+     return SelectExtensionKernelArtifact(arch, kArtifacts, dtype, nb, coordinate_mode);
+ }
+diff --git a/src/spine_kernel_ext/src/spe_kernel_ext_common_inner.h b/src/spine_kernel_ext/src/spe_kernel_ext_common_inner.h
+index 9f066e4..6363482 100644
+--- a/src/spine_kernel_ext/src/spe_kernel_ext_common_inner.h
++++ b/src/spine_kernel_ext/src/spe_kernel_ext_common_inner.h
+@@ -111,17 +111,27 @@ inline int64_t ResizeFloorDiv(int64_t num, int64_t den) {
+ 
+ // Exact rational source coordinate of GLOBAL output index `dst` along one
+ // axis, in the full-image frame: num/den == src.
+-//   asymmetric : src = dst * i_full / o_full
+-//   half_pixel : src = ((2*dst + 1) * i_full - o_full) / (2 * o_full)
++//   asymmetric    : src = dst * i_full / o_full
++//   half_pixel    : src = ((2*dst + 1) * i_full - o_full) / (2 * o_full)
++//   align_corners : src = o_full <= 1 ? 0 : dst * (i_full - 1) / (o_full - 1)
+ template <mlir::speir::spekernel::spe_resize_op_coordinate_mode coordinate_mode>
+ inline void ResizeSrcCoord(int64_t dst, int64_t i_full, int64_t o_full, int64_t * num, int64_t * den) {
+     if constexpr (coordinate_mode ==
+                   mlir::speir::spekernel::spe_resize_op_coordinate_mode::COORDINATE_MODE_ASYMMETRIC) {
+         *num = dst * i_full;
+         *den = o_full;
+-    } else {
++    } else if constexpr (coordinate_mode ==
++                         mlir::speir::spekernel::spe_resize_op_coordinate_mode::COORDINATE_MODE_HALF_PIXEL) {
+         *num = (2 * dst + 1) * i_full - o_full;
+         *den = 2 * o_full;
++    } else {
++        if (o_full <= 1) {
++            *num = 0;
++            *den = 1;
++        } else {
++            *num = dst * (i_full - 1);
++            *den = o_full - 1;
++        }
+     }
+ }
+ 
+@@ -166,12 +176,15 @@ struct ResizeCoordStepper {
+ 
+ // Numerator increment per output index for a coordinate mode.
+ template <mlir::speir::spekernel::spe_resize_op_coordinate_mode coordinate_mode>
+-constexpr int64_t ResizeCoordStep(int64_t i_full) {
++constexpr int64_t ResizeCoordStep(int64_t i_full, int64_t o_full = 2) {
+     if constexpr (coordinate_mode ==
+                   mlir::speir::spekernel::spe_resize_op_coordinate_mode::COORDINATE_MODE_ASYMMETRIC) {
+         return i_full;
+-    } else {
++    } else if constexpr (coordinate_mode ==
++                         mlir::speir::spekernel::spe_resize_op_coordinate_mode::COORDINATE_MODE_HALF_PIXEL) {
+         return 2 * i_full;
++    } else {
++        return o_full <= 1 ? 0 : (i_full - 1);
+     }
+ }
+ 
+diff --git a/test/backend/default/operator/tensor/resize_test.cc b/test/backend/default/operator/tensor/resize_test.cc
+index d3d2a35..e650447 100644
+--- a/test/backend/default/operator/tensor/resize_test.cc
++++ b/test/backend/default/operator/tensor/resize_test.cc
+@@ -9,6 +9,7 @@ struct ResizeCase {
+     int   rank;
+     DType dtype;
+     bool  linear, half_pixel, floor, qdq;
++    bool  align_corners = false;
+ };
+ 
+ int64_t Count(const Dims & shape) {
+@@ -35,7 +36,12 @@ std::vector<double> Reference(const ResizeCase & test, const Tensor & tensor, co
+             coordinate[axis] = left % output[axis + 1];
+             left /= output[axis + 1];
+             const double scale  = double(output[axis + 1]) / input[axis + 1];
+-            const double source = test.half_pixel ? (coordinate[axis] + .5) / scale - .5 : coordinate[axis] / scale;
++            const double source = test.align_corners
++                                      ? (output[axis + 1] <= 1 ? 0.0
++                                                               : double(coordinate[axis]) * (input[axis + 1] - 1) /
++                                                                     double(output[axis + 1] - 1))
++                                      : (test.half_pixel ? (coordinate[axis] + .5) / scale - .5
++                                                         : coordinate[axis] / scale);
+             const auto   lo     = int64_t(std::floor(source));
+             weight[axis]        = source - lo;
+             const auto clamp    = [&](int64_t x) {
+@@ -121,7 +127,8 @@ TEST_P(OperatorResize, MatchesOnnxInterpolation) {
+     auto & node     = builder.AddNode("resize", "Resize", { source, "", "scales" }, { destination });
+     node.OpDomain() = framework::kMSInternalNHWCDomain;
+     node.AddAttribute("mode", std::string(test.linear ? "linear" : "nearest"));
+-    node.AddAttribute("coordinate_transformation_mode", std::string(test.half_pixel ? "half_pixel" : "asymmetric"));
++    node.AddAttribute("coordinate_transformation_mode",
++                      std::string(test.align_corners ? "align_corners" : (test.half_pixel ? "half_pixel" : "asymmetric")));
+     node.AddAttribute("nearest_mode", std::string(test.floor ? "floor" : "round_prefer_floor"));
+     if (test.qdq) {
+         builder.AddNode("encode", "QuantizeLinear", { "resized", "scale", "zero" }, { "y" });
+@@ -151,6 +158,9 @@ std::vector<ResizeCase> Cases() {
+         }
+         result.push_back({ rank, core::dtype::kInt8, false, true, false, true });
+     }
++    for (auto dtype : { core::dtype::kFloat32, core::dtype::kFloat16, core::dtype::kInt8 }) {
++        result.push_back({ 2, dtype, true, false, true, false, true });
++    }
+     return result;
+ }
+ 
+@@ -160,8 +170,46 @@ INSTANTIATE_TEST_SUITE_P(All, OperatorResize, ::testing::ValuesIn(Cases()), [](c
+            (t.dtype == core::dtype::kFloat32 ? "f32" :
+             t.dtype == core::dtype::kFloat16 ? "f16" :
+                                                "i8") +
+-           (t.linear ? "_linear" : "_nearest") + (t.half_pixel ? "_half" : "_asymmetric") +
++           (t.linear ? "_linear" : "_nearest") +
++           (t.align_corners ? "_align_corners" : (t.half_pixel ? "_half" : "_asymmetric")) +
+            (t.floor ? "_floor" : "_round") + (t.qdq ? "_qdq" : "");
+ });
++
++TEST(OperatorResizeAlignCorners, BoundaryAndSingleElementAxes) {
++    struct Spec {
++        Dims                in, out;
++        std::vector<double> scales;
++        DType               dtype;
++    };
++    const std::vector<Spec> specs = {
++        { { 1, 1, 1, 1 },     { 1, 1, 1, 1 },     { 1, 1, 1, 1 },   core::dtype::kFloat32 },
++        { { 1, 1, 1, 1 },     { 1, 5, 7, 1 },     { 1, 5, 7, 1 },   core::dtype::kFloat16 },
++        { { 1, 1, 7, 16 },    { 1, 4, 14, 16 },   { 1, 4, 2, 1 },   core::dtype::kFloat16 },
++        { { 1, 4, 5, 35 },    { 1, 8, 15, 35 },   { 1, 2, 3, 1 },   core::dtype::kFloat32 },
++        { { 1, 16, 16, 16 },  { 1, 512, 512, 16 }, { 1, 32, 32, 1 }, core::dtype::kFloat16 },
++    };
++    for (const auto & sp : specs) {
++        std::vector<double> vals(Count(sp.in));
++        for (int64_t i = 0; i < Count(sp.in); ++i) {
++            vals[i] = double((i * 17 + 3) % 97 - 48) / 16.0;
++        }
++        Tensor       x = MakeTensor(sp.dtype, sp.in, vals);
++        GraphBuilder builder("resize2d_align_corners_edge");
++        TensorMap    initializers;
++        builder.AddInput("x", sp.in, sp.dtype);
++        AddInitializer(builder, initializers, "scales", core::dtype::kFloat32, { 4 }, sp.scales);
++        builder.AddOutput("y", sp.out, sp.dtype);
++        auto & node     = builder.AddNode("resize", "Resize", { "x", "", "scales" }, { "y" });
++        node.OpDomain() = framework::kMSInternalNHWCDomain;
++        node.AddAttribute("mode", std::string("linear"));
++        node.AddAttribute("coordinate_transformation_mode", std::string("align_corners"));
++        node.AddAttribute("nearest_mode", std::string("floor"));
++        ResizeCase rc{ 2, sp.dtype, true, false, true, false, true };
++        const auto expected = Reference(rc, x, sp.out);
++        const auto result   = RunGraph(builder.Build(), { { "x", x } }, initializers);
++        ExpectTensorNear(result.at("y"), sp.dtype, sp.out, expected,
++                         sp.dtype == core::dtype::kFloat16 ? .003 : 2e-5);
++    }
++}
+ }  // namespace
+ }  // namespace spacemit::test
+diff --git a/test/spine_kernel_ext/spe_kernel_ext_rvv_resize2d_test.cc b/test/spine_kernel_ext/spe_kernel_ext_rvv_resize2d_test.cc
+index c663db8..99b3dcd 100644
+--- a/test/spine_kernel_ext/spe_kernel_ext_rvv_resize2d_test.cc
++++ b/test/spine_kernel_ext/spe_kernel_ext_rvv_resize2d_test.cc
+@@ -34,6 +34,7 @@ namespace ext_rvv    = mlir::speir::spekernel_ext::rvv;
+ 
+ constexpr auto kAsym    = spe_resize_op_coordinate_mode::COORDINATE_MODE_ASYMMETRIC;
+ constexpr auto kHalf    = spe_resize_op_coordinate_mode::COORDINATE_MODE_HALF_PIXEL;
++constexpr auto kAlign   = spe_resize_op_coordinate_mode::COORDINATE_MODE_ALIGN_CORNERS;
+ constexpr auto kFloor   = spe_resize2d_nearest_mode::NEAREST_MODE_FLOOR;
+ constexpr auto kRoundPf = spe_resize2d_nearest_mode::NEAREST_MODE_ROUND_PREFER_FLOOR;
+ 
+@@ -45,9 +46,16 @@ template <typename Fn> void LaunchAndSync(spert::Stream & stream, Fn fn) {
+ }
+ 
+ // ---- independent golden reference (double, ONNX formulas) ------------------
+-double RefCoord(int64_t dst, int64_t i_full, int64_t o_full, bool half_pixel) {
++double RefCoordMode(int64_t dst, int64_t i_full, int64_t o_full, spe_resize_op_coordinate_mode mode) {
++    if (mode == kAlign) {
++        return o_full <= 1 ? 0.0 : static_cast<double>(dst) * static_cast<double>(i_full - 1) / static_cast<double>(o_full - 1);
++    }
+     const double scale = static_cast<double>(o_full) / static_cast<double>(i_full);
+-    return half_pixel ? (static_cast<double>(dst) + 0.5) / scale - 0.5 : static_cast<double>(dst) / scale;
++    return mode == kHalf ? (static_cast<double>(dst) + 0.5) / scale - 0.5 : static_cast<double>(dst) / scale;
++}
++
++double RefCoord(int64_t dst, int64_t i_full, int64_t o_full, bool half_pixel) {
++    return RefCoordMode(dst, i_full, o_full, half_pixel ? kHalf : kAsym);
+ }
+ 
+ int64_t RefRoundHalfDown(double x) {
+@@ -490,3 +498,157 @@ TEST(SpeResize2dRvvTest, TiledViewEqualsGlobalAllModes) {
+     CheckTiledEqual<int8_t>("r nn i8 h f", &ext_rvv::spe_resize2d_nearest_nc<int8_t, 32, kHalf, kFloor>, true);
+     CheckTiledEqual<int8_t>("r nn i8 h r", &ext_rvv::spe_resize2d_nearest_nc<int8_t, 32, kHalf, kRoundPf>, true);
+ }
++
++// ---- align_corners 2D linear: boundary (i=1, o=1, last pixel), non-integer,
++//      single/multi-channel, odd/even, scalar vs RVV vs double golden + tiled --
++namespace {
++
++const Shape kAlignCornersShapes[] = {
++    { 1,  1,  1,  1,  1  }, // i=1, o=1, single channel
++    { 1,  1,  5,  7,  1  }, // i=1 -> odd 5x7 broadcast, C=1
++    { 5,  7,  1,  1,  3  }, // odd 5x7 -> o=1, C=3
++    { 1,  5,  4,  1,  16 }, // mixed i=1 on H and o=1 on W, C=16
++    { 3,  5,  5,  8,  1  }, // non-integer upsample (odd->odd/even), C=1
++    { 4,  7,  9,  11, 33 }, // non-integer upsample (even/odd->odd), C=nb+1
++    { 5,  7,  3,  4,  16 }, // non-integer downsample (odd->odd/even), C=16
++    { 8,  10, 4,  5,  40 }, // even 0.5x downsample, C>nb
++    { 4,  6,  8,  12, 32 }, // 2x integer upsample, C=nb
++    { 16, 16, 64, 64, 16 }, // ALIKED-like integer upsample, C=16
++};
++
++double GoldenLinearAlign(const std::vector<double> & in, const Shape & s, int64_t dh, int64_t dw, int64_t c) {
++    const double  sh  = RefCoordMode(dh, s.ih, s.oh, kAlign);
++    const double  sw  = RefCoordMode(dw, s.iw, s.ow, kAlign);
++    const int64_t qh  = static_cast<int64_t>(std::floor(sh));
++    const int64_t qw  = static_cast<int64_t>(std::floor(sw));
++    const double  fh  = sh - std::floor(sh);
++    const double  fw  = sw - std::floor(sw);
++    const int64_t h0  = RefClamp(qh, 0, s.ih - 1), h1 = RefClamp(qh + 1, 0, s.ih - 1);
++    const int64_t w0  = RefClamp(qw, 0, s.iw - 1), w1 = RefClamp(qw + 1, 0, s.iw - 1);
++    const double  p00 = in[(h0 * s.iw + w0) * s.C + c];
++    const double  p01 = in[(h0 * s.iw + w1) * s.C + c];
++    const double  p10 = in[(h1 * s.iw + w0) * s.C + c];
++    const double  p11 = in[(h1 * s.iw + w1) * s.C + c];
++    return p00 * (1.0 - fh) * (1.0 - fw) + p01 * (1.0 - fh) * fw + p10 * fh * (1.0 - fw) + p11 * fh * fw;
++}
++
++template <typename T>
++void RunTiledStagedAlign(ResizeFn<T> fn, const Shape & s, const std::vector<T> & in, std::vector<T> & out) {
++    constexpr int64_t hb = 2, wb = 4, nb = 32;
++    out.assign(static_cast<size_t>(s.oh * s.ow * s.C), T{ 0 });
++    spert::Stream stream{ 1 };
++    LaunchAndSync(stream, [&](spert::Context *) {
++        for (int64_t cb = 0; cb < s.C; cb += nb) {
++            const int64_t cin = std::min(nb, s.C - cb);
++            for (int64_t h0 = 0; h0 < s.oh; h0 += hb) {
++                const int64_t ob_h = std::min(hb, s.oh - h0);
++                const double  s0   = RefCoordMode(h0, s.ih, s.oh, kAlign);
++                const double  s1   = RefCoordMode(h0 + ob_h - 1, s.ih, s.oh, kAlign);
++                const int64_t r0   = RefClamp(static_cast<int64_t>(std::floor(s0)) - 1, 0, s.ih - 1);
++                const int64_t r1   = RefClamp(static_cast<int64_t>(std::floor(s1)) + 2, r0 + 1, s.ih);
++                const int64_t rows = r1 - r0;
++                for (int64_t w0 = 0; w0 < s.ow; w0 += wb) {
++                    const int64_t  ob_w = std::min(wb, s.ow - w0);
++                    const double   t0   = RefCoordMode(w0, s.iw, s.ow, kAlign);
++                    const double   t1   = RefCoordMode(w0 + ob_w - 1, s.iw, s.ow, kAlign);
++                    const int64_t  c0   = RefClamp(static_cast<int64_t>(std::floor(t0)) - 1, 0, s.iw - 1);
++                    const int64_t  c1   = RefClamp(static_cast<int64_t>(std::floor(t1)) + 2, c0 + 1, s.iw);
++                    const int64_t  cols = c1 - c0;
++                    std::vector<T> staged(static_cast<size_t>(rows * cols * s.C));
++                    for (int64_t r = 0; r < rows; ++r) {
++                        std::copy(in.begin() + ((r0 + r) * s.iw + c0) * s.C,
++                                  in.begin() + ((r0 + r) * s.iw + c0 + cols) * s.C, staged.begin() + r * cols * s.C);
++                    }
++                    fn(const_cast<T *>(staged.data()) + cb, out.data() + (h0 * s.ow + w0) * s.C + cb, cin,
++                       { s.ih, s.iw }, { s.oh, s.ow }, { rows, cols }, { r0, c0 }, { h0, w0 }, { ob_h, ob_w },
++                       { cols * s.C, s.C }, { s.ow * s.C, s.C });
++                }
++            }
++        }
++    });
++}
++
++template <typename T> void CheckAlignCornersKernel(const char * tag, ResizeFn<T> fn, bool rvv_tol_mode) {
++    for (const Shape & s : kAlignCornersShapes) {
++        const std::vector<T> in_t = MakeInput<T>(s);
++        std::vector<double>  in_d(in_t.size());
++        for (size_t i = 0; i < in_t.size(); ++i) {
++            in_d[i] = static_cast<double>(in_t[i]);
++        }
++        std::vector<T> out_global, out_tiled, out_staged;
++        ASSERT_NO_FATAL_FAILURE(RunGlobal(fn, s, in_t, out_global));
++        ASSERT_NO_FATAL_FAILURE(RunTiledFullView(fn, s, in_t, out_tiled));
++        ASSERT_NO_FATAL_FAILURE(RunTiledStagedAlign(fn, s, in_t, out_staged));
++        ASSERT_NO_FATAL_FAILURE(ExpectBuffersEqual(out_global, out_tiled)) << tag << ": tiled-full-view";
++        ASSERT_NO_FATAL_FAILURE(ExpectBuffersEqual(out_global, out_staged)) << tag << ": tiled-staged-view";
++
++        // Finite check + exact corner/last-pixel anchors
++        for (size_t i = 0; i < out_global.size(); ++i) {
++            ASSERT_TRUE(std::isfinite(static_cast<float>(out_global[i]))) << tag << " non-finite at " << i;
++        }
++        const int64_t last_ih = s.oh > 1 ? s.ih - 1 : 0;
++        const int64_t last_iw = s.ow > 1 ? s.iw - 1 : 0;
++        for (int64_t c = 0; c < s.C; ++c) {
++            EXPECT_EQ(out_global[static_cast<size_t>(c)], in_t[static_cast<size_t>(c)]) << tag << " top-left c=" << c;
++            EXPECT_EQ(out_global[static_cast<size_t>(((s.oh - 1) * s.ow + (s.ow - 1)) * s.C + c)],
++                      in_t[static_cast<size_t>((last_ih * s.iw + last_iw) * s.C + c)])
++                << tag << " bottom-right c=" << c;
++        }
++
++        std::vector<float> expected(out_global.size());
++        for (int64_t dh = 0; dh < s.oh; ++dh) {
++            for (int64_t dw = 0; dw < s.ow; ++dw) {
++                for (int64_t c = 0; c < s.C; ++c) {
++                    const size_t idx    = static_cast<size_t>((dh * s.ow + dw) * s.C + c);
++                    const double golden = GoldenLinearAlign(in_d, s, dh, dw, c);
++                    if constexpr (std::is_integral_v<T>) {
++                        expected[idx] = static_cast<float>(std::llround(golden));
++                    } else {
++                        expected[idx] = static_cast<float>(golden);
++                    }
++                }
++            }
++        }
++        const double tol = std::is_integral_v<T> ? 1.0 :
++                           std::is_same_v<T, float> ? (rvv_tol_mode ? 2e-4 : 1e-4) :
++                                                      (rvv_tol_mode ? 6e-3 : 5e-3);
++        ASSERT_NO_FATAL_FAILURE(ExpectBuffersNear(expected, AsFloat(out_global), tol, tol)) << tag << ": golden";
++    }
++}
++
++}  // namespace
++
++TEST(SpeResize2dRvvTest, LinearF32AlignCornersMatchesScalarAndGolden) {
++    const auto scalar_fn = &ext_scalar::spe_resize2d_linear_nc<float, 32, kAlign>;
++    const auto rvv_fn    = &ext_rvv::spe_resize2d_linear_nc<float, 32, kAlign>;
++    ASSERT_NO_FATAL_FAILURE(CheckAlignCornersKernel<float>("linear f32 align_corners scalar", scalar_fn, false));
++    ASSERT_NO_FATAL_FAILURE(CheckAlignCornersKernel<float>("linear f32 align_corners rvv", rvv_fn, true));
++    for (const Shape & s : kAlignCornersShapes) {
++        const auto         in = MakeInput<float>(s);
++        std::vector<float> a, b;
++        ASSERT_NO_FATAL_FAILURE(RunGlobal(scalar_fn, s, in, a));
++        ASSERT_NO_FATAL_FAILURE(RunGlobal(rvv_fn, s, in, b));
++        ASSERT_NO_FATAL_FAILURE(ExpectBuffersNear(AsFloat(a), AsFloat(b), 1e-5, 1e-5))
++            << "linear f32 align_corners rvv vs scalar";
++    }
++}
++
++TEST(SpeResize2dRvvTest, LinearF16AlignCornersMatchesScalarAndGolden) {
++    const auto scalar_fn = &ext_scalar::spe_resize2d_linear_nc<_spe_fp16_, 32, kAlign>;
++    const auto rvv_fn    = &ext_rvv::spe_resize2d_linear_nc<_spe_fp16_, 32, kAlign>;
++    ASSERT_NO_FATAL_FAILURE(CheckAlignCornersKernel<_spe_fp16_>("linear f16 align_corners scalar", scalar_fn, false));
++    ASSERT_NO_FATAL_FAILURE(CheckAlignCornersKernel<_spe_fp16_>("linear f16 align_corners rvv", rvv_fn, true));
++    for (const Shape & s : kAlignCornersShapes) {
++        const auto              in = MakeInput<_spe_fp16_>(s);
++        std::vector<_spe_fp16_> a, b;
++        ASSERT_NO_FATAL_FAILURE(RunGlobal(scalar_fn, s, in, a));
++        ASSERT_NO_FATAL_FAILURE(RunGlobal(rvv_fn, s, in, b));
++        ASSERT_NO_FATAL_FAILURE(ExpectBuffersNear(AsFloat(a), AsFloat(b), 2e-3, 2e-3))
++            << "linear f16 align_corners rvv vs scalar";
++    }
++}
++
++TEST(SpeResize2dRvvTest, LinearI8AlignCornersScalarGolden) {
++    const auto scalar_fn = &ext_scalar::spe_resize2d_linear_nc<int8_t, 32, kAlign>;
++    ASSERT_NO_FATAL_FAILURE(CheckAlignCornersKernel<int8_t>("linear i8 align_corners scalar", scalar_fn, false));
++}

@@ -1,0 +1,38 @@
+2026年 12月 31日 星期四 06:18:12 UTC
+4cde1b1996138da68319a3256275b3236d1cb796906e50eed2d7ace10cd993c8  vit/vit_b_16.q.onnx
+e735c219dce1aaf44c12670adb90ce559ae0292432314a7cad9253a54e9191e8  /data/opt/spacemit-ort-2.1.0-a4/spacemit-ort.riscv64.2.1.0-a4/lib/libonnxruntime_ep_spacemit.so
+6bcfe4b576065790a91a5e501431041200c5709d3aaa9ee805dd8f0da3533738  /data/opt/spine-runtime-0.7.6/spine-runtime.riscv64.0.7.6/lib/libspert.so.1
+SPACEMIT_EP_IMPL_BACKEND|default SPACEMIT_EP_INTRA_THREAD_NUM|4 SPACEMIT_EP_INTER_THREAD_NUM|1
+[0;93m2026-12-31 14:18:15.008189393 [W:onnxruntime:onnx_test_runner, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:18:15.032097599 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:18:15.032166220 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+Execution provider: SpacemiTExecutionProvider
+Load Test Case: int8 in /data/opt/modelzoo/classification/vit_b_16/int8
+result:
+	Models: 1
+	Total test cases: 2
+		Succeeded: 2
+		Not implemented: 0
+		Failed: 0
+	Model errors: 0
+	Completed runs: 2
+	Unchecked outputs: 0
+trace4_20261231_141815.json 1702 [('pd_op.add', 288), ('pd_op.dequantize_linear', 288), ('pd_op.matmul_mmt4d_constant', 96), ('pd_op.attention', 96), ('pd_op.quantize_linear', 96), ('PPQ_Operation_405', 8), ('QuantizeLinear_token_9', 8), ('Conv_0_token_1', 8), ('PPQ_Operation_412', 8), ('Add_10', 8), ('PPQ_Operation_0', 8), ('input.3_q', 8), ('Add_47', 8), ('PPQ_Operation_1', 8), ('MatMul_59', 8)]
+Counter({('pd_op.matmul_mmt4d_constant', 1): 24, ('pd_op.matmul_mmt4d_constant', 2): 24, ('pd_op.matmul_mmt4d_constant', 3): 24, ('pd_op.matmul_mmt4d_constant', 4): 24})
+SPACEMIT_EP_IMPL_BACKEND|default SPACEMIT_EP_INTRA_THREAD_NUM|8 SPACEMIT_EP_INTER_THREAD_NUM|1
+[0;93m2026-12-31 14:18:16.610801425 [W:onnxruntime:onnx_test_runner, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2026-12-31 14:18:16.635411133 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2026-12-31 14:18:16.635466422 [W:onnxruntime:onnx_test_runner, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [8]. It will be overwritten[m
+Execution provider: SpacemiTExecutionProvider
+Load Test Case: int8 in /data/opt/modelzoo/classification/vit_b_16/int8
+result:
+	Models: 1
+	Total test cases: 2
+		Succeeded: 2
+		Not implemented: 0
+		Failed: 0
+	Model errors: 0
+	Completed runs: 2
+	Unchecked outputs: 0
+trace8_20261231_141816.json 3398 [('pd_op.add', 576), ('pd_op.dequantize_linear', 576), ('pd_op.matmul_mmt4d_constant', 192), ('pd_op.attention', 192), ('pd_op.quantize_linear', 192), ('PPQ_Operation_405', 16), ('QuantizeLinear_token_9', 16), ('Conv_0_token_1', 16), ('PPQ_Operation_412', 16), ('Add_10', 16), ('PPQ_Operation_0', 16), ('input.3_q', 16), ('Add_47', 16), ('PPQ_Operation_1', 16), ('MatMul_59', 16)]
+Counter({('pd_op.matmul_mmt4d_constant', 1): 24, ('pd_op.matmul_mmt4d_constant', 2): 24, ('pd_op.matmul_mmt4d_constant', 3): 24, ('pd_op.matmul_mmt4d_constant', 4): 24, ('pd_op.matmul_mmt4d_constant', 5): 24, ('pd_op.matmul_mmt4d_constant', 6): 24, ('pd_op.matmul_mmt4d_constant', 7): 24, ('pd_op.matmul_mmt4d_constant', 8): 24})

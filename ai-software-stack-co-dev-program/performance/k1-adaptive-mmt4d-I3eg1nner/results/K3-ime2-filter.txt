@@ -1,0 +1,20 @@
+9d74fa58f6fb8aa29b5a0bba7e7b36c15f4bde709614d168abddc52097d0e25e  k3-ime2-v72
+Running main() from /t/build/deps/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Ime2Mmt4dDequantV2.*
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from Ime2Mmt4dDequantV2
+[ RUN      ] Ime2Mmt4dDequantV2.Scalar
+[       OK ] Ime2Mmt4dDequantV2.Scalar (60 ms)
+[ RUN      ] Ime2Mmt4dDequantV2.Native
+/t/build/src-v72/tests/unit-tests/ime2/test_mmt4d_dequant_v2.cc:23: Skipped
+Requires VLEN=1024
+
+[  SKIPPED ] Ime2Mmt4dDequantV2.Native (0 ms)
+[----------] 2 tests from Ime2Mmt4dDequantV2 (60 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (60 ms total)
+[  PASSED  ] 1 test.
+[  SKIPPED ] 1 test, listed below:
+[  SKIPPED ] Ime2Mmt4dDequantV2.Native

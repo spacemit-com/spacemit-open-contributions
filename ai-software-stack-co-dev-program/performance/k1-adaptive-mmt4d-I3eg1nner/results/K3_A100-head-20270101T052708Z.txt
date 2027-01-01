@@ -1,0 +1,56 @@
+6.18.3-generic
+4262d3529734fb9c52dd407f619b583e030f1e9c74b8996e5cac313a704976b8  a100-check-prhead
+88a9f21516d6a36fc3704d2760326b867c6350e424363311ec8a7008e97f7435  a100-check-v72
+6bcfe4b576065790a91a5e501431041200c5709d3aaa9ee805dd8f0da3533738  libspert.so.1
+0/8 blk (0%)
+== A100 run 1: PR head helper (11 shapes)
+Running main() from build/deps/googletest/googletest/src/gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from Ime2Mmt4dDequantV2
+[ RUN      ] Ime2Mmt4dDequantV2.Scalar
+[       OK ] Ime2Mmt4dDequantV2.Scalar (64 ms)
+[ RUN      ] Ime2Mmt4dDequantV2.Native
+backend=spacemit-k3 arch=a064 host_vlenb=32 granted=1
+tile_vlenb=128 shapes=11 checked_calls=264
+[       OK ] Ime2Mmt4dDequantV2.Native (59 ms)
+[----------] 2 tests from Ime2Mmt4dDequantV2 (123 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (123 ms total)
+[  PASSED  ] 2 tests.
+0/8 blk (0%)
+== A100 run 2: PR head helper (11 shapes)
+Running main() from build/deps/googletest/googletest/src/gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from Ime2Mmt4dDequantV2
+[ RUN      ] Ime2Mmt4dDequantV2.Scalar
+[       OK ] Ime2Mmt4dDequantV2.Scalar (64 ms)
+[ RUN      ] Ime2Mmt4dDequantV2.Native
+backend=spacemit-k3 arch=a064 host_vlenb=32 granted=1
+tile_vlenb=128 shapes=11 checked_calls=264
+[       OK ] Ime2Mmt4dDequantV2.Native (58 ms)
+[----------] 2 tests from Ime2Mmt4dDequantV2 (123 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (123 ms total)
+[  PASSED  ] 2 tests.
+0/8 blk (0%)
+== A100 control: 9-shape helper (archived check, same session)
+Running main() from build/deps/googletest/googletest/src/gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from Ime2Mmt4dDequantV2
+[ RUN      ] Ime2Mmt4dDequantV2.Scalar
+[       OK ] Ime2Mmt4dDequantV2.Scalar (63 ms)
+[ RUN      ] Ime2Mmt4dDequantV2.Native
+backend=spacemit-k3 arch=a064 host_vlenb=32 granted=1
+tile_vlenb=128 shapes=9 checked_calls=216
+[       OK ] Ime2Mmt4dDequantV2.Native (57 ms)
+[----------] 2 tests from Ime2Mmt4dDequantV2 (120 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (120 ms total)
+[  PASSED  ] 2 tests.
+0/8 blk (0%)

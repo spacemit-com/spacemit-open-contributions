@@ -1,0 +1,4 @@
+36aff174e781318c060235b284976f01deb9d521e393f256c934a22d22c094ae  /tmp/7
+36aff174e781318c060235b284976f01deb9d521e393f256c934a22d22c094ae  /tmp/72f
+36aff174e781318c060235b284976f01deb9d521e393f256c934a22d22c094ae  /tmp/72g
+# .text byte-identical: formal-v7 == formal-v72f == formal-v72g (155780 bytes); V72g = V72f after the upstream review refactor (shared macros, two test shapes)

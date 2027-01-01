@@ -1,0 +1,20 @@
+/root/spine-k1.FMY5rTKf
+6.6.63-cloud
+isa		: rv64imafdcv_zicbom_zicboz_zicntr_zicond_zicsr_zifencei_zihintpause_zihpm_zfh_zfhmin_zca_zcd_zba_zbb_zbc_zbs_zkt_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkt_sscofpmf_sstc_svinval_svnapot_svpbmt_ime
+test: 成功
+bf13c3d00b51de126260eec9d5d257c2aeea03add86cf3af1b0ae0c25b95bef9
+Running main() from /t/build/deps/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Ime1Mmt4dDequantV2.*
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from Ime1Mmt4dDequantV2
+[ RUN      ] Ime1Mmt4dDequantV2.Scalar
+[       OK ] Ime1Mmt4dDequantV2.Scalar (5 ms)
+[ RUN      ] Ime1Mmt4dDequantV2.Native
+[       OK ] Ime1Mmt4dDequantV2.Native (4 ms)
+[----------] 2 tests from Ime1Mmt4dDequantV2 (10 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (10 ms total)
+[  PASSED  ] 2 tests.
+complete

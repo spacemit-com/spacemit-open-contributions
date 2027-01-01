@@ -1,0 +1,82 @@
+[
+  {
+    "case": "neg_3d_linear_align_f32",
+    "status": "REJECTED_AS_EXPECTED",
+    "error": "[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been e"
+  },
+  {
+    "case": "neg_nearest_align_f32",
+    "status": "REJECTED_AS_EXPECTED",
+    "error": "[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been e"
+  },
+  {
+    "case": "neg_nonint_linear_align_f32",
+    "status": "REJECTED_AS_EXPECTED",
+    "error": "[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been e"
+  },
+  {
+    "case": "pos_aliked_u2_f16",
+    "status": "PASS_NO_FALLBACK",
+    "shape": [
+      1,
+      16,
+      512,
+      512
+    ],
+    "max_abs_vs_ort_cpu": 0.001953125,
+    "top_left_exact": true,
+    "bottom_right_exact": true
+  },
+  {
+    "case": "pos_aliked_u32_f16",
+    "status": "PASS_NO_FALLBACK",
+    "shape": [
+      1,
+      16,
+      512,
+      512
+    ],
+    "max_abs_vs_ort_cpu": 0.001953125,
+    "top_left_exact": true,
+    "bottom_right_exact": true
+  },
+  {
+    "case": "pos_i1_o1_c1_f32",
+    "status": "PASS_NO_FALLBACK",
+    "shape": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "max_abs_vs_ort_cpu": 0.0,
+    "top_left_exact": true,
+    "bottom_right_exact": true
+  },
+  {
+    "case": "pos_i1_o5x7_c1_f16",
+    "status": "PASS_NO_FALLBACK",
+    "shape": [
+      1,
+      1,
+      5,
+      7
+    ],
+    "max_abs_vs_ort_cpu": 0.0,
+    "top_left_exact": true,
+    "bottom_right_exact": true
+  },
+  {
+    "case": "pos_odd_3x5_to_6x15_c35_f32",
+    "status": "PASS_NO_FALLBACK",
+    "shape": [
+      1,
+      35,
+      6,
+      15
+    ],
+    "max_abs_vs_ort_cpu": 5.960464477539062e-07,
+    "top_left_exact": true,
+    "bottom_right_exact": true
+  }
+]

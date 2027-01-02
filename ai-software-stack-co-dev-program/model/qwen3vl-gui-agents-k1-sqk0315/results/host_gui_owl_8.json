@@ -1,0 +1,26 @@
+{
+  "text": "Action: Click on the \"Bluetooth\"",
+  "tokens": [
+    2512,
+    25,
+    9189,
+    389,
+    279,
+    330,
+    46082,
+    1
+  ],
+  "timings": {
+    "prepare": 0.015798331005498767,
+    "vision": 6.630364693002775,
+    "embed": 0.09616371197625995,
+    "prefill": 28.81019972707145,
+    "first_token": 0.3522508710157126,
+    "decode": 12.962916907970794,
+    "decode_tokens": 7
+  },
+  "prompt_tokens": 1328,
+  "image_tokens": 308,
+  "rope_delta": -286,
+  "top1_logit": 30.546875
+}

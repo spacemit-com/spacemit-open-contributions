@@ -1,0 +1,2 @@
+[0;93m2027-01-02 12:30:46.122481357 [W:onnxruntime:Default, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+wall_seconds=693 rc=143

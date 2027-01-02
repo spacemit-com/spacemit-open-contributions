@@ -1,0 +1,36 @@
+[0;93m2027-01-02 12:14:29.598063530 [W:onnxruntime:Default, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2027-01-02 12:14:29.713680765 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2027-01-02 12:14:29.713857770 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[0;93m2027-01-02 12:15:15.310133855 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2027-01-02 12:15:15.310348195 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[0;93m2027-01-02 12:18:19.961175377 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2027-01-02 12:18:19.969680250 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[0;93m2027-01-02 12:18:36.824679847 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2027-01-02 12:18:36.824912520 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+{
+  "text": "\n<think>To achieve the goal of clicking",
+  "tokens": [
+    198,
+    151667,
+    1249,
+    11075,
+    279,
+    5795,
+    315,
+    18458
+  ],
+  "timings": {
+    "prepare": 0.08407894399715587,
+    "vision": 45.97286411002278,
+    "embed": 0.07859670300967991,
+    "prefill": 184.64209517801646,
+    "first_token": 16.87205859401729,
+    "decode": 119.39466691098642,
+    "decode_tokens": 7
+  },
+  "prompt_tokens": 763,
+  "image_tokens": 308,
+  "rope_delta": -286,
+  "top1_logit": 32.6875
+}
+wall_seconds=381 rc=0

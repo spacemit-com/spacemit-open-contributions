@@ -1,0 +1,23 @@
+2027-01-02T11:17:35+08:00
+Running ./spine_probe2
+Run on (16 X 2200 MHz CPU s)
+CPU Caches:
+  L1 Instruction 64 KiB (x16)
+  L1 Data 64 KiB (x16)
+  L2 Unified 4096 KiB (x4)
+Load Average: 2.30, 2.35, 2.41
+***WARNING*** CPU scaling is enabled, the benchmark real time measurements may be noisy and will incur extra overhead.
+SELF_VERIFY fp16 variant=self_m16n32_shortk_official_grid_kc16_ep M=784 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+TCM_AUDIT name=bench_mmt4d_self_m16n32_shortk_official_grid_kc16_ep_bias case_tag=M:784,N:512,K:128,MB:16,NB:32,KB:8,AInTCM:1,BInTCM:1,epilogue:ADD_BIAS_MINMAXCLIP,variant:self_m16n32_shortk_official_grid_kc16_ep requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+SELF_VERIFY fp16 variant=self_m16n32_shortk_official_grid_kc16_ep M=784 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+TCM_AUDIT name=bench_mmt4d_self_m16n32_shortk_official_grid_kc16_ep_bias case_tag=M:784,N:512,K:128,MB:16,NB:32,KB:8,AInTCM:1,BInTCM:1,epilogue:ADD_BIAS_MINMAXCLIP,variant:self_m16n32_shortk_official_grid_kc16_ep requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+SELF_VERIFY fp16 variant=self_m16n32_shortk_official_grid_kc16_ep M=784 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+TCM_AUDIT name=bench_mmt4d_self_m16n32_shortk_official_grid_kc16_ep_bias case_tag=M:784,N:512,K:128,MB:16,NB:32,KB:8,AInTCM:1,BInTCM:1,epilogue:ADD_BIAS_MINMAXCLIP,variant:self_m16n32_shortk_official_grid_kc16_ep requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+SELF_VERIFY fp16 variant=self_m16n32_shortk_official_grid_kc16_ep M=784 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+TCM_AUDIT name=bench_mmt4d_self_m16n32_shortk_official_grid_kc16_ep_bias case_tag=M:784,N:512,K:128,MB:16,NB:32,KB:8,AInTCM:1,BInTCM:1,epilogue:ADD_BIAS_MINMAXCLIP,variant:self_m16n32_shortk_official_grid_kc16_ep requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+SELF_VERIFY fp16 variant=self_m16n32_shortk_official_grid_kc16_ep M=784 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+TCM_AUDIT name=bench_mmt4d_self_m16n32_shortk_official_grid_kc16_ep_bias case_tag=M:784,N:512,K:128,MB:16,NB:32,KB:8,AInTCM:1,BInTCM:1,epilogue:ADD_BIAS_MINMAXCLIP,variant:self_m16n32_shortk_official_grid_kc16_ep requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Benchmark                                                                                                                         Time             CPU   Iterations UserCounters...
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+bench_mmt4d_self_m16n32_shortk_official_grid_kc16_ep_bias/M:784/N:512/K:128/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time     255013 ns       254986 ns         2742 GOPS=402.961/s shared_bytes=331.776k tcm_fallback=0 tcm_requested_bytes=331.776k tcm_shared_bytes=331.776k

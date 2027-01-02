@@ -1,0 +1,534 @@
+2027-01-02T11:27:23+08:00
+Running ./spine_probe12
+Run on (16 X 2200 MHz CPU s)
+CPU Caches:
+  L1 Instruction 64 KiB (x16)
+  L1 Data 64 KiB (x16)
+  L2 Unified 4096 KiB (x4)
+Load Average: 2.34, 2.42, 2.41
+***WARNING*** CPU scaling is enabled, the benchmark real time measurements may be noisy and will incur extra overhead.
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_add base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=ADD cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=ADD out=0x3fa0d3e040 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=ADD warm=5 rounds=80
+PAIR_STAT epi=ADD who=official median_ns=268529 mean_ns=269102 min_ns=268445 max_ns=278362
+PAIR_STAT epi=ADD who=micro_extract median_ns=266237 mean_ns=266592 min_ns=265904 max_ns=274445 ratio_vs_official=0.991465
+PAIR_STAT epi=ADD who=fused median_ns=260737 mean_ns=261108 min_ns=258738 max_ns=269778 ratio_vs_official=0.970983
+PAIR_STAT epi=ADD who=fused_m16 median_ns=260237 mean_ns=260764 min_ns=259696 max_ns=268113 ratio_vs_official=0.969121
+PAIR_STAT epi=ADD who=fused_kc16 median_ns=260321 mean_ns=260754 min_ns=259612 max_ns=274362 ratio_vs_official=0.969433
+PAIR_STAT epi=ADD who=shortk_tcm median_ns=258904 mean_ns=259281 min_ns=258738 max_ns=268279 ratio_vs_official=0.964157
+PAIR_STAT epi=ADD who=grid_kc16_ep median_ns=259987 mean_ns=260540 min_ns=259779 max_ns=266862 ratio_vs_official=0.968190
+PAIR_STAT epi=ADD who=fused_ep median_ns=260446 mean_ns=260819 min_ns=260154 max_ns=268779 ratio_vs_official=0.969899
+PAIR_STAT epi=ADD who=fused_ep_unroll median_ns=260029 mean_ns=260559 min_ns=259820 max_ns=269029 ratio_vs_official=0.968346
+PAIR_STAT epi=ADD who=fused_ptrs median_ns=259071 mean_ns=259528 min_ns=258904 max_ns=267237 ratio_vs_official=0.964778
+PAIR_STAT epi=ADD who=fused_biaspre median_ns=252821 mean_ns=253380 min_ns=252696 max_ns=261154 ratio_vs_official=0.941504
+PAIR_ROUNDS epi=ADD r0[official=275654,micro_extract=274445,fused=260487,fused_m16=260237,fused_kc16=260363,shortk_tcm=258988,grid_kc16_ep=260029,fused_ep=260237,fused_ep_unroll=260071,fused_ptrs=258988,fused_biaspre=252863] r1[official=268653,micro_extract=265946,fused=260863,fused_m16=260488,fused_kc16=260029,shortk_tcm=258863,grid_kc16_ep=266821,fused_ep=260613,fused_ep_unroll=260029,fused_ptrs=259279,fused_biaspre=252946] r2[official=278362,micro_extract=266112,fused=260863,fused_m16=260446,fused_kc16=260363,shortk_tcm=259029,grid_kc16_ep=260029,fused_ep=260321,fused_ep_unroll=260446,fused_ptrs=258987,fused_biaspre=252821] r3[official=268779,micro_extract=266404,fused=260863,fused_m16=260237,fused_kc16=260655,shortk_tcm=258987,grid_kc16_ep=259946,fused_ep=260405,fused_ep_unroll=260029,fused_ptrs=258946,fused_biaspre=252821] r4[official=268612,micro_extract=265987,fused=260488,fused_m16=260612,fused_kc16=260071,shortk_tcm=258988,grid_kc16_ep=260070,fused_ep=267445,fused_ep_unroll=259987,fused_ptrs=258988,fused_biaspre=252863] r79[official=268528,micro_extract=266362,fused=260445,fused_m16=260154,fused_kc16=260279,shortk_tcm=258738,grid_kc16_ep=266238,fused_ep=260195,fused_ep_unroll=260196,fused_ptrs=259362,fused_biaspre=252738]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_add case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_add base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=ADD cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=ADD out=0x2a7c2d40 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=ADD warm=5 rounds=80
+PAIR_STAT epi=ADD who=official median_ns=269153 mean_ns=268369 min_ns=263362 max_ns=276862
+PAIR_STAT epi=ADD who=micro_extract median_ns=266488 mean_ns=265633 min_ns=261363 max_ns=273778 ratio_vs_official=0.990099
+PAIR_STAT epi=ADD who=fused median_ns=260737 mean_ns=259965 min_ns=255946 max_ns=267862 ratio_vs_official=0.968732
+PAIR_STAT epi=ADD who=fused_m16 median_ns=260404 mean_ns=259752 min_ns=255154 max_ns=275987 ratio_vs_official=0.967494
+PAIR_STAT epi=ADD who=fused_kc16 median_ns=260446 mean_ns=259878 min_ns=255487 max_ns=271695 ratio_vs_official=0.967650
+PAIR_STAT epi=ADD who=shortk_tcm median_ns=259404 mean_ns=258660 min_ns=253655 max_ns=268363 ratio_vs_official=0.963779
+PAIR_STAT epi=ADD who=grid_kc16_ep median_ns=260362 mean_ns=259317 min_ns=254571 max_ns=267988 ratio_vs_official=0.967338
+PAIR_STAT epi=ADD who=fused_ep median_ns=260404 mean_ns=259653 min_ns=254571 max_ns=267904 ratio_vs_official=0.967494
+PAIR_STAT epi=ADD who=fused_ep_unroll median_ns=260445 mean_ns=259620 min_ns=254946 max_ns=266404 ratio_vs_official=0.967647
+PAIR_STAT epi=ADD who=fused_ptrs median_ns=259154 mean_ns=258313 min_ns=253863 max_ns=267362 ratio_vs_official=0.962850
+PAIR_STAT epi=ADD who=fused_biaspre median_ns=252321 mean_ns=251460 min_ns=247155 max_ns=258821 ratio_vs_official=0.937463
+PAIR_ROUNDS epi=ADD r0[official=269404,micro_extract=266862,fused=260738,fused_m16=260488,fused_kc16=260529,shortk_tcm=259488,grid_kc16_ep=260529,fused_ep=267196,fused_ep_unroll=260570,fused_ptrs=259613,fused_biaspre=252697] r1[official=269695,micro_extract=266862,fused=261195,fused_m16=260905,fused_kc16=260570,shortk_tcm=259613,grid_kc16_ep=260488,fused_ep=260530,fused_ep_unroll=260987,fused_ptrs=259613,fused_biaspre=253029] r2[official=269529,micro_extract=266737,fused=266862,fused_m16=260946,fused_kc16=260696,shortk_tcm=259779,grid_kc16_ep=260488,fused_ep=260529,fused_ep_unroll=260862,fused_ptrs=259237,fused_biaspre=252280] r3[official=269362,micro_extract=266904,fused=260779,fused_m16=260904,fused_kc16=260696,shortk_tcm=259488,grid_kc16_ep=260488,fused_ep=267279,fused_ep_unroll=260529,fused_ptrs=259696,fused_biaspre=252822] r4[official=269446,micro_extract=266612,fused=267862,fused_m16=260529,fused_kc16=261237,shortk_tcm=259738,grid_kc16_ep=260488,fused_ep=260530,fused_ep_unroll=260571,fused_ptrs=259238,fused_biaspre=252696] r79[official=268654,micro_extract=266653,fused=260529,fused_m16=259863,fused_kc16=260321,shortk_tcm=258988,grid_kc16_ep=260071,fused_ep=260279,fused_ep_unroll=260280,fused_ptrs=259029,fused_biaspre=252529]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_add case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_add base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=ADD cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=ADD out=0x2a7c2d40 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=ADD warm=5 rounds=80
+PAIR_STAT epi=ADD who=official median_ns=268695 mean_ns=269433 min_ns=267362 max_ns=283653
+PAIR_STAT epi=ADD who=micro_extract median_ns=266487 mean_ns=267008 min_ns=265904 max_ns=275445 ratio_vs_official=0.991783
+PAIR_STAT epi=ADD who=fused median_ns=260612 mean_ns=261571 min_ns=258529 max_ns=304277 ratio_vs_official=0.969918
+PAIR_STAT epi=ADD who=fused_m16 median_ns=260321 mean_ns=260783 min_ns=259404 max_ns=276195 ratio_vs_official=0.968835
+PAIR_STAT epi=ADD who=fused_kc16 median_ns=260363 mean_ns=261114 min_ns=258446 max_ns=297444 ratio_vs_official=0.968991
+PAIR_STAT epi=ADD who=shortk_tcm median_ns=258988 mean_ns=259539 min_ns=258362 max_ns=267946 ratio_vs_official=0.963874
+PAIR_STAT epi=ADD who=grid_kc16_ep median_ns=260238 mean_ns=260595 min_ns=259863 max_ns=268237 ratio_vs_official=0.968526
+PAIR_STAT epi=ADD who=fused_ep median_ns=260321 mean_ns=261020 min_ns=259654 max_ns=279487 ratio_vs_official=0.968835
+PAIR_STAT epi=ADD who=fused_ep_unroll median_ns=260321 mean_ns=260743 min_ns=259113 max_ns=269237 ratio_vs_official=0.968835
+PAIR_STAT epi=ADD who=fused_ptrs median_ns=259071 mean_ns=259724 min_ns=258654 max_ns=270487 ratio_vs_official=0.964182
+PAIR_STAT epi=ADD who=fused_biaspre median_ns=252322 mean_ns=252722 min_ns=251988 max_ns=264362 ratio_vs_official=0.939065
+PAIR_ROUNDS epi=ADD r0[official=269404,micro_extract=267070,fused=260446,fused_m16=259488,fused_kc16=260988,shortk_tcm=259571,grid_kc16_ep=260529,fused_ep=268446,fused_ep_unroll=261155,fused_ptrs=259571,fused_biaspre=252322] r1[official=269737,micro_extract=266863,fused=260988,fused_m16=260488,fused_kc16=261029,shortk_tcm=259654,grid_kc16_ep=260779,fused_ep=260904,fused_ep_unroll=260945,fused_ptrs=259238,fused_biaspre=252488] r2[official=269653,micro_extract=266862,fused=279070,fused_m16=260612,fused_kc16=260737,shortk_tcm=259613,grid_kc16_ep=260529,fused_ep=260904,fused_ep_unroll=260904,fused_ptrs=259238,fused_biaspre=252363] r3[official=269445,micro_extract=266695,fused=260820,fused_m16=260863,fused_kc16=260862,shortk_tcm=259529,grid_kc16_ep=260488,fused_ep=260863,fused_ep_unroll=269237,fused_ptrs=259696,fused_biaspre=252821] r4[official=269237,micro_extract=266654,fused=268945,fused_m16=260571,fused_kc16=260612,shortk_tcm=259571,grid_kc16_ep=260488,fused_ep=260904,fused_ep_unroll=260530,fused_ptrs=259654,fused_biaspre=252238] r79[official=268654,micro_extract=275445,fused=260571,fused_m16=259946,fused_kc16=259946,shortk_tcm=258946,grid_kc16_ep=260238,fused_ep=260321,fused_ep_unroll=260321,fused_ptrs=259029,fused_biaspre=251988]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_add case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_add base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=ADD cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=ADD out=0x2a7c2d40 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=ADD warm=5 rounds=80
+PAIR_STAT epi=ADD who=official median_ns=268696 mean_ns=269355 min_ns=266112 max_ns=277945
+PAIR_STAT epi=ADD who=micro_extract median_ns=266362 mean_ns=266669 min_ns=264196 max_ns=274154 ratio_vs_official=0.991314
+PAIR_STAT epi=ADD who=fused median_ns=260612 mean_ns=260900 min_ns=258321 max_ns=267487 ratio_vs_official=0.969914
+PAIR_STAT epi=ADD who=fused_m16 median_ns=260321 mean_ns=260899 min_ns=257571 max_ns=270154 ratio_vs_official=0.968831
+PAIR_STAT epi=ADD who=fused_kc16 median_ns=260362 mean_ns=260620 min_ns=257988 max_ns=267237 ratio_vs_official=0.968984
+PAIR_STAT epi=ADD who=shortk_tcm median_ns=258987 mean_ns=259425 min_ns=253404 max_ns=277279 ratio_vs_official=0.963866
+PAIR_STAT epi=ADD who=grid_kc16_ep median_ns=260237 mean_ns=260722 min_ns=255529 max_ns=275237 ratio_vs_official=0.968518
+PAIR_STAT epi=ADD who=fused_ep median_ns=260321 mean_ns=260492 min_ns=258530 max_ns=267113 ratio_vs_official=0.968831
+PAIR_STAT epi=ADD who=fused_ep_unroll median_ns=260363 mean_ns=260818 min_ns=258112 max_ns=269196 ratio_vs_official=0.968987
+PAIR_STAT epi=ADD who=fused_ptrs median_ns=259029 mean_ns=259420 min_ns=256821 max_ns=267238 ratio_vs_official=0.964023
+PAIR_STAT epi=ADD who=fused_biaspre median_ns=252363 mean_ns=252666 min_ns=249738 max_ns=260321 ratio_vs_official=0.939214
+PAIR_ROUNDS epi=ADD r0[official=269404,micro_extract=266612,fused=260779,fused_m16=268195,fused_kc16=260779,shortk_tcm=259654,grid_kc16_ep=260529,fused_ep=260529,fused_ep_unroll=260530,fused_ptrs=259613,fused_biaspre=252405] r1[official=269487,micro_extract=266654,fused=260821,fused_m16=260488,fused_kc16=260571,shortk_tcm=259571,grid_kc16_ep=260529,fused_ep=260862,fused_ep_unroll=269196,fused_ptrs=259321,fused_biaspre=252780] r2[official=269446,micro_extract=266988,fused=261238,fused_m16=260488,fused_kc16=261113,shortk_tcm=259821,grid_kc16_ep=260695,fused_ep=260862,fused_ep_unroll=260529,fused_ptrs=259529,fused_biaspre=252822] r3[official=269278,micro_extract=267237,fused=261196,fused_m16=270154,fused_kc16=260571,shortk_tcm=259571,grid_kc16_ep=260488,fused_ep=260529,fused_ep_unroll=259570,fused_ptrs=258946,fused_biaspre=252321] r4[official=269237,micro_extract=267071,fused=261196,fused_m16=260488,fused_kc16=260946,shortk_tcm=259655,grid_kc16_ep=260487,fused_ep=260487,fused_ep_unroll=260487,fused_ptrs=267238,fused_biaspre=252321] r79[official=268654,micro_extract=266071,fused=260196,fused_m16=259904,fused_kc16=259945,shortk_tcm=258863,grid_kc16_ep=259863,fused_ep=260279,fused_ep_unroll=260280,fused_ptrs=264987,fused_biaspre=252071]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_add case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_add base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=ADD cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=ADD out=0x2a7c2d40 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=ADD warm=5 rounds=80
+PAIR_STAT epi=ADD who=official median_ns=269112 mean_ns=268703 min_ns=263404 max_ns=279236
+PAIR_STAT epi=ADD who=micro_extract median_ns=266654 mean_ns=266335 min_ns=260820 max_ns=277737 ratio_vs_official=0.990866
+PAIR_STAT epi=ADD who=fused median_ns=260696 mean_ns=260323 min_ns=254904 max_ns=267238 ratio_vs_official=0.968727
+PAIR_STAT epi=ADD who=fused_m16 median_ns=260404 mean_ns=259971 min_ns=254613 max_ns=269404 ratio_vs_official=0.967642
+PAIR_STAT epi=ADD who=fused_kc16 median_ns=260446 mean_ns=260012 min_ns=254904 max_ns=268445 ratio_vs_official=0.967798
+PAIR_STAT epi=ADD who=shortk_tcm median_ns=259404 mean_ns=258774 min_ns=253280 max_ns=266320 ratio_vs_official=0.963926
+PAIR_STAT epi=ADD who=grid_kc16_ep median_ns=260363 mean_ns=260152 min_ns=254446 max_ns=267612 ratio_vs_official=0.967489
+PAIR_STAT epi=ADD who=fused_ep median_ns=260404 mean_ns=259976 min_ns=254946 max_ns=266820 ratio_vs_official=0.967642
+PAIR_STAT epi=ADD who=fused_ep_unroll median_ns=260446 mean_ns=260061 min_ns=254655 max_ns=269820 ratio_vs_official=0.967798
+PAIR_STAT epi=ADD who=fused_ptrs median_ns=259196 mean_ns=258745 min_ns=253821 max_ns=266487 ratio_vs_official=0.963153
+PAIR_STAT epi=ADD who=fused_biaspre median_ns=252446 mean_ns=251946 min_ns=246697 max_ns=259780 ratio_vs_official=0.938070
+PAIR_ROUNDS epi=ADD r0[official=279236,micro_extract=266904,fused=261238,fused_m16=260946,fused_kc16=260613,shortk_tcm=259530,grid_kc16_ep=260863,fused_ep=260488,fused_ep_unroll=260946,fused_ptrs=259238,fused_biaspre=252322] r1[official=269529,micro_extract=267029,fused=260863,fused_m16=260488,fused_kc16=260945,shortk_tcm=265987,grid_kc16_ep=260529,fused_ep=260904,fused_ep_unroll=260529,fused_ptrs=259238,fused_biaspre=252821] r2[official=276695,micro_extract=266904,fused=261279,fused_m16=260904,fused_kc16=260696,shortk_tcm=259737,grid_kc16_ep=260529,fused_ep=260904,fused_ep_unroll=260530,fused_ptrs=259654,fused_biaspre=252321] r3[official=269362,micro_extract=266987,fused=261196,fused_m16=260487,fused_kc16=261488,shortk_tcm=259779,grid_kc16_ep=261029,fused_ep=260946,fused_ep_unroll=260946,fused_ptrs=259655,fused_biaspre=252321] r4[official=269529,micro_extract=266654,fused=261154,fused_m16=260530,fused_kc16=261029,shortk_tcm=259529,grid_kc16_ep=267612,fused_ep=260529,fused_ep_unroll=260987,fused_ptrs=259279,fused_biaspre=252612] r79[official=264862,micro_extract=263196,fused=257113,fused_m16=256696,fused_kc16=257237,shortk_tcm=255404,grid_kc16_ep=256279,fused_ep=256571,fused_ep_unroll=269820,fused_ptrs=255404,fused_biaspre=250113]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_add case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_add base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=ADD cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=ADD out=0x2a7c2d40 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=ADD warm=5 rounds=80
+PAIR_STAT epi=ADD who=official median_ns=269154 mean_ns=269691 min_ns=268612 max_ns=277529
+PAIR_STAT epi=ADD who=micro_extract median_ns=266654 mean_ns=267155 min_ns=265946 max_ns=275696 ratio_vs_official=0.990712
+PAIR_STAT epi=ADD who=fused median_ns=260780 mean_ns=261141 min_ns=259404 max_ns=268529 ratio_vs_official=0.968888
+PAIR_STAT epi=ADD who=fused_m16 median_ns=260695 mean_ns=260891 min_ns=258654 max_ns=267862 ratio_vs_official=0.968572
+PAIR_STAT epi=ADD who=fused_kc16 median_ns=260488 mean_ns=260991 min_ns=258529 max_ns=271028 ratio_vs_official=0.967803
+PAIR_STAT epi=ADD who=shortk_tcm median_ns=259446 mean_ns=259947 min_ns=258321 max_ns=267529 ratio_vs_official=0.963931
+PAIR_STAT epi=ADD who=grid_kc16_ep median_ns=260446 mean_ns=260784 min_ns=259571 max_ns=267862 ratio_vs_official=0.967647
+PAIR_STAT epi=ADD who=fused_ep median_ns=260487 mean_ns=261052 min_ns=259904 max_ns=268070 ratio_vs_official=0.967799
+PAIR_STAT epi=ADD who=fused_ep_unroll median_ns=260737 mean_ns=260944 min_ns=259863 max_ns=269903 ratio_vs_official=0.968728
+PAIR_STAT epi=ADD who=fused_ptrs median_ns=259237 mean_ns=259733 min_ns=258655 max_ns=267946 ratio_vs_official=0.963155
+PAIR_STAT epi=ADD who=fused_biaspre median_ns=252488 mean_ns=252794 min_ns=251988 max_ns=259780 ratio_vs_official=0.938080
+PAIR_ROUNDS epi=ADD r0[official=269446,micro_extract=266904,fused=260821,fused_m16=260946,fused_kc16=261070,shortk_tcm=259571,grid_kc16_ep=259571,fused_ep=260530,fused_ep_unroll=260571,fused_ptrs=259279,fused_biaspre=252363] r1[official=269695,micro_extract=266778,fused=261279,fused_m16=260446,fused_kc16=271028,shortk_tcm=259779,grid_kc16_ep=260529,fused_ep=260987,fused_ep_unroll=261029,fused_ptrs=259279,fused_biaspre=252446] r2[official=269487,micro_extract=266987,fused=261363,fused_m16=260946,fused_kc16=260946,shortk_tcm=259696,grid_kc16_ep=260862,fused_ep=260446,fused_ep_unroll=260529,fused_ptrs=266863,fused_biaspre=252737] r3[official=269362,micro_extract=266696,fused=261238,fused_m16=260529,fused_kc16=261237,shortk_tcm=259612,grid_kc16_ep=260530,fused_ep=260529,fused_ep_unroll=260988,fused_ptrs=259654,fused_biaspre=252363] r4[official=269446,micro_extract=266904,fused=261196,fused_m16=260695,fused_kc16=260988,shortk_tcm=265653,grid_kc16_ep=260821,fused_ep=260946,fused_ep_unroll=260988,fused_ptrs=259237,fused_biaspre=252738] r79[official=268653,micro_extract=266529,fused=260570,fused_m16=260279,fused_kc16=267821,shortk_tcm=258946,grid_kc16_ep=259946,fused_ep=259945,fused_ep_unroll=260404,fused_ptrs=258696,fused_biaspre=252572]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_add case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_add base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=ADD cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=ADD out=0x2a7c2d40 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=ADD warm=5 rounds=80
+PAIR_STAT epi=ADD who=official median_ns=268696 mean_ns=269905 min_ns=263154 max_ns=299235
+PAIR_STAT epi=ADD who=micro_extract median_ns=266320 mean_ns=267207 min_ns=262446 max_ns=292445 ratio_vs_official=0.991157
+PAIR_STAT epi=ADD who=fused median_ns=260571 mean_ns=260769 min_ns=258321 max_ns=267446 ratio_vs_official=0.969761
+PAIR_STAT epi=ADD who=fused_m16 median_ns=260071 mean_ns=260952 min_ns=256363 max_ns=287236 ratio_vs_official=0.967901
+PAIR_STAT epi=ADD who=fused_kc16 median_ns=260321 mean_ns=261075 min_ns=256779 max_ns=303736 ratio_vs_official=0.968831
+PAIR_STAT epi=ADD who=shortk_tcm median_ns=258946 mean_ns=260856 min_ns=256446 max_ns=294569 ratio_vs_official=0.963714
+PAIR_STAT epi=ADD who=grid_kc16_ep median_ns=260196 mean_ns=261008 min_ns=256196 max_ns=296777 ratio_vs_official=0.968366
+PAIR_STAT epi=ADD who=fused_ep median_ns=260279 mean_ns=260286 min_ns=255696 max_ns=267071 ratio_vs_official=0.968675
+PAIR_STAT epi=ADD who=fused_ep_unroll median_ns=260029 mean_ns=261023 min_ns=255821 max_ns=307735 ratio_vs_official=0.967744
+PAIR_STAT epi=ADD who=fused_ptrs median_ns=258988 mean_ns=259532 min_ns=255029 max_ns=279820 ratio_vs_official=0.963870
+PAIR_STAT epi=ADD who=fused_biaspre median_ns=252488 mean_ns=253155 min_ns=247988 max_ns=290945 ratio_vs_official=0.939679
+PAIR_ROUNDS epi=ADD r0[official=276570,micro_extract=267070,fused=261196,fused_m16=260530,fused_kc16=260571,shortk_tcm=259696,grid_kc16_ep=260863,fused_ep=260946,fused_ep_unroll=307735,fused_ptrs=258905,fused_biaspre=252613] r1[official=268903,micro_extract=266445,fused=260321,fused_m16=260404,fused_kc16=260404,shortk_tcm=258988,grid_kc16_ep=260321,fused_ep=260321,fused_ep_unroll=260404,fused_ptrs=258695,fused_biaspre=252530] r2[official=269154,micro_extract=266362,fused=260487,fused_m16=260362,fused_kc16=272571,shortk_tcm=259237,grid_kc16_ep=259988,fused_ep=260404,fused_ep_unroll=260404,fused_ptrs=258737,fused_biaspre=252779] r3[official=269028,micro_extract=266320,fused=260280,fused_m16=260362,fused_kc16=260488,shortk_tcm=258946,grid_kc16_ep=259945,fused_ep=260362,fused_ep_unroll=260404,fused_ptrs=279820,fused_biaspre=252155] r4[official=268862,micro_extract=266071,fused=260571,fused_m16=280653,fused_kc16=260488,shortk_tcm=258946,grid_kc16_ep=260238,fused_ep=259904,fused_ep_unroll=260321,fused_ptrs=258696,fused_biaspre=252488] r79[official=268612,micro_extract=266238,fused=260238,fused_m16=259904,fused_kc16=260405,shortk_tcm=258987,grid_kc16_ep=260237,fused_ep=259946,fused_ep_unroll=259904,fused_ptrs=258696,fused_biaspre=252071]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_add case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_add base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=ADD cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=ADD out=0x2a7c2d40 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=ADD warm=5 rounds=80
+PAIR_STAT epi=ADD who=official median_ns=268696 mean_ns=269374 min_ns=264821 max_ns=279403
+PAIR_STAT epi=ADD who=micro_extract median_ns=266446 mean_ns=266882 min_ns=262071 max_ns=274820 ratio_vs_official=0.991626
+PAIR_STAT epi=ADD who=fused median_ns=260571 mean_ns=260853 min_ns=256613 max_ns=268570 ratio_vs_official=0.969761
+PAIR_STAT epi=ADD who=fused_m16 median_ns=260280 mean_ns=260631 min_ns=256113 max_ns=268154 ratio_vs_official=0.968678
+PAIR_STAT epi=ADD who=fused_kc16 median_ns=260321 mean_ns=260662 min_ns=255280 max_ns=267820 ratio_vs_official=0.968831
+PAIR_STAT epi=ADD who=shortk_tcm median_ns=258988 mean_ns=259947 min_ns=253529 max_ns=303818 ratio_vs_official=0.963870
+PAIR_STAT epi=ADD who=grid_kc16_ep median_ns=260155 mean_ns=261071 min_ns=258321 max_ns=302278 ratio_vs_official=0.968213
+PAIR_STAT epi=ADD who=fused_ep median_ns=260320 mean_ns=260972 min_ns=255238 max_ns=285987 ratio_vs_official=0.968827
+PAIR_STAT epi=ADD who=fused_ep_unroll median_ns=260320 mean_ns=261026 min_ns=255154 max_ns=285070 ratio_vs_official=0.968827
+PAIR_STAT epi=ADD who=fused_ptrs median_ns=259029 mean_ns=259448 min_ns=255988 max_ns=269403 ratio_vs_official=0.964023
+PAIR_STAT epi=ADD who=fused_biaspre median_ns=252363 mean_ns=252556 min_ns=251821 max_ns=258779 ratio_vs_official=0.939214
+PAIR_ROUNDS epi=ADD r0[official=269321,micro_extract=266987,fused=261280,fused_m16=260488,fused_kc16=260946,shortk_tcm=259571,grid_kc16_ep=261029,fused_ep=260904,fused_ep_unroll=260904,fused_ptrs=259238,fused_biaspre=252738] r1[official=269695,micro_extract=267154,fused=260862,fused_m16=260904,fused_kc16=267820,shortk_tcm=259779,grid_kc16_ep=260529,fused_ep=260862,fused_ep_unroll=260529,fused_ptrs=259738,fused_biaspre=252863] r2[official=269237,micro_extract=266862,fused=261154,fused_m16=260487,fused_kc16=260530,shortk_tcm=259779,grid_kc16_ep=260738,fused_ep=260904,fused_ep_unroll=260488,fused_ptrs=265320,fused_biaspre=252363] r3[official=269321,micro_extract=266987,fused=261154,fused_m16=260445,fused_kc16=261238,shortk_tcm=259696,grid_kc16_ep=260821,fused_ep=260529,fused_ep_unroll=260945,fused_ptrs=259571,fused_biaspre=252738] r4[official=269446,micro_extract=266612,fused=261196,fused_m16=260862,fused_kc16=260570,shortk_tcm=265529,grid_kc16_ep=260487,fused_ep=260904,fused_ep_unroll=260488,fused_ptrs=259279,fused_biaspre=252321] r79[official=264821,micro_extract=262071,fused=260571,fused_m16=260279,fused_kc16=267112,shortk_tcm=258988,grid_kc16_ep=259904,fused_ep=259946,fused_ep_unroll=260279,fused_ptrs=259071,fused_biaspre=252529]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_add case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_add base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=ADD cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=ADD out=0x2a7c2d40 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=ADD warm=5 rounds=80
+PAIR_STAT epi=ADD who=official median_ns=268695 mean_ns=269210 min_ns=267279 max_ns=275945
+PAIR_STAT epi=ADD who=micro_extract median_ns=266362 mean_ns=266944 min_ns=265946 max_ns=292070 ratio_vs_official=0.991317
+PAIR_STAT epi=ADD who=fused median_ns=260363 mean_ns=261665 min_ns=259863 max_ns=284028 ratio_vs_official=0.968991
+PAIR_STAT epi=ADD who=fused_m16 median_ns=259988 mean_ns=260512 min_ns=259071 max_ns=268820 ratio_vs_official=0.967595
+PAIR_STAT epi=ADD who=fused_kc16 median_ns=260279 mean_ns=260525 min_ns=259862 max_ns=267612 ratio_vs_official=0.968678
+PAIR_STAT epi=ADD who=shortk_tcm median_ns=258946 mean_ns=259370 min_ns=258405 max_ns=265737 ratio_vs_official=0.963717
+PAIR_STAT epi=ADD who=grid_kc16_ep median_ns=259987 mean_ns=260373 min_ns=259488 max_ns=266613 ratio_vs_official=0.967592
+PAIR_STAT epi=ADD who=fused_ep median_ns=259988 mean_ns=260807 min_ns=259238 max_ns=288570 ratio_vs_official=0.967595
+PAIR_STAT epi=ADD who=fused_ep_unroll median_ns=260029 mean_ns=260728 min_ns=259612 max_ns=270112 ratio_vs_official=0.967748
+PAIR_STAT epi=ADD who=fused_ptrs median_ns=258737 mean_ns=259556 min_ns=257738 max_ns=296111 ratio_vs_official=0.962939
+PAIR_STAT epi=ADD who=fused_biaspre median_ns=252155 mean_ns=252543 min_ns=250279 max_ns=259737 ratio_vs_official=0.938443
+PAIR_ROUNDS epi=ADD r0[official=275945,micro_extract=266446,fused=260696,fused_m16=259988,fused_kc16=259987,shortk_tcm=258988,grid_kc16_ep=260279,fused_ep=259945,fused_ep_unroll=259946,fused_ptrs=259029,fused_biaspre=252113] r1[official=269071,micro_extract=266529,fused=268862,fused_m16=260362,fused_kc16=260446,shortk_tcm=258988,grid_kc16_ep=259946,fused_ep=259946,fused_ep_unroll=260030,fused_ptrs=259030,fused_biaspre=252821] r2[official=268737,micro_extract=266195,fused=260238,fused_m16=259946,fused_kc16=260571,shortk_tcm=259155,grid_kc16_ep=259904,fused_ep=268904,fused_ep_unroll=259946,fused_ptrs=258654,fused_biaspre=252529] r3[official=268820,micro_extract=292070,fused=260321,fused_m16=259946,fused_kc16=260696,shortk_tcm=258946,grid_kc16_ep=260529,fused_ep=259904,fused_ep_unroll=259904,fused_ptrs=258654,fused_biaspre=252030] r4[official=268987,micro_extract=266529,fused=260612,fused_m16=259987,fused_kc16=260404,shortk_tcm=258988,grid_kc16_ep=260279,fused_ep=259988,fused_ep_unroll=260029,fused_ptrs=259113,fused_biaspre=252113] r79[official=268863,micro_extract=266445,fused=283111,fused_m16=260363,fused_kc16=260029,shortk_tcm=258987,grid_kc16_ep=259946,fused_ep=259946,fused_ep_unroll=259946,fused_ptrs=258780,fused_biaspre=252071]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_add case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_add base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=ADD cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=ADD cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=ADD out=0x2a7c2d40 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=ADD warm=5 rounds=80
+PAIR_STAT epi=ADD who=official median_ns=268696 mean_ns=269148 min_ns=268403 max_ns=276154
+PAIR_STAT epi=ADD who=micro_extract median_ns=266446 mean_ns=267248 min_ns=264404 max_ns=296736 ratio_vs_official=0.991626
+PAIR_STAT epi=ADD who=fused median_ns=260612 mean_ns=260930 min_ns=258988 max_ns=269695 ratio_vs_official=0.969914
+PAIR_STAT epi=ADD who=fused_m16 median_ns=260321 mean_ns=260556 min_ns=259238 max_ns=268696 ratio_vs_official=0.968831
+PAIR_STAT epi=ADD who=fused_kc16 median_ns=260362 mean_ns=260670 min_ns=259904 max_ns=267821 ratio_vs_official=0.968984
+PAIR_STAT epi=ADD who=shortk_tcm median_ns=258946 mean_ns=259318 min_ns=257863 max_ns=266070 ratio_vs_official=0.963714
+PAIR_STAT epi=ADD who=grid_kc16_ep median_ns=260196 mean_ns=260991 min_ns=259362 max_ns=303277 ratio_vs_official=0.968366
+PAIR_STAT epi=ADD who=fused_ep median_ns=260321 mean_ns=261425 min_ns=259821 max_ns=296278 ratio_vs_official=0.968831
+PAIR_STAT epi=ADD who=fused_ep_unroll median_ns=260362 mean_ns=261844 min_ns=259779 max_ns=290569 ratio_vs_official=0.968984
+PAIR_STAT epi=ADD who=fused_ptrs median_ns=259029 mean_ns=259407 min_ns=258612 max_ns=281403 ratio_vs_official=0.964023
+PAIR_STAT epi=ADD who=fused_biaspre median_ns=252488 mean_ns=252794 min_ns=251987 max_ns=259154 ratio_vs_official=0.939679
+PAIR_ROUNDS epi=ADD r0[official=269488,micro_extract=267195,fused=261279,fused_m16=260904,fused_kc16=260946,shortk_tcm=259696,grid_kc16_ep=260779,fused_ep=260863,fused_ep_unroll=260904,fused_ptrs=259529,fused_biaspre=258779] r1[official=269279,micro_extract=267154,fused=260820,fused_m16=260446,fused_kc16=260570,shortk_tcm=259780,grid_kc16_ep=260529,fused_ep=261071,fused_ep_unroll=260654,fused_ptrs=259571,fused_biaspre=252404] r2[official=269612,micro_extract=267153,fused=260779,fused_m16=260488,fused_kc16=260905,shortk_tcm=266070,grid_kc16_ep=260821,fused_ep=260904,fused_ep_unroll=260488,fused_ptrs=259196,fused_biaspre=252238] r3[official=276154,micro_extract=267070,fused=261321,fused_m16=260488,fused_kc16=260779,shortk_tcm=259529,grid_kc16_ep=260487,fused_ep=260905,fused_ep_unroll=261029,fused_ptrs=259613,fused_biaspre=252780] r4[official=269570,micro_extract=266571,fused=261196,fused_m16=260946,fused_kc16=260612,shortk_tcm=259613,grid_kc16_ep=260487,fused_ep=260904,fused_ep_unroll=260529,fused_ptrs=259654,fused_biaspre=252697] r79[official=268654,micro_extract=266487,fused=260654,fused_m16=260320,fused_kc16=260404,shortk_tcm=258946,grid_kc16_ep=259945,fused_ep=260321,fused_ep_unroll=260404,fused_ptrs=259071,fused_biaspre=252072]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_add case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+-------------------------------------------------------------------------------------------------------
+Benchmark                                             Time             CPU   Iterations UserCounters...
+-------------------------------------------------------------------------------------------------------
+bench_pair_probe_m16n32_shortk_add/real_time       1.11 ns         1.11 ns    628141014 shared_bytes=331.776k tcm_fallback=0 tcm_requested_bytes=331.776k tcm_shared_bytes=331.776k
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_hp base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=HP cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=HP out=0x2a7c2d40 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=HP warm=5 rounds=80
+PAIR_STAT epi=HP who=official median_ns=249863 mean_ns=250322 min_ns=243571 max_ns=260946
+PAIR_STAT epi=HP who=micro_extract median_ns=248030 mean_ns=248940 min_ns=242364 max_ns=279694 ratio_vs_official=0.992664
+PAIR_STAT epi=HP who=fused median_ns=241947 mean_ns=242682 min_ns=236155 max_ns=271612 ratio_vs_official=0.968319
+PAIR_STAT epi=HP who=fused_m16 median_ns=241655 mean_ns=242646 min_ns=236030 max_ns=274070 ratio_vs_official=0.967150
+PAIR_STAT epi=HP who=fused_kc16 median_ns=241697 mean_ns=242730 min_ns=236322 max_ns=292027 ratio_vs_official=0.967318
+PAIR_STAT epi=HP who=shortk_tcm median_ns=240405 mean_ns=240747 min_ns=235406 max_ns=250530 ratio_vs_official=0.962147
+PAIR_STAT epi=HP who=grid_kc16_ep median_ns=241738 mean_ns=242710 min_ns=236405 max_ns=290986 ratio_vs_official=0.967482
+PAIR_STAT epi=HP who=fused_ep median_ns=241697 mean_ns=242199 min_ns=238447 max_ns=269404 ratio_vs_official=0.967318
+PAIR_STAT epi=HP who=fused_ep_unroll median_ns=241614 mean_ns=242100 min_ns=236655 max_ns=251738 ratio_vs_official=0.966986
+PAIR_STAT epi=HP who=fused_ptrs median_ns=240530 mean_ns=241149 min_ns=235572 max_ns=271612 ratio_vs_official=0.962648
+PAIR_STAT epi=HP who=fused_biaspre median_ns=234155 mean_ns=234451 min_ns=228781 max_ns=244905 ratio_vs_official=0.937134
+PAIR_ROUNDS epi=HP r0[official=249947,micro_extract=248280,fused=242280,fused_m16=241697,fused_kc16=241863,shortk_tcm=239572,grid_kc16_ep=242030,fused_ep=241822,fused_ep_unroll=241864,fused_ptrs=240822,fused_biaspre=233489] r1[official=249321,micro_extract=247322,fused=250113,fused_m16=240696,fused_kc16=240114,shortk_tcm=240238,grid_kc16_ep=241155,fused_ep=241363,fused_ep_unroll=241322,fused_ptrs=240197,fused_biaspre=232739] r2[official=249238,micro_extract=248321,fused=242238,fused_m16=241113,fused_kc16=241697,shortk_tcm=240113,grid_kc16_ep=241822,fused_ep=241530,fused_ep_unroll=249822,fused_ptrs=240488,fused_biaspre=233406] r3[official=250322,micro_extract=248113,fused=241280,fused_m16=241780,fused_kc16=241863,shortk_tcm=240780,grid_kc16_ep=241905,fused_ep=241739,fused_ep_unroll=240905,fused_ptrs=240781,fused_biaspre=234197] r4[official=249947,micro_extract=248113,fused=240947,fused_m16=241488,fused_kc16=240863,shortk_tcm=248030,grid_kc16_ep=240989,fused_ep=240363,fused_ep_unroll=241739,fused_ptrs=239822,fused_biaspre=234572] r79[official=249488,micro_extract=248071,fused=241155,fused_m16=239906,fused_kc16=241406,shortk_tcm=240196,grid_kc16_ep=241946,fused_ep=240614,fused_ep_unroll=242155,fused_ptrs=239780,fused_biaspre=234447]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_hp case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_hp base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=HP cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=HP out=0x2a7c2d40 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=HP warm=5 rounds=80
+PAIR_STAT epi=HP who=official median_ns=249947 mean_ns=250135 min_ns=244196 max_ns=259113
+PAIR_STAT epi=HP who=micro_extract median_ns=248280 mean_ns=248619 min_ns=242447 max_ns=259071 ratio_vs_official=0.993331
+PAIR_STAT epi=HP who=fused median_ns=241864 mean_ns=242459 min_ns=236280 max_ns=274861 ratio_vs_official=0.967661
+PAIR_STAT epi=HP who=fused_m16 median_ns=241613 mean_ns=241911 min_ns=236030 max_ns=259654 ratio_vs_official=0.966657
+PAIR_STAT epi=HP who=fused_kc16 median_ns=241738 mean_ns=241996 min_ns=236322 max_ns=252863 ratio_vs_official=0.967157
+PAIR_STAT epi=HP who=shortk_tcm median_ns=240280 mean_ns=240796 min_ns=235613 max_ns=259196 ratio_vs_official=0.961324
+PAIR_STAT epi=HP who=grid_kc16_ep median_ns=241697 mean_ns=242644 min_ns=237280 max_ns=283903 ratio_vs_official=0.966993
+PAIR_STAT epi=HP who=fused_ep median_ns=241655 mean_ns=242167 min_ns=236906 max_ns=273196 ratio_vs_official=0.966825
+PAIR_STAT epi=HP who=fused_ep_unroll median_ns=241571 mean_ns=241824 min_ns=236197 max_ns=252737 ratio_vs_official=0.966489
+PAIR_STAT epi=HP who=fused_ptrs median_ns=240446 mean_ns=240846 min_ns=234822 max_ns=267113 ratio_vs_official=0.961988
+PAIR_STAT epi=HP who=fused_biaspre median_ns=233864 mean_ns=234553 min_ns=228573 max_ns=277528 ratio_vs_official=0.935654
+PAIR_ROUNDS epi=HP r0[official=250905,micro_extract=249238,fused=242613,fused_m16=241780,fused_kc16=242447,shortk_tcm=240655,grid_kc16_ep=242238,fused_ep=241488,fused_ep_unroll=241697,fused_ptrs=240780,fused_biaspre=233697] r1[official=249447,micro_extract=257196,fused=242113,fused_m16=241655,fused_kc16=240947,shortk_tcm=240738,grid_kc16_ep=241655,fused_ep=242322,fused_ep_unroll=242071,fused_ptrs=240197,fused_biaspre=233781] r2[official=250030,micro_extract=248905,fused=242572,fused_m16=241530,fused_kc16=242280,shortk_tcm=240739,grid_kc16_ep=241613,fused_ep=241489,fused_ep_unroll=250613,fused_ptrs=240321,fused_biaspre=233656] r3[official=249863,micro_extract=248613,fused=241989,fused_m16=242113,fused_kc16=241780,shortk_tcm=241280,grid_kc16_ep=242155,fused_ep=242405,fused_ep_unroll=242072,fused_ptrs=240905,fused_biaspre=233822] r4[official=250571,micro_extract=248113,fused=241864,fused_m16=241321,fused_kc16=252863,shortk_tcm=240156,grid_kc16_ep=241738,fused_ep=240946,fused_ep_unroll=242113,fused_ptrs=240446,fused_biaspre=234572] r79[official=248238,micro_extract=247030,fused=241697,fused_m16=240822,fused_kc16=240197,shortk_tcm=240197,grid_kc16_ep=240655,fused_ep=241697,fused_ep_unroll=241446,fused_ptrs=239613,fused_biaspre=232489]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_hp case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_hp base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=HP cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=HP out=0x2a7c2ec0 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=HP warm=5 rounds=80
+PAIR_STAT epi=HP who=official median_ns=249697 mean_ns=250098 min_ns=244989 max_ns=260404
+PAIR_STAT epi=HP who=micro_extract median_ns=248071 mean_ns=249068 min_ns=243155 max_ns=295902 ratio_vs_official=0.993488
+PAIR_STAT epi=HP who=fused median_ns=241822 mean_ns=242109 min_ns=236197 max_ns=254196 ratio_vs_official=0.968462
+PAIR_STAT epi=HP who=fused_m16 median_ns=241613 mean_ns=241590 min_ns=235738 max_ns=251238 ratio_vs_official=0.967625
+PAIR_STAT epi=HP who=fused_kc16 median_ns=241614 mean_ns=242295 min_ns=235905 max_ns=276070 ratio_vs_official=0.967629
+PAIR_STAT epi=HP who=shortk_tcm median_ns=240155 mean_ns=240390 min_ns=234614 max_ns=251862 ratio_vs_official=0.961786
+PAIR_STAT epi=HP who=grid_kc16_ep median_ns=241822 mean_ns=242467 min_ns=236363 max_ns=283986 ratio_vs_official=0.968462
+PAIR_STAT epi=HP who=fused_ep median_ns=241655 mean_ns=241999 min_ns=236030 max_ns=253112 ratio_vs_official=0.967793
+PAIR_STAT epi=HP who=fused_ep_unroll median_ns=241530 mean_ns=241536 min_ns=235947 max_ns=253654 ratio_vs_official=0.967292
+PAIR_STAT epi=HP who=fused_ptrs median_ns=240489 mean_ns=241339 min_ns=235197 max_ns=297694 ratio_vs_official=0.963123
+PAIR_STAT epi=HP who=fused_biaspre median_ns=233948 mean_ns=234259 min_ns=228697 max_ns=245238 ratio_vs_official=0.936928
+PAIR_ROUNDS epi=HP r0[official=250030,micro_extract=249155,fused=241406,fused_m16=242155,fused_kc16=242322,shortk_tcm=239822,grid_kc16_ep=241322,fused_ep=241155,fused_ep_unroll=241405,fused_ptrs=239821,fused_biaspre=245238] r1[official=250196,micro_extract=248113,fused=241530,fused_m16=241030,fused_kc16=241989,shortk_tcm=240155,grid_kc16_ep=242030,fused_ep=242072,fused_ep_unroll=241697,fused_ptrs=240613,fused_biaspre=233030] r2[official=249488,micro_extract=249155,fused=241905,fused_m16=242239,fused_kc16=241572,shortk_tcm=239239,grid_kc16_ep=240447,fused_ep=249988,fused_ep_unroll=239905,fused_ptrs=239197,fused_biaspre=234281] r3[official=250113,micro_extract=247905,fused=250280,fused_m16=241322,fused_kc16=242072,shortk_tcm=239697,grid_kc16_ep=242364,fused_ep=242280,fused_ep_unroll=241572,fused_ptrs=240447,fused_biaspre=234364] r4[official=250363,micro_extract=248613,fused=241071,fused_m16=242030,fused_kc16=241697,shortk_tcm=239780,grid_kc16_ep=241113,fused_ep=241738,fused_ep_unroll=241905,fused_ptrs=240655,fused_biaspre=234405] r79[official=250447,micro_extract=247529,fused=241405,fused_m16=240114,fused_kc16=241697,shortk_tcm=239322,grid_kc16_ep=242113,fused_ep=241905,fused_ep_unroll=241447,fused_ptrs=239655,fused_biaspre=233989]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_hp case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_hp base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=HP cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=HP out=0x2a7c2ec0 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=HP warm=5 rounds=80
+PAIR_STAT epi=HP who=official median_ns=249863 mean_ns=250260 min_ns=245280 max_ns=261279
+PAIR_STAT epi=HP who=micro_extract median_ns=248071 mean_ns=248314 min_ns=244155 max_ns=256238 ratio_vs_official=0.992828
+PAIR_STAT epi=HP who=fused median_ns=241864 mean_ns=242201 min_ns=238655 max_ns=251905 ratio_vs_official=0.967986
+PAIR_STAT epi=HP who=fused_m16 median_ns=241655 mean_ns=242249 min_ns=238156 max_ns=271112 ratio_vs_official=0.967150
+PAIR_STAT epi=HP who=fused_kc16 median_ns=241697 mean_ns=242689 min_ns=237572 max_ns=281029 ratio_vs_official=0.967318
+PAIR_STAT epi=HP who=shortk_tcm median_ns=240405 mean_ns=240537 min_ns=235530 max_ns=248197 ratio_vs_official=0.962147
+PAIR_STAT epi=HP who=grid_kc16_ep median_ns=241780 mean_ns=242302 min_ns=236447 max_ns=269737 ratio_vs_official=0.967650
+PAIR_STAT epi=HP who=fused_ep median_ns=241655 mean_ns=243369 min_ns=235989 max_ns=299069 ratio_vs_official=0.967150
+PAIR_STAT epi=HP who=fused_ep_unroll median_ns=241530 mean_ns=242098 min_ns=236114 max_ns=273487 ratio_vs_official=0.966650
+PAIR_STAT epi=HP who=fused_ptrs median_ns=240446 mean_ns=241112 min_ns=234906 max_ns=279028 ratio_vs_official=0.962311
+PAIR_STAT epi=HP who=fused_biaspre median_ns=234072 mean_ns=234667 min_ns=228489 max_ns=263363 ratio_vs_official=0.936801
+PAIR_ROUNDS epi=HP r0[official=249071,micro_extract=248279,fused=241446,fused_m16=242155,fused_kc16=241655,shortk_tcm=240655,grid_kc16_ep=240864,fused_ep=240697,fused_ep_unroll=241863,fused_ptrs=239405,fused_biaspre=241280] r1[official=250113,micro_extract=247614,fused=241697,fused_m16=240030,fused_kc16=241655,shortk_tcm=239488,grid_kc16_ep=242488,fused_ep=241655,fused_ep_unroll=240739,fused_ptrs=239531,fused_biaspre=233072] r2[official=249696,micro_extract=248071,fused=241197,fused_m16=242031,fused_kc16=241739,shortk_tcm=239864,grid_kc16_ep=241113,fused_ep=249530,fused_ep_unroll=241030,fused_ptrs=238988,fused_biaspre=233947] r3[official=250071,micro_extract=246780,fused=249571,fused_m16=241239,fused_kc16=241947,shortk_tcm=239947,grid_kc16_ep=242322,fused_ep=241489,fused_ep_unroll=241738,fused_ptrs=239655,fused_biaspre=233322] r4[official=249238,micro_extract=247071,fused=240864,fused_m16=242155,fused_kc16=241488,shortk_tcm=240114,grid_kc16_ep=240280,fused_ep=241697,fused_ep_unroll=240905,fused_ptrs=240947,fused_biaspre=234072] r79[official=250196,micro_extract=247488,fused=241197,fused_m16=241697,fused_kc16=241780,shortk_tcm=240822,grid_kc16_ep=241572,fused_ep=242196,fused_ep_unroll=241489,fused_ptrs=241155,fused_biaspre=234322]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_hp case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_hp base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=HP cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=HP out=0x2a7c2ec0 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=HP warm=5 rounds=80
+PAIR_STAT epi=HP who=official median_ns=250030 mean_ns=250102 min_ns=247905 max_ns=258613
+PAIR_STAT epi=HP who=micro_extract median_ns=248321 mean_ns=250265 min_ns=246905 max_ns=295861 ratio_vs_official=0.993165
+PAIR_STAT epi=HP who=fused median_ns=241905 mean_ns=242235 min_ns=240280 max_ns=251613 ratio_vs_official=0.967504
+PAIR_STAT epi=HP who=fused_m16 median_ns=241697 mean_ns=241853 min_ns=239905 max_ns=250197 ratio_vs_official=0.966672
+PAIR_STAT epi=HP who=fused_kc16 median_ns=241780 mean_ns=242361 min_ns=239447 max_ns=271529 ratio_vs_official=0.967004
+PAIR_STAT epi=HP who=shortk_tcm median_ns=240280 mean_ns=240598 min_ns=238697 max_ns=250113 ratio_vs_official=0.961005
+PAIR_STAT epi=HP who=grid_kc16_ep median_ns=241697 mean_ns=242018 min_ns=239864 max_ns=258237 ratio_vs_official=0.966672
+PAIR_STAT epi=HP who=fused_ep median_ns=241780 mean_ns=242304 min_ns=239031 max_ns=252321 ratio_vs_official=0.967004
+PAIR_STAT epi=HP who=fused_ep_unroll median_ns=241655 mean_ns=241643 min_ns=239238 max_ns=250654 ratio_vs_official=0.966504
+PAIR_STAT epi=HP who=fused_ptrs median_ns=240489 mean_ns=241376 min_ns=237363 max_ns=276153 ratio_vs_official=0.961841
+PAIR_STAT epi=HP who=fused_biaspre median_ns=234072 mean_ns=234761 min_ns=231864 max_ns=262696 ratio_vs_official=0.936176
+PAIR_ROUNDS epi=HP r0[official=250529,micro_extract=248447,fused=241946,fused_m16=241655,fused_kc16=240697,shortk_tcm=240572,grid_kc16_ep=241571,fused_ep=242155,fused_ep_unroll=241697,fused_ptrs=239197,fused_biaspre=233114] r1[official=250196,micro_extract=256987,fused=240697,fused_m16=240072,fused_kc16=241614,shortk_tcm=239614,grid_kc16_ep=242363,fused_ep=241363,fused_ep_unroll=241988,fused_ptrs=239197,fused_biaspre=234155] r2[official=249821,micro_extract=248030,fused=241447,fused_m16=241196,fused_kc16=241239,shortk_tcm=240572,grid_kc16_ep=241197,fused_ep=250030,fused_ep_unroll=241696,fused_ptrs=239656,fused_biaspre=233572] r3[official=249988,micro_extract=246989,fused=241113,fused_m16=242030,fused_kc16=241988,shortk_tcm=240197,grid_kc16_ep=242197,fused_ep=240655,fused_ep_unroll=241905,fused_ptrs=240113,fused_biaspre=233906] r4[official=250155,micro_extract=246905,fused=241739,fused_m16=242155,fused_kc16=249655,shortk_tcm=239072,grid_kc16_ep=240197,fused_ep=241613,fused_ep_unroll=240946,fused_ptrs=240572,fused_biaspre=234114] r79[official=249446,micro_extract=247364,fused=240280,fused_m16=240197,fused_kc16=240864,shortk_tcm=239322,grid_kc16_ep=241197,fused_ep=241072,fused_ep_unroll=240572,fused_ptrs=239489,fused_biaspre=232781]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_hp case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_hp base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=HP cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=HP out=0x2a7c2ec0 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=HP warm=5 rounds=80
+PAIR_STAT epi=HP who=official median_ns=249780 mean_ns=250484 min_ns=243989 max_ns=279237
+PAIR_STAT epi=HP who=micro_extract median_ns=248155 mean_ns=249039 min_ns=242613 max_ns=283403 ratio_vs_official=0.993494
+PAIR_STAT epi=HP who=fused median_ns=241906 mean_ns=242264 min_ns=236405 max_ns=252696 ratio_vs_official=0.968476
+PAIR_STAT epi=HP who=fused_m16 median_ns=241530 mean_ns=241936 min_ns=236405 max_ns=255738 ratio_vs_official=0.966971
+PAIR_STAT epi=HP who=fused_kc16 median_ns=241530 mean_ns=241864 min_ns=236906 max_ns=256071 ratio_vs_official=0.966971
+PAIR_STAT epi=HP who=shortk_tcm median_ns=240155 mean_ns=241448 min_ns=236489 max_ns=287903 ratio_vs_official=0.961466
+PAIR_STAT epi=HP who=grid_kc16_ep median_ns=241530 mean_ns=242358 min_ns=238614 max_ns=278487 ratio_vs_official=0.966971
+PAIR_STAT epi=HP who=fused_ep median_ns=241405 mean_ns=242269 min_ns=238155 max_ns=298111 ratio_vs_official=0.966470
+PAIR_STAT epi=HP who=fused_ep_unroll median_ns=241446 mean_ns=243029 min_ns=237405 max_ns=299569 ratio_vs_official=0.966635
+PAIR_STAT epi=HP who=fused_ptrs median_ns=240280 mean_ns=240896 min_ns=235738 max_ns=273487 ratio_vs_official=0.961967
+PAIR_STAT epi=HP who=fused_biaspre median_ns=233864 mean_ns=234478 min_ns=228572 max_ns=246488 ratio_vs_official=0.936280
+PAIR_ROUNDS epi=HP r0[official=249697,micro_extract=248154,fused=241572,fused_m16=240988,fused_kc16=240946,shortk_tcm=239530,grid_kc16_ep=240989,fused_ep=240822,fused_ep_unroll=240988,fused_ptrs=239697,fused_biaspre=233197] r1[official=249405,micro_extract=247405,fused=252572,fused_m16=240196,fused_kc16=240655,shortk_tcm=239988,grid_kc16_ep=241280,fused_ep=241030,fused_ep_unroll=240947,fused_ptrs=239655,fused_biaspre=233447] r2[official=249113,micro_extract=248322,fused=241197,fused_m16=240738,fused_kc16=240738,shortk_tcm=239489,grid_kc16_ep=240821,fused_ep=240489,fused_ep_unroll=250071,fused_ptrs=239572,fused_biaspre=233030] r3[official=249030,micro_extract=247196,fused=241280,fused_m16=241113,fused_kc16=241530,shortk_tcm=239780,grid_kc16_ep=241405,fused_ep=241196,fused_ep_unroll=240946,fused_ptrs=239697,fused_biaspre=233114] r4[official=250113,micro_extract=249405,fused=242238,fused_m16=241155,fused_kc16=240613,shortk_tcm=287903,grid_kc16_ep=241530,fused_ep=240697,fused_ep_unroll=240572,fused_ptrs=240197,fused_biaspre=233697] r79[official=249238,micro_extract=248363,fused=241906,fused_m16=240405,fused_kc16=241238,shortk_tcm=240405,grid_kc16_ep=241739,fused_ep=241488,fused_ep_unroll=241988,fused_ptrs=240697,fused_biaspre=234072]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_hp case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_hp base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=HP cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=HP out=0x2a7c2ec0 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=HP warm=5 rounds=80
+PAIR_STAT epi=HP who=official median_ns=249905 mean_ns=250115 min_ns=246113 max_ns=257988
+PAIR_STAT epi=HP who=micro_extract median_ns=248155 mean_ns=248741 min_ns=244822 max_ns=278153 ratio_vs_official=0.992997
+PAIR_STAT epi=HP who=fused median_ns=241988 mean_ns=242771 min_ns=237114 max_ns=270529 ratio_vs_official=0.968320
+PAIR_STAT epi=HP who=fused_m16 median_ns=241655 mean_ns=242323 min_ns=236739 max_ns=283070 ratio_vs_official=0.966987
+PAIR_STAT epi=HP who=fused_kc16 median_ns=241696 mean_ns=241983 min_ns=237905 max_ns=250780 ratio_vs_official=0.967152
+PAIR_STAT epi=HP who=shortk_tcm median_ns=240322 mean_ns=240627 min_ns=235489 max_ns=249988 ratio_vs_official=0.961653
+PAIR_STAT epi=HP who=grid_kc16_ep median_ns=241822 mean_ns=242034 min_ns=236989 max_ns=251697 ratio_vs_official=0.967656
+PAIR_STAT epi=HP who=fused_ep median_ns=241780 mean_ns=242032 min_ns=236780 max_ns=251780 ratio_vs_official=0.967488
+PAIR_STAT epi=HP who=fused_ep_unroll median_ns=241613 mean_ns=241891 min_ns=236947 max_ns=251572 ratio_vs_official=0.966819
+PAIR_STAT epi=HP who=fused_ptrs median_ns=240531 mean_ns=241059 min_ns=235947 max_ns=274653 ratio_vs_official=0.962490
+PAIR_STAT epi=HP who=fused_biaspre median_ns=234155 mean_ns=235063 min_ns=229906 max_ns=274070 ratio_vs_official=0.936976
+PAIR_ROUNDS epi=HP r0[official=250113,micro_extract=248696,fused=240905,fused_m16=240447,fused_kc16=240988,shortk_tcm=239238,grid_kc16_ep=241156,fused_ep=240947,fused_ep_unroll=240196,fused_ptrs=239114,fused_biaspre=248863] r1[official=250738,micro_extract=248238,fused=242321,fused_m16=241738,fused_kc16=242363,shortk_tcm=241030,grid_kc16_ep=242363,fused_ep=242405,fused_ep_unroll=242113,fused_ptrs=241280,fused_biaspre=234239] r2[official=249738,micro_extract=250029,fused=242072,fused_m16=241946,fused_kc16=241988,shortk_tcm=239906,grid_kc16_ep=251697,fused_ep=241781,fused_ep_unroll=241489,fused_ptrs=239780,fused_biaspre=234655] r3[official=250030,micro_extract=248322,fused=263571,fused_m16=242405,fused_kc16=241946,shortk_tcm=240280,grid_kc16_ep=241822,fused_ep=242113,fused_ep_unroll=241572,fused_ptrs=240780,fused_biaspre=234447] r4[official=249530,micro_extract=249488,fused=242197,fused_m16=242280,fused_kc16=242197,shortk_tcm=239863,grid_kc16_ep=242321,fused_ep=242322,fused_ep_unroll=242364,fused_ptrs=240905,fused_biaspre=234947] r79[official=249946,micro_extract=247280,fused=240447,fused_m16=241488,fused_kc16=241655,shortk_tcm=240280,grid_kc16_ep=241446,fused_ep=242114,fused_ep_unroll=241363,fused_ptrs=240405,fused_biaspre=233530]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_hp case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_hp base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=HP cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=HP out=0x2a7c2ec0 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=HP warm=5 rounds=80
+PAIR_STAT epi=HP who=official median_ns=249780 mean_ns=251146 min_ns=243780 max_ns=300319
+PAIR_STAT epi=HP who=micro_extract median_ns=248030 mean_ns=248669 min_ns=242447 max_ns=293652 ratio_vs_official=0.992994
+PAIR_STAT epi=HP who=fused median_ns=241864 mean_ns=242064 min_ns=236280 max_ns=251821 ratio_vs_official=0.968308
+PAIR_STAT epi=HP who=fused_m16 median_ns=241530 mean_ns=241798 min_ns=236322 max_ns=251613 ratio_vs_official=0.966971
+PAIR_STAT epi=HP who=fused_kc16 median_ns=241571 mean_ns=242118 min_ns=236822 max_ns=275029 ratio_vs_official=0.967135
+PAIR_STAT epi=HP who=shortk_tcm median_ns=240113 mean_ns=240412 min_ns=235780 max_ns=251279 ratio_vs_official=0.961298
+PAIR_STAT epi=HP who=grid_kc16_ep median_ns=241739 mean_ns=242058 min_ns=236114 max_ns=251738 ratio_vs_official=0.967808
+PAIR_STAT epi=HP who=fused_ep median_ns=241572 mean_ns=241820 min_ns=235989 max_ns=254155 ratio_vs_official=0.967139
+PAIR_STAT epi=HP who=fused_ep_unroll median_ns=241488 mean_ns=242356 min_ns=235864 max_ns=282569 ratio_vs_official=0.966803
+PAIR_STAT epi=HP who=fused_ptrs median_ns=240364 mean_ns=241004 min_ns=235072 max_ns=273404 ratio_vs_official=0.962303
+PAIR_STAT epi=HP who=fused_biaspre median_ns=233822 mean_ns=233964 min_ns=228406 max_ns=245197 ratio_vs_official=0.936112
+PAIR_ROUNDS epi=HP r0[official=249821,micro_extract=248571,fused=241863,fused_m16=241447,fused_kc16=242071,shortk_tcm=239238,grid_kc16_ep=248405,fused_ep=241572,fused_ep_unroll=241114,fused_ptrs=239072,fused_biaspre=234239] r1[official=249988,micro_extract=247155,fused=242613,fused_m16=242155,fused_kc16=241446,shortk_tcm=239864,grid_kc16_ep=241322,fused_ep=242030,fused_ep_unroll=240947,fused_ptrs=240864,fused_biaspre=234488] r2[official=250071,micro_extract=248446,fused=241863,fused_m16=249322,fused_kc16=241655,shortk_tcm=238989,grid_kc16_ep=241780,fused_ep=241696,fused_ep_unroll=241738,fused_ptrs=239947,fused_biaspre=234697] r3[official=249321,micro_extract=246780,fused=242196,fused_m16=241488,fused_kc16=242280,shortk_tcm=240613,grid_kc16_ep=241696,fused_ep=242114,fused_ep_unroll=240905,fused_ptrs=247864,fused_biaspre=233738] r4[official=249196,micro_extract=248321,fused=242280,fused_m16=241905,fused_kc16=240613,shortk_tcm=241405,grid_kc16_ep=241821,fused_ep=241572,fused_ep_unroll=241030,fused_ptrs=240030,fused_biaspre=234697] r79[official=250072,micro_extract=247488,fused=242197,fused_m16=241155,fused_kc16=242280,shortk_tcm=239822,grid_kc16_ep=242447,fused_ep=242238,fused_ep_unroll=241864,fused_ptrs=239905,fused_biaspre=233739]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_hp case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_hp base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=HP cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=HP out=0x2a7c2ec0 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=HP warm=5 rounds=80
+PAIR_STAT epi=HP who=official median_ns=249655 mean_ns=250203 min_ns=245863 max_ns=276279
+PAIR_STAT epi=HP who=micro_extract median_ns=247863 mean_ns=248392 min_ns=241989 max_ns=259987 ratio_vs_official=0.992822
+PAIR_STAT epi=HP who=fused median_ns=241572 mean_ns=242077 min_ns=236072 max_ns=251571 ratio_vs_official=0.967623
+PAIR_STAT epi=HP who=fused_m16 median_ns=241155 mean_ns=242227 min_ns=235864 max_ns=302610 ratio_vs_official=0.965953
+PAIR_STAT epi=HP who=fused_kc16 median_ns=241446 mean_ns=242390 min_ns=236030 max_ns=282404 ratio_vs_official=0.967119
+PAIR_STAT epi=HP who=shortk_tcm median_ns=240113 mean_ns=240778 min_ns=234405 max_ns=284945 ratio_vs_official=0.961779
+PAIR_STAT epi=HP who=grid_kc16_ep median_ns=241530 mean_ns=241946 min_ns=235947 max_ns=271112 ratio_vs_official=0.967455
+PAIR_STAT epi=HP who=fused_ep median_ns=241197 mean_ns=242161 min_ns=235864 max_ns=276570 ratio_vs_official=0.966121
+PAIR_STAT epi=HP who=fused_ep_unroll median_ns=241155 mean_ns=242100 min_ns=236322 max_ns=297111 ratio_vs_official=0.965953
+PAIR_STAT epi=HP who=fused_ptrs median_ns=240155 mean_ns=240655 min_ns=235572 max_ns=267570 ratio_vs_official=0.961947
+PAIR_STAT epi=HP who=fused_biaspre median_ns=233656 mean_ns=234423 min_ns=228281 max_ns=248238 ratio_vs_official=0.935916
+PAIR_ROUNDS epi=HP r0[official=250363,micro_extract=248655,fused=241655,fused_m16=241655,fused_kc16=240864,shortk_tcm=240697,grid_kc16_ep=241530,fused_ep=242197,fused_ep_unroll=241947,fused_ptrs=239614,fused_biaspre=233197] r1[official=250030,micro_extract=255571,fused=240613,fused_m16=240030,fused_kc16=241364,shortk_tcm=239738,grid_kc16_ep=242155,fused_ep=241197,fused_ep_unroll=242114,fused_ptrs=239196,fused_biaspre=234031] r2[official=249822,micro_extract=247529,fused=241697,fused_m16=241030,fused_kc16=240947,shortk_tcm=240405,grid_kc16_ep=241363,fused_ep=250154,fused_ep_unroll=241572,fused_ptrs=239905,fused_biaspre=232572] r3[official=250072,micro_extract=247197,fused=241155,fused_m16=242030,fused_kc16=241739,shortk_tcm=240030,grid_kc16_ep=241613,fused_ep=240780,fused_ep_unroll=242030,fused_ptrs=240321,fused_biaspre=234738] r4[official=250529,micro_extract=247155,fused=242197,fused_m16=242363,fused_kc16=249655,shortk_tcm=239197,grid_kc16_ep=240155,fused_ep=241446,fused_ep_unroll=241238,fused_ptrs=240655,fused_biaspre=233614] r79[official=250113,micro_extract=248613,fused=242197,fused_m16=241405,fused_kc16=242031,shortk_tcm=240863,grid_kc16_ep=242113,fused_ep=242072,fused_ep_unroll=242114,fused_ptrs=240905,fused_biaspre=234363]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_hp case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_pair_probe_m16n32_shortk_hp base=0x3fa0942000 cpu=8
+PAIR_VERIFY epi=HP cand=micro_extract exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_m16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_kc16 exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=shortk_tcm exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=grid_kc16_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ep_unroll exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_ptrs exact=401408/401408 bad=0 max_abs=0
+PAIR_VERIFY epi=HP cand=fused_biaspre exact=401408/401408 bad=0 max_abs=0
+PAIR_OUT epi=HP out=0x2a7c2ec0 align64=0 tcm=0x3fa0942000
+PAIR_SUMMARY epi=HP warm=5 rounds=80
+PAIR_STAT epi=HP who=official median_ns=249822 mean_ns=250645 min_ns=245030 max_ns=281944
+PAIR_STAT epi=HP who=micro_extract median_ns=248030 mean_ns=248429 min_ns=244280 max_ns=266404 ratio_vs_official=0.992827
+PAIR_STAT epi=HP who=fused median_ns=241780 mean_ns=242464 min_ns=237530 max_ns=273612 ratio_vs_official=0.967809
+PAIR_STAT epi=HP who=fused_m16 median_ns=241613 mean_ns=241910 min_ns=236614 max_ns=253696 ratio_vs_official=0.967141
+PAIR_STAT epi=HP who=fused_kc16 median_ns=241613 mean_ns=241827 min_ns=236447 max_ns=249405 ratio_vs_official=0.967141
+PAIR_STAT epi=HP who=shortk_tcm median_ns=240405 mean_ns=241034 min_ns=234739 max_ns=271945 ratio_vs_official=0.962305
+PAIR_STAT epi=HP who=grid_kc16_ep median_ns=241697 mean_ns=241920 min_ns=236072 max_ns=251863 ratio_vs_official=0.967477
+PAIR_STAT epi=HP who=fused_ep median_ns=241656 mean_ns=241850 min_ns=235989 max_ns=251155 ratio_vs_official=0.967313
+PAIR_STAT epi=HP who=fused_ep_unroll median_ns=241613 mean_ns=242565 min_ns=235822 max_ns=284361 ratio_vs_official=0.967141
+PAIR_STAT epi=HP who=fused_ptrs median_ns=240363 mean_ns=240672 min_ns=234656 max_ns=250530 ratio_vs_official=0.962137
+PAIR_STAT epi=HP who=fused_biaspre median_ns=233864 mean_ns=233998 min_ns=228239 max_ns=240863 ratio_vs_official=0.936123
+PAIR_ROUNDS epi=HP r0[official=250488,micro_extract=249113,fused=241780,fused_m16=242113,fused_kc16=241614,shortk_tcm=241363,grid_kc16_ep=242197,fused_ep=241863,fused_ep_unroll=241488,fused_ptrs=240322,fused_biaspre=233947] r1[official=249447,micro_extract=247654,fused=273612,fused_m16=241613,fused_kc16=241863,shortk_tcm=239405,grid_kc16_ep=242072,fused_ep=241280,fused_ep_unroll=242488,fused_ptrs=240530,fused_biaspre=233697] r2[official=248321,micro_extract=247988,fused=241114,fused_m16=242321,fused_kc16=241072,shortk_tcm=240989,grid_kc16_ep=241405,fused_ep=240697,fused_ep_unroll=241030,fused_ptrs=250530,fused_biaspre=232739] r3[official=249863,micro_extract=248197,fused=242364,fused_m16=241363,fused_kc16=241864,shortk_tcm=240405,grid_kc16_ep=242655,fused_ep=241364,fused_ep_unroll=242238,fused_ptrs=241030,fused_biaspre=234572] r4[official=250613,micro_extract=248863,fused=242238,fused_m16=241946,fused_kc16=241613,shortk_tcm=248946,grid_kc16_ep=241697,fused_ep=241280,fused_ep_unroll=241156,fused_ptrs=240905,fused_biaspre=233405] r79[official=248905,micro_extract=247030,fused=248821,fused_m16=241363,fused_kc16=241196,shortk_tcm=239196,grid_kc16_ep=241863,fused_ep=240739,fused_ep_unroll=241738,fused_ptrs=240447,fused_biaspre=232947]
+TCM_AUDIT name=bench_pair_probe_m16n32_shortk_hp case_tag=probe requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+bench_pair_probe_m16n32_shortk_hp/real_time       0.716 ns        0.716 ns    977936140 shared_bytes=331.776k tcm_fallback=0 tcm_requested_bytes=331.776k tcm_shared_bytes=331.776k

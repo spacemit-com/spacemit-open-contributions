@@ -1,0 +1,33 @@
+2027-01-02T11:14:12+08:00
+Running ./spine_diag
+Run on (16 X 2200 MHz CPU s)
+CPU Caches:
+  L1 Instruction 64 KiB (x16)
+  L1 Data 64 KiB (x16)
+  L2 Unified 4096 KiB (x4)
+Load Average: 2.65, 2.47, 2.46
+***WARNING*** CPU scaling is enabled, the benchmark real time measurements may be noisy and will incur extra overhead.
+TCM_DEBUG name=bench_mmt4d_self_m16n32_shortk_official_micro_extract_bias base=0x3fb41ef000 cpu=8
+SELF_VERIFY fp16 variant=self_m16n32_shortk_official_micro_extract M=784 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+SELF_DIAG variant=self_m16n32_shortk_official_micro_extract out=0x3fb449d010 bias=0x394f1450 pa=0x3fb41ef000 pb=0x3fb4220000 cs=1024 lo=-65504 hi=65504 med_ns=554140
+TCM_AUDIT name=bench_mmt4d_self_m16n32_shortk_official_micro_extract_bias case_tag=M:784,N:512,K:128,MB:16,NB:32,KB:8,AInTCM:1,BInTCM:1,epilogue:ADD_BIAS_MINMAXCLIP,variant:self_m16n32_shortk_official_micro_extract requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_mmt4d_self_m16n32_shortk_official_micro_extract_bias base=0x3fb41ef000 cpu=8
+SELF_VERIFY fp16 variant=self_m16n32_shortk_official_micro_extract M=784 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+SELF_DIAG variant=self_m16n32_shortk_official_micro_extract out=0x397b3560 bias=0x394f1450 pa=0x3fb41ef000 pb=0x3fb4220000 cs=1024 lo=-65504 hi=65504 med_ns=290694
+TCM_AUDIT name=bench_mmt4d_self_m16n32_shortk_official_micro_extract_bias case_tag=M:784,N:512,K:128,MB:16,NB:32,KB:8,AInTCM:1,BInTCM:1,epilogue:ADD_BIAS_MINMAXCLIP,variant:self_m16n32_shortk_official_micro_extract requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_mmt4d_self_m16n32_shortk_official_micro_extract_bias base=0x3fb41ef000 cpu=8
+SELF_VERIFY fp16 variant=self_m16n32_shortk_official_micro_extract M=784 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+SELF_DIAG variant=self_m16n32_shortk_official_micro_extract out=0x397b3560 bias=0x394f1450 pa=0x3fb41ef000 pb=0x3fb4220000 cs=1024 lo=-65504 hi=65504 med_ns=290444
+TCM_AUDIT name=bench_mmt4d_self_m16n32_shortk_official_micro_extract_bias case_tag=M:784,N:512,K:128,MB:16,NB:32,KB:8,AInTCM:1,BInTCM:1,epilogue:ADD_BIAS_MINMAXCLIP,variant:self_m16n32_shortk_official_micro_extract requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_mmt4d_self_m16n32_shortk_official_micro_extract_bias base=0x3fb41ef000 cpu=8
+SELF_VERIFY fp16 variant=self_m16n32_shortk_official_micro_extract M=784 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+SELF_DIAG variant=self_m16n32_shortk_official_micro_extract out=0x397b3560 bias=0x394f1450 pa=0x3fb41ef000 pb=0x3fb4220000 cs=1024 lo=-65504 hi=65504 med_ns=291320
+TCM_AUDIT name=bench_mmt4d_self_m16n32_shortk_official_micro_extract_bias case_tag=M:784,N:512,K:128,MB:16,NB:32,KB:8,AInTCM:1,BInTCM:1,epilogue:ADD_BIAS_MINMAXCLIP,variant:self_m16n32_shortk_official_micro_extract requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+TCM_DEBUG name=bench_mmt4d_self_m16n32_shortk_official_micro_extract_bias base=0x3fb41ef000 cpu=8
+SELF_VERIFY fp16 variant=self_m16n32_shortk_official_micro_extract M=784 N=512 K=128 epilogue=ADD_BIAS_MINMAXCLIP AInTCM=1 BInTCM=1 exact_bits=401408/401408 bad=0 max_abs=0 status=PASS
+SELF_DIAG variant=self_m16n32_shortk_official_micro_extract out=0x397b3560 bias=0x394f1450 pa=0x3fb41ef000 pb=0x3fb4220000 cs=1024 lo=-65504 hi=65504 med_ns=290903
+TCM_AUDIT name=bench_mmt4d_self_m16n32_shortk_official_micro_extract_bias case_tag=M:784,N:512,K:128,MB:16,NB:32,KB:8,AInTCM:1,BInTCM:1,epilogue:ADD_BIAS_MINMAXCLIP,variant:self_m16n32_shortk_official_micro_extract requested_bytes=331776 lhs_requested_bytes=200704 rhs_requested_bytes=131072 shared_bytes=331776 path=tcm fallback=none
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Benchmark                                                                                                                          Time             CPU   Iterations UserCounters...
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+bench_mmt4d_self_m16n32_shortk_official_micro_extract_bias/M:784/N:512/K:128/MB:16/NB:32/KB:8/AInTCM:1/BInTCM:1/real_time     290879 ns       290883 ns         2397 GOPS=353.275/s shared_bytes=331.776k tcm_fallback=0 tcm_requested_bytes=331.776k tcm_shared_bytes=331.776k

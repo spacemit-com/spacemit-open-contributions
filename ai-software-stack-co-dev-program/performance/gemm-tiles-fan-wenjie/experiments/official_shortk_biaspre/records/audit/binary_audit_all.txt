@@ -1,0 +1,20 @@
+GOLDEN add addr=0x3f6b84 mod64=4 len=1718 insn=490 sha256=a0a9258477c81e6d6b2031fb9b6d876037f4235b4f2d1c3b4b5ec42a500ec50e
+GOLDEN hp addr=0x3f814c mod64=12 len=1718 insn=490 sha256=9e2dbc071ae1a9c128287d9a2177ac474550cfa8a6071ff558a77a91ebfb6e50
+OBJ self_mmt4d_f16_official_micro_extract_add.s                              size= 1474 insn=403 sha=fa2321ff183dce9f lcs_vs_official= 81 insn_match_ratio=0.165
+OBJ self_mmt4d_f16_official_micro_extract_hp.s                               size= 1474 insn=403 sha=04d65c4475f1f8d9 lcs_vs_official= 81 insn_match_ratio=0.165
+OBJ self_mmt4d_f16_official_micro_fused_add.s                                size= 1562 insn=441 sha=39088fc9e0cf5878 lcs_vs_official= 81 insn_match_ratio=0.165
+OBJ self_mmt4d_f16_official_micro_fused_ep_add.s                             size= 1358 insn=375 sha=b178b364452b5e28 lcs_vs_official= 81 insn_match_ratio=0.165
+OBJ self_mmt4d_f16_official_micro_fused_ep_hp.s                              size= 1358 insn=375 sha=c3765492294041fc lcs_vs_official= 81 insn_match_ratio=0.165
+OBJ self_mmt4d_f16_official_micro_fused_ep_unroll_add.s                      size= 1880 insn=504 sha=bee7dd0e4997a08f lcs_vs_official= 80 insn_match_ratio=0.163
+OBJ self_mmt4d_f16_official_micro_fused_ep_unroll_hp.s                       size= 1880 insn=504 sha=9be8337e27597bd9 lcs_vs_official= 80 insn_match_ratio=0.163
+OBJ self_mmt4d_f16_official_micro_fused_ep_unroll_ptrs_add.s                 size= 1876 insn=502 sha=72baac1d881f9ff9 lcs_vs_official= 80 insn_match_ratio=0.163
+OBJ self_mmt4d_f16_official_micro_fused_ep_unroll_ptrs_biaspre_add.s         size= 1874 insn=501 sha=86cf049915c5c819 lcs_vs_official= 80 insn_match_ratio=0.163
+OBJ self_mmt4d_f16_official_micro_fused_ep_unroll_ptrs_biaspre_hp.s          size= 1876 insn=502 sha=78e0379e59a22a03 lcs_vs_official= 80 insn_match_ratio=0.163
+OBJ self_mmt4d_f16_official_micro_fused_ep_unroll_ptrs_hp.s                  size= 1876 insn=502 sha=91043e8246d40688 lcs_vs_official= 80 insn_match_ratio=0.163
+OBJ self_mmt4d_f16_official_micro_fused_hp.s                                 size= 1562 insn=441 sha=4b8263237ac2517a lcs_vs_official= 81 insn_match_ratio=0.165
+OBJ self_mmt4d_f16_official_micro_fused_kc16_add.s                           size= 1882 insn=504 sha=f36b25eb4b7e9297 lcs_vs_official= 80 insn_match_ratio=0.163
+OBJ self_mmt4d_f16_official_micro_fused_kc16_hp.s                            size= 1884 insn=505 sha=e2787e9c538db421 lcs_vs_official= 80 insn_match_ratio=0.163
+OBJ self_mmt4d_f16_official_micro_fused_m16_add.s                            size= 1362 insn=376 sha=1dd87b0f2bedbfb2 lcs_vs_official= 81 insn_match_ratio=0.165
+OBJ self_mmt4d_f16_official_micro_fused_m16_hp.s                             size= 1362 insn=376 sha=a0c66c71dab9f761 lcs_vs_official= 81 insn_match_ratio=0.165
+OBJ self_mmt4d_f16_official_shortk_biaspre_add.s                             size= 1882 insn=503 sha=3feb0faf4a99e439 lcs_vs_official= 80 insn_match_ratio=0.163
+OBJ self_mmt4d_f16_official_shortk_biaspre_hp.s                              size= 1884 insn=504 sha=7d4c20081d2d28f9 lcs_vs_official= 80 insn_match_ratio=0.163

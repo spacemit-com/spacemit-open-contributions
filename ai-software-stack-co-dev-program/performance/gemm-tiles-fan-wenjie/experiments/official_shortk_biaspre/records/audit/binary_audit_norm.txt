@@ -1,0 +1,16 @@
+OFFICIAL_ADD insn=490
+micro_extract_add.s                                  insn=403 lcs_norm=382 official=490 ratio=0.780
+micro_fused_add.s                                    insn=441 lcs_norm=382 official=490 ratio=0.780
+micro_fused_m16_add.s                                insn=376 lcs_norm=238 official=490 ratio=0.486
+micro_fused_ep_add.s                                 insn=375 lcs_norm=219 official=490 ratio=0.447
+micro_fused_ep_unroll_ptrs_add.s                     insn=502 lcs_norm= 80 official=490 ratio=0.163
+micro_fused_ep_unroll_ptrs_biaspre_add.s             insn=501 lcs_norm= 80 official=490 ratio=0.163
+shortk_biaspre_add.s                                 insn=503 lcs_norm= 80 official=490 ratio=0.163
+OFFICIAL_HP insn=490
+micro_extract_hp.s                                   insn=403 lcs_norm=382 official=490 ratio=0.780
+micro_fused_hp.s                                     insn=441 lcs_norm=382 official=490 ratio=0.780
+micro_fused_m16_hp.s                                 insn=376 lcs_norm=219 official=490 ratio=0.447
+micro_fused_ep_hp.s                                  insn=375 lcs_norm=219 official=490 ratio=0.447
+micro_fused_ep_unroll_ptrs_hp.s                      insn=502 lcs_norm= 80 official=490 ratio=0.163
+micro_fused_ep_unroll_ptrs_biaspre_hp.s              insn=502 lcs_norm= 80 official=490 ratio=0.163
+shortk_biaspre_hp.s                                  insn=504 lcs_norm= 80 official=490 ratio=0.163

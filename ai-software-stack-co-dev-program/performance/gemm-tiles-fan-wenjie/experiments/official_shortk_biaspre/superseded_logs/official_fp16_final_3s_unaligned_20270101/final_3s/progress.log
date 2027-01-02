@@ -1,0 +1,4 @@
+OFFICIAL_FP16_SESSION session=1 rc=0 log=/home/bianbu/gemm-bench/exp/official_fp16_20270101/logs/final_3s_shortk/session_1.log json=/home/bianbu/gemm-bench/exp/official_fp16_20270101/logs/final_3s_shortk/session_1.json
+OFFICIAL_FP16_SESSION session=2 rc=0 log=/home/bianbu/gemm-bench/exp/official_fp16_20270101/logs/final_3s_shortk/session_2.log json=/home/bianbu/gemm-bench/exp/official_fp16_20270101/logs/final_3s_shortk/session_2.json
+OFFICIAL_FP16_SESSION session=3 rc=0 log=/home/bianbu/gemm-bench/exp/official_fp16_20270101/logs/final_3s_shortk/session_3.log json=/home/bianbu/gemm-bench/exp/official_fp16_20270101/logs/final_3s_shortk/session_3.json
+OFFICIAL_FP16_ALL_DONE rc=0 end=2027-01-01T23:21:49

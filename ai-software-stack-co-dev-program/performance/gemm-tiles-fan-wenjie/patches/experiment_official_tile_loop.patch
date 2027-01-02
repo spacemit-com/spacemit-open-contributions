@@ -1,0 +1,184 @@
+diff --git a/benchmarks/CMakeLists.txt b/benchmarks/CMakeLists.txt
+index 5409412..26f28b1 100644
+--- a/benchmarks/CMakeLists.txt
++++ b/benchmarks/CMakeLists.txt
+@@ -41,7 +41,7 @@ function(create_bench_target name)
+   target_compile_definitions(${name} PRIVATE ${ARGN})
+   target_compile_options(${name} PRIVATE
+     $<$<COMPILE_LANGUAGE:ASM>:-march=rv64gcv_zfh_zvfh_zba_zicbop_zihintpause -mabi=lp64d>)
+-  target_include_directories(${name} PRIVATE include ../utils ../src)
++  target_include_directories(${name} PRIVATE include ../utils ../src ../src/ime2 ../src/ime2/micro-kernel)
+   target_link_libraries(
+     ${name} PRIVATE benchmark::benchmark ${SPINE_KERNEL_TARGET_NAME}
+                     ${_spert_target})
+diff --git a/benchmarks/kernels/bench_mmt4d_f16f16.cc b/benchmarks/kernels/bench_mmt4d_f16f16.cc
+index c705831..b344ec5 100644
+--- a/benchmarks/kernels/bench_mmt4d_f16f16.cc
++++ b/benchmarks/kernels/bench_mmt4d_f16f16.cc
+@@ -26,10 +26,24 @@ extern "C" void p2b_m16n32_shortk_official_grid_kc16_ep_add(const void * a, cons
+                                                              size_t cs, _spe_fp16_ lo, _spe_fp16_ hi);
+ extern "C" void p2b_m16n32_shortk_official_grid_kc16_ep_hp(const void * a, const void * b, const void * bias, void * c,
+                                                             size_t cs, _spe_fp16_ lo, _spe_fp16_ hi);
++extern "C" void p2b_m16n32_shortk_official_tile_loop_add(const void * a, const void * b, const void * bias, void * c,
++                                                           size_t cs, _spe_fp16_ lo, _spe_fp16_ hi);
++extern "C" void p2b_m16n32_shortk_official_tile_loop_hp(const void * a, const void * b, const void * bias, void * c,
++                                                          size_t cs, _spe_fp16_ lo, _spe_fp16_ hi);
++extern "C" void p2b_m16n32_shortk_official_tile_loop_aligned64_add(const void * a, const void * b, const void * bias, void * c,
++                                                                    size_t cs, _spe_fp16_ lo, _spe_fp16_ hi);
++extern "C" void p2b_m16n32_shortk_official_tile_loop_aligned64_hp(const void * a, const void * b, const void * bias, void * c,
++                                                                   size_t cs, _spe_fp16_ lo, _spe_fp16_ hi);
++extern "C" void p2b_m16n32_shortk_official_tile_loop_nouter_add(const void * a, const void * b, const void * bias, void * c,
++                                                                 size_t cs, _spe_fp16_ lo, _spe_fp16_ hi);
++extern "C" void p2b_m16n32_shortk_official_tile_loop_nouter_hp(const void * a, const void * b, const void * bias, void * c,
++                                                                size_t cs, _spe_fp16_ lo, _spe_fp16_ hi);
+ 
+ namespace {
+ enum class SelfF16Variant { M16N32BPrefetch, M16N32BPair, M8N8Atom, M16N32ShortkTcm,
+-                            M16N32ShortkOfficialGrid, M16N32ShortkOfficialGridKc16, M16N32ShortkOfficialGridKc16Ep };
++                            M16N32ShortkOfficialGrid, M16N32ShortkOfficialGridKc16, M16N32ShortkOfficialGridKc16Ep,
++                            M16N32ShortkOfficialTileLoop, M16N32ShortkOfficialTileLoopAligned64,
++                            M16N32ShortkOfficialTileLoopNouter };
+ struct SelfM16N32BPrefetchBackend { static constexpr SelfF16Variant variant = SelfF16Variant::M16N32BPrefetch; static constexpr const char * name = "self_m16n32_b_prefetch"; };
+ struct SelfM16N32BPairBackend { static constexpr SelfF16Variant variant = SelfF16Variant::M16N32BPair; static constexpr const char * name = "self_m16n32_b_pair"; };
+ struct SelfM8N8AtomBackend { static constexpr SelfF16Variant variant = SelfF16Variant::M8N8Atom; static constexpr const char * name = "self_m8n8_atom"; };
+@@ -37,6 +51,9 @@ struct SelfM16N32ShortkTcmBackend { static constexpr SelfF16Variant variant = Se
+ struct SelfM16N32ShortkOfficialGridBackend { static constexpr SelfF16Variant variant = SelfF16Variant::M16N32ShortkOfficialGrid; static constexpr const char * name = "self_m16n32_shortk_official_grid"; };
+ struct SelfM16N32ShortkOfficialGridKc16Backend { static constexpr SelfF16Variant variant = SelfF16Variant::M16N32ShortkOfficialGridKc16; static constexpr const char * name = "self_m16n32_shortk_official_grid_kc16"; };
+ struct SelfM16N32ShortkOfficialGridKc16EpBackend { static constexpr SelfF16Variant variant = SelfF16Variant::M16N32ShortkOfficialGridKc16Ep; static constexpr const char * name = "self_m16n32_shortk_official_grid_kc16_ep"; };
++struct SelfM16N32ShortkOfficialTileLoopBackend { static constexpr SelfF16Variant variant = SelfF16Variant::M16N32ShortkOfficialTileLoop; static constexpr const char * name = "self_m16n32_shortk_official_tile_loop"; };
++struct SelfM16N32ShortkOfficialTileLoopAligned64Backend { static constexpr SelfF16Variant variant = SelfF16Variant::M16N32ShortkOfficialTileLoopAligned64; static constexpr const char * name = "self_m16n32_shortk_official_tile_loop_aligned64"; };
++struct SelfM16N32ShortkOfficialTileLoopNouterBackend { static constexpr SelfF16Variant variant = SelfF16Variant::M16N32ShortkOfficialTileLoopNouter; static constexpr const char * name = "self_m16n32_shortk_official_tile_loop_nouter"; };
+ 
+ std::string make_case_tag(int64_t M, int64_t N, int64_t K, int64_t mb, int64_t nb, int64_t kb,
+                           bool AInTCM, bool BInTCM, const char * variant, size_t epilogue_type) {
+@@ -228,6 +245,10 @@ void bench_mmt4d_self(benchmark::State & state) {
+             (Backend::variant == SelfF16Variant::M16N32ShortkOfficialGrid ||
+              Backend::variant == SelfF16Variant::M16N32ShortkOfficialGridKc16 ||
+              Backend::variant == SelfF16Variant::M16N32ShortkOfficialGridKc16Ep));
++        const bool use_official_tile = (is_784 &&
++            (Backend::variant == SelfF16Variant::M16N32ShortkOfficialTileLoop ||
++             Backend::variant == SelfF16Variant::M16N32ShortkOfficialTileLoopAligned64 ||
++             Backend::variant == SelfF16Variant::M16N32ShortkOfficialTileLoopNouter));
+         auto invoke_self = [&](const _spe_fp16_ * a_ptr, const _spe_fp16_ * b_ptr, _spe_fp16_ * out) {
+             if constexpr (Backend::variant == SelfF16Variant::M8N8Atom) {
+                 p2b_m8n8_atom(8, 8, static_cast<size_t>(kc), atom_a.data(), atom_b.data(),
+@@ -253,6 +274,21 @@ void bench_mmt4d_self(benchmark::State & state) {
+                 } else {
+                     call(p2b_m16n32_shortk_official_grid_add, p2b_m16n32_shortk_official_grid_hp);
+                 }
++            } else if (use_official_tile) {
++                auto call = [&](auto add_fn, auto hp_fn) {
++                    if constexpr (epilogue_type == EPILOGUE_TYPE_HP_ADD_BIAS_MINMAXCLIP) {
++                        hp_fn(a_ptr, b_ptr, bias.data(), out, cs_bytes, clip_lo, clip_hi);
++                    } else {
++                        add_fn(a_ptr, b_ptr, bias.data(), out, cs_bytes, clip_lo, clip_hi);
++                    }
++                };
++                if constexpr (Backend::variant == SelfF16Variant::M16N32ShortkOfficialTileLoopAligned64) {
++                    call(p2b_m16n32_shortk_official_tile_loop_aligned64_add, p2b_m16n32_shortk_official_tile_loop_aligned64_hp);
++                } else if constexpr (Backend::variant == SelfF16Variant::M16N32ShortkOfficialTileLoopNouter) {
++                    call(p2b_m16n32_shortk_official_tile_loop_nouter_add, p2b_m16n32_shortk_official_tile_loop_nouter_hp);
++                } else {
++                    call(p2b_m16n32_shortk_official_tile_loop_add, p2b_m16n32_shortk_official_tile_loop_hp);
++                }
+             } else {
+                 for (int64_t mi = 0; mi < M; mi += mb) {
+                     const int64_t mr = std::min<int64_t>(mb, M - mi);
+@@ -427,4 +463,28 @@ BENCHMARK(bench_mmt4d_self_m16n32_shortk_official_grid_kc16_bias)->Apply(scalar_
+ BENCHMARK(bench_mmt4d_self_m16n32_shortk_official_grid_kc16_hp_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
+ BENCHMARK(bench_mmt4d_self_m16n32_shortk_official_grid_kc16_ep_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
+ BENCHMARK(bench_mmt4d_self_m16n32_shortk_official_grid_kc16_ep_hp_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
++static void bench_mmt4d_self_m16n32_shortk_official_tile_loop_bias(benchmark::State & state) {
++    bench_mmt4d_self<SelfM16N32ShortkOfficialTileLoopBackend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_ADD_BIAS_MINMAXCLIP>(state);
++}
++static void bench_mmt4d_self_m16n32_shortk_official_tile_loop_hp_bias(benchmark::State & state) {
++    bench_mmt4d_self<SelfM16N32ShortkOfficialTileLoopBackend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_HP_ADD_BIAS_MINMAXCLIP>(state);
++}
++static void bench_mmt4d_self_m16n32_shortk_official_tile_loop_aligned64_bias(benchmark::State & state) {
++    bench_mmt4d_self<SelfM16N32ShortkOfficialTileLoopAligned64Backend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_ADD_BIAS_MINMAXCLIP>(state);
++}
++static void bench_mmt4d_self_m16n32_shortk_official_tile_loop_aligned64_hp_bias(benchmark::State & state) {
++    bench_mmt4d_self<SelfM16N32ShortkOfficialTileLoopAligned64Backend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_HP_ADD_BIAS_MINMAXCLIP>(state);
++}
++static void bench_mmt4d_self_m16n32_shortk_official_tile_loop_nouter_bias(benchmark::State & state) {
++    bench_mmt4d_self<SelfM16N32ShortkOfficialTileLoopNouterBackend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_ADD_BIAS_MINMAXCLIP>(state);
++}
++static void bench_mmt4d_self_m16n32_shortk_official_tile_loop_nouter_hp_bias(benchmark::State & state) {
++    bench_mmt4d_self<SelfM16N32ShortkOfficialTileLoopNouterBackend, _spe_fp16_, _spe_fp16_, _spe_fp16_, EPILOGUE_TYPE_HP_ADD_BIAS_MINMAXCLIP>(state);
++}
++BENCHMARK(bench_mmt4d_self_m16n32_shortk_official_tile_loop_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
++BENCHMARK(bench_mmt4d_self_m16n32_shortk_official_tile_loop_hp_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
++BENCHMARK(bench_mmt4d_self_m16n32_shortk_official_tile_loop_aligned64_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
++BENCHMARK(bench_mmt4d_self_m16n32_shortk_official_tile_loop_aligned64_hp_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
++BENCHMARK(bench_mmt4d_self_m16n32_shortk_official_tile_loop_nouter_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
++BENCHMARK(bench_mmt4d_self_m16n32_shortk_official_tile_loop_nouter_hp_bias)->Apply(scalar_mmt4d_cases)->UseRealTime();
+ #endif  // BENCH_REGISTER_IME2
+diff --git a/benchmarks/kernels/self_mmt4d_f16_m16n32_shortk_official_tile.cc b/benchmarks/kernels/self_mmt4d_f16_m16n32_shortk_official_tile.cc
+new file mode 100644
+index 0000000..cebe101
+--- /dev/null
++++ b/benchmarks/kernels/self_mmt4d_f16_m16n32_shortk_official_tile.cc
+@@ -0,0 +1,63 @@
++// SPDX-License-Identifier: MIT
++// Minimal derivation from the official Ime2 fp16 micro-kernels
++// (`src/ime2/inner-kernel/spe_mmt4d_inner_kernel.h`, `src/ime2/micro-kernel/spe_mmt4d_asm.h`,
++//  SPDX-FileCopyrightText: Copyright (c) 2025 SpacemiT. All rights reserved.).
++//
++// This file does NOT rewrite the arithmetic micro-kernel: every tile invokes the official
++// `_spe_hpgemm_impl_m16n32k8_bias_minmax` / `_hp_bias_minmax` inline macro body verbatim
++// with fixed full-tile constants (m=16, n=32, kc=16). Only the outer 49x16 tile loop is
++// specialized for M=784, N=512, K=128 (packed A stride 4096 B, packed B stride 8192 B,
++// output M-tile stride 16384 B, output N-tile stride 64 B, bias N-tile stride 128 B FP32 /
++// 64 B FP16). All layouts, arithmetic order and epilogue semantics stay official.
++
++#include "ime2/inner-kernel/spe_mmt4d_inner_kernel.h"
++
++#define DEFINE_MOUTER_LOOP(FNAME, ATTR, MICRO, BIAS_STEP)                                           \
++    extern "C" __attribute__((noinline, ATTR)) void FNAME(const void * a, const void * b,            \
++                                                           const void * bias, void * c, size_t cs,   \
++                                                           _spe_fp16_ lo, _spe_fp16_ hi) {           \
++        const auto * a_bytes = static_cast<const int8_t *>(a);                                       \
++        const auto * b_bytes = static_cast<const int8_t *>(b);                                       \
++        const auto * bias_bytes = static_cast<const int8_t *>(bias);                                 \
++        auto *       c_bytes = static_cast<int8_t *>(c);                                             \
++        for (int mi = 0; mi < 49; ++mi) {                                                            \
++            const int8_t * a_tile = a_bytes + static_cast<size_t>(mi) * 4096;                        \
++            int8_t *       c_row = c_bytes + static_cast<size_t>(mi) * 16384;                        \
++            for (int ni = 0; ni < 16; ++ni) {                                                        \
++                mlir::speir::spekernel::ime2::MICRO(                                                 \
++                    16, 32, 16, a_tile, b_bytes + static_cast<size_t>(ni) * 8192,                    \
++                    bias_bytes + static_cast<size_t>(ni) * BIAS_STEP,                                \
++                    c_row + static_cast<size_t>(ni) * 64, cs, lo, hi);                               \
++            }                                                                                        \
++        }                                                                                            \
++    }
++
++DEFINE_MOUTER_LOOP(p2b_m16n32_shortk_official_tile_loop_add, , _spe_hpgemm_impl_m16n32k8_bias_minmax, 128)
++DEFINE_MOUTER_LOOP(p2b_m16n32_shortk_official_tile_loop_hp, , _spe_hpgemm_impl_m16n32k8_hp_bias_minmax, 64)
++DEFINE_MOUTER_LOOP(p2b_m16n32_shortk_official_tile_loop_aligned64_add, aligned(64),
++                   _spe_hpgemm_impl_m16n32k8_bias_minmax, 128)
++DEFINE_MOUTER_LOOP(p2b_m16n32_shortk_official_tile_loop_aligned64_hp, aligned(64),
++                   _spe_hpgemm_impl_m16n32k8_hp_bias_minmax, 64)
++
++#define DEFINE_NOUTER_LOOP(FNAME, MICRO, BIAS_STEP)                                                  \
++    extern "C" __attribute__((noinline)) void FNAME(const void * a, const void * b,                  \
++                                                      const void * bias, void * c, size_t cs,        \
++                                                      _spe_fp16_ lo, _spe_fp16_ hi) {                \
++        const auto * a_bytes = static_cast<const int8_t *>(a);                                       \
++        const auto * b_bytes = static_cast<const int8_t *>(b);                                       \
++        const auto * bias_bytes = static_cast<const int8_t *>(bias);                                 \
++        auto *       c_bytes = static_cast<int8_t *>(c);                                             \
++        for (int ni = 0; ni < 16; ++ni) {                                                            \
++            const int8_t * b_tile = b_bytes + static_cast<size_t>(ni) * 8192;                        \
++            const int8_t * bias_tile = bias_bytes + static_cast<size_t>(ni) * BIAS_STEP;             \
++            int8_t *       c_col = c_bytes + static_cast<size_t>(ni) * 64;                           \
++            for (int mi = 0; mi < 49; ++mi) {                                                        \
++                mlir::speir::spekernel::ime2::MICRO(                                                 \
++                    16, 32, 16, a_bytes + static_cast<size_t>(mi) * 4096, b_tile, bias_tile,         \
++                    c_col + static_cast<size_t>(mi) * 16384, cs, lo, hi);                            \
++            }                                                                                        \
++        }                                                                                            \
++    }
++
++DEFINE_NOUTER_LOOP(p2b_m16n32_shortk_official_tile_loop_nouter_add, _spe_hpgemm_impl_m16n32k8_bias_minmax, 128)
++DEFINE_NOUTER_LOOP(p2b_m16n32_shortk_official_tile_loop_nouter_hp, _spe_hpgemm_impl_m16n32k8_hp_bias_minmax, 64)

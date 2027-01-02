@@ -1,0 +1,13 @@
+official candidates add [('0x3f723a', '0x2e', 't4typeESN_RKSt5arrayIlLm2EESO_SX_SP_SX_lllllPvEEEEvSY_lSX_SY_lSX_SY_lSX_lllllSY_'), ('0x3f6b84', '0x6b6', 'natureIT_T0_T1_XT2_EE6normal6direct4typeESM_RKSt5arrayIlLm2EESN_SW_SO_SW_lllllPv')]
+official candidates hp [('0x3f8802', '0x2e', 't4typeESN_RKSt5arrayIlLm2EESO_SX_SP_SX_lllllPvEEEEvSY_lSX_SY_lSX_SY_lSX_lllllSY_'), ('0x3f814c', '0x6b6', 'natureIT_T0_T1_XT2_EE6normal6direct4typeESM_RKSt5arrayIlLm2EESN_SW_SO_SW_lllllPv')]
+TEXT 0x7e790 0x6e790
+SYM official_add addr=0x3f6b84 mod64=4 size=1718 sha256=a0a9258477c81e6d6b2031fb9b6d876037f4235b4f2d1c3b4b5ec42a500ec50e insn=490 first=addi	sp,sp,-128 last=j	3f722c <END707+0x6a>
+SYM official_hp addr=0x3f814c mod64=12 size=1718 sha256=9e2dbc071ae1a9c128287d9a2177ac474550cfa8a6071ff558a77a91ebfb6e50 insn=490 first=addi	sp,sp,-128 last=j	3f87f4 <END1364+0x6a>
+SYM e8_add addr=0xe47a0 mod64=32 size=1882 sha256=f0b738f65508cefcea96678d40a918db7db3b0b97f1c73569245e3605e59b104 insn=503 first=bnez	a2,e47a8 <p2b_m16n32_official_shortk_biaspre_add+0x8> last=ret
+SYM e8_hp addr=0xe4efa mod64=58 size=1884 sha256=6f463ba0e8f92dba7c6043644c9572884b726af84cad0a551235c347a2fa91b8 insn=504 first=bnez	a2,e4f02 <p2b_m16n32_official_shortk_biaspre_hp+0x8> last=ret
+SYM e6_add addr=0xe38f8 mod64=56 size=1876 sha256=72baac1d881f9ff993c1ef054ff187510a4f98c9bf87a648fc015c51845163d0 insn=502 first=addi	sp,sp,-128 last=ret
+SYM e6_hp addr=0xe404c mod64=12 size=1876 sha256=91043e8246d40688f10622e3f450dab2b0338dbfe300cc146279ac4e45a87277 insn=502 first=addi	sp,sp,-128 last=ret
+COMPARE add: official_insn=490 e8_insn=503 e6_insn=502 lcs_instructions=80 at_official_end=184 e8_match_range=72
+  common_instruction_multiset=302/490 (official) 302/503 (e8)
+COMPARE hp: official_insn=490 e8_insn=504 e6_insn=502 lcs_instructions=80 at_official_end=184 e8_match_range=72
+  common_instruction_multiset=302/490 (official) 302/504 (e8)

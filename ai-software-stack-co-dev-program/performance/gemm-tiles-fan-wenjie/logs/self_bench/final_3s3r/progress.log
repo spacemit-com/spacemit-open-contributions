@@ -1,0 +1,4 @@
+SESSION 1 rc=0 log=/home/bianbu/gemm-bench/exp/self_bench_20270101/logs/final_3s3r_shortk/session_1.log
+SESSION 2 rc=0 log=/home/bianbu/gemm-bench/exp/self_bench_20270101/logs/final_3s3r_shortk/session_2.log
+SESSION 3 rc=0 log=/home/bianbu/gemm-bench/exp/self_bench_20270101/logs/final_3s3r_shortk/session_3.log
+SELF_BENCH_ALL_DONE rc=0 end=2027-01-01T23:32:59

@@ -1,0 +1,4 @@
+Launch protocol: exec 9>/home/bianbu/gemm-bench/board.lock; flock -w 1800 9.
+Each session: timeout 600 sh -c 'echo $$ > /proc/set_ai_thread || exit 9; exec taskset -c 9-15 ./spine_bench --benchmark_color=false --benchmark_filter=... --benchmark_out=... --benchmark_out_format=json'
+OMP_NUM_THREADS=1; main benchmark thread affine to CPU9-15; spert worker CPU8.
+Binary source: official-spine-kernel clean build, sha256 4560bff25b0515d3aa5f3654c58b3f06c9a7b78088ae0262ebca4b5d85b70c1e.

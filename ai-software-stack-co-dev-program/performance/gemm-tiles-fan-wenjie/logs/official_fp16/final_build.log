@@ -1,0 +1,3 @@
+[0/2] Re-checking globbed directories...
+[1/2] Building CXX object benchmarks/CMakeFiles/spine_bench.dir/kernels/bench_mmt4d_f16f16.cc.o
+[2/2] Linking CXX executable benchmarks/spine_bench

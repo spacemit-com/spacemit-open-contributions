@@ -1,0 +1,81 @@
+[0;93m2027-01-02 12:55:10.368999957 [W:onnxruntime:Default, cpuid_info.cc:122 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+[0;93m2027-01-02 12:55:10.602033802 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2027-01-02 12:55:10.602217016 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[vlm_runtime] vision_encoder.onnx: providers=['SpacemiTExecutionProvider', 'CPUExecutionProvider']
+[0;93m2027-01-02 12:55:54.804909696 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2027-01-02 12:55:54.805117452 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[vlm_runtime] llm_prefill_s1536.onnx: providers=['SpacemiTExecutionProvider', 'CPUExecutionProvider']
+[0;93m2027-01-02 12:59:43.841634914 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2027-01-02 12:59:43.841859254 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[vlm_runtime] lm_head.onnx: providers=['SpacemiTExecutionProvider', 'CPUExecutionProvider']
+[0;93m2027-01-02 12:59:58.925823905 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTER_THREAD_NUM] already exists with value [1]. It will be overwritten[m
+[0;93m2027-01-02 12:59:58.926037120 [W:onnxruntime:Default, config_options.cc:45 AddConfigEntry] Config with key [ep.spacemitexecutionprovider.SPACEMIT_EP_INTRA_THREAD_NUM] already exists with value [4]. It will be overwritten[m
+[vlm_runtime] llm_decode_c1536.onnx: providers=['SpacemiTExecutionProvider', 'CPUExecutionProvider']
+{
+  "text": "Action: Click on the \"Bluetooth\" option in the Settings list.\n<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [206, 323]}}\n</tool_call>",
+  "tokens": [
+    2512,
+    25,
+    9189,
+    389,
+    279,
+    330,
+    46082,
+    1,
+    2999,
+    304,
+    279,
+    11296,
+    1140,
+    624,
+    151657,
+    198,
+    4913,
+    606,
+    788,
+    330,
+    43111,
+    15951,
+    497,
+    330,
+    16370,
+    788,
+    5212,
+    1311,
+    788,
+    330,
+    2359,
+    18631,
+    497,
+    330,
+    62526,
+    788,
+    508,
+    17,
+    15,
+    21,
+    11,
+    220,
+    18,
+    17,
+    18,
+    60,
+    11248,
+    151658,
+    151645
+  ],
+  "timings": {
+    "prepare": 0.1163437920040451,
+    "vision": 44.617431154008955,
+    "embed": 0.17552223900565878,
+    "prefill": 229.036694883951,
+    "first_token": 15.081262280000374,
+    "decode": 217.10506597801577,
+    "decode_tokens": 48
+  },
+  "prompt_tokens": 1328,
+  "image_tokens": 308,
+  "rope_delta": -286,
+  "top1_logit": 32.59375
+}
+wall_seconds=520 rc=0

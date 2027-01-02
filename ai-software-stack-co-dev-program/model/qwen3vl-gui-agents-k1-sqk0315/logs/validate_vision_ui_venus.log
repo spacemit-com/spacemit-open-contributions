@@ -1,0 +1,53 @@
+{
+  "model_dir": "models/UI-Venus-1.5-2B",
+  "onnx_dir": "models/onnx/UI-Venus-1.5-2B-s1024",
+  "image": "samples/synthetic_settings.png",
+  "grid": [
+    1,
+    28,
+    44
+  ],
+  "hf_threads": 4,
+  "outputs": {
+    "image_embeds": {
+      "shape": [
+        1,
+        308,
+        2048
+      ],
+      "max_abs_diff": 0.0625,
+      "mean_abs_diff": 0.0011757330503314734,
+      "hf_abs_max": 9.546875
+    },
+    "deepstack_0": {
+      "shape": [
+        1,
+        308,
+        2048
+      ],
+      "max_abs_diff": 0.0078125,
+      "mean_abs_diff": 0.0003347841848153621,
+      "hf_abs_max": 13.4296875
+    },
+    "deepstack_1": {
+      "shape": [
+        1,
+        308,
+        2048
+      ],
+      "max_abs_diff": 0.16796875,
+      "mean_abs_diff": 0.0007438691682182252,
+      "hf_abs_max": 9.5078125
+    },
+    "deepstack_2": {
+      "shape": [
+        1,
+        308,
+        2048
+      ],
+      "max_abs_diff": 0.346435546875,
+      "mean_abs_diff": 0.0013103140518069267,
+      "hf_abs_max": 19.78125
+    }
+  }
+}

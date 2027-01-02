@@ -1,0 +1,58 @@
+{
+  "ui_venus_full": {
+    "host_file": "results/host_ui_venus_full.json",
+    "board_file": "results/board_ep_ui_venus_full.json",
+    "host_tokens": 76,
+    "board_tokens": 76,
+    "token_prefix_match": true,
+    "full_token_match": true,
+    "host_text": "\n<think>To achieve the goal of clicking on Bluetooth, I need to identify the corresponding option in the settings menu. The 'Bluetooth' option is clearly visible among the listed settings.</think>\n<action>Click(box=(505, 324))</action>\n<conclusion>Click on the 'Bluetooth' option in the settings menu.</conclusion>",
+    "board_text": "\n<think>To achieve the goal of clicking on Bluetooth, I need to identify the corresponding option in the settings menu. The 'Bluetooth' option is clearly visible among the listed settings.</think>\n<action>Click(box=(505, 324))</action>\n<conclusion>Click on the 'Bluetooth' option in the settings menu.</conclusion>",
+    "board_timings": {
+      "prepare": 0.13530858198646456,
+      "vision": 54.71220061602071,
+      "embed": 0.2676641219877638,
+      "prefill": 188.4908502700273,
+      "first_token": 15.347954067983665,
+      "decode": 259.17735683504725,
+      "decode_tokens": 75
+    },
+    "host_timings": {
+      "prepare": 0.012486977968364954,
+      "vision": 6.945742130978033,
+      "embed": 0.07329984195530415,
+      "prefill": 21.06169266300276,
+      "first_token": 0.4758132300339639,
+      "decode": 182.8840748850489,
+      "decode_tokens": 75
+    }
+  },
+  "ui_venus_8": {
+    "host_file": "results/host_ui_venus_full.json",
+    "board_file": "results/board_ep_ui_venus_8.json",
+    "host_tokens": 76,
+    "board_tokens": 8,
+    "token_prefix_match": true,
+    "full_token_match": false,
+    "host_text": "\n<think>To achieve the goal of clicking on Bluetooth, I need to identify the corresponding option in the settings menu. The 'Bluetooth' option is clearly visible among the listed settings.</think>\n<action>Click(box=(505, 324))</action>\n<conclusion>Click on the 'Bluetooth' option in the settings menu.</conclusion>",
+    "board_text": "\n<think>To achieve the goal of clicking",
+    "board_timings": {
+      "prepare": 0.08407894399715587,
+      "vision": 45.97286411002278,
+      "embed": 0.07859670300967991,
+      "prefill": 184.64209517801646,
+      "first_token": 16.87205859401729,
+      "decode": 119.39466691098642,
+      "decode_tokens": 7
+    },
+    "host_timings": {
+      "prepare": 0.012486977968364954,
+      "vision": 6.945742130978033,
+      "embed": 0.07329984195530415,
+      "prefill": 21.06169266300276,
+      "first_token": 0.4758132300339639,
+      "decode": 182.8840748850489,
+      "decode_tokens": 75
+    }
+  }
+}

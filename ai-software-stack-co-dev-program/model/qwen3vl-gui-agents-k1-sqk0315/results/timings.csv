@@ -1,0 +1,7 @@
+model,config,budget_tokens,vision_s,prefill_s,first_token_s,decode_s,decode_tokens,wall_s,total_tokens_generated,token_match_vs_host_full,note
+UI-Venus-1.5-2B,K1 EP,8,45.97,184.64,16.87,119.39,7,381,8,True (prefix 8/8),
+UI-Venus-1.5-2B,K1 EP,80 (stops at EOS 76),54.71,188.49,15.35,259.18,75,532,76,True (76/76),
+UI-Venus-1.5-2B,Host x86 CPU,80 (stops at EOS 76),6.95,21.06,0.48,182.88,75,,76,,not same device
+UI-Venus-1.5-2B,K1 CPU,8,,,,,,693,0,,"aborted in prefill, rc=143"
+GUI-Owl-1.5-2B-Instruct,K1 EP,60 (stops at EOS 49),44.62,229.04,15.08,217.11,48,520,49,True (49/49),
+GUI-Owl-1.5-2B-Instruct,Host x86 CPU,60 (stops at EOS 49),6.53,34.35,0.38,95.02,48,,49,,not same device

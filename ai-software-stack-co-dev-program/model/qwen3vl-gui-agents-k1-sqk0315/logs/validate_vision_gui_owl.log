@@ -1,0 +1,53 @@
+{
+  "model_dir": "models/GUI-Owl-1.5-2B-Instruct",
+  "onnx_dir": "models/onnx/GUI-Owl-1.5-2B-Instruct-s1536",
+  "image": "samples/synthetic_settings.png",
+  "grid": [
+    1,
+    28,
+    44
+  ],
+  "hf_threads": 4,
+  "outputs": {
+    "image_embeds": {
+      "shape": [
+        1,
+        308,
+        2048
+      ],
+      "max_abs_diff": 0.171875,
+      "mean_abs_diff": 0.001839704578742385,
+      "hf_abs_max": 6.8671875
+    },
+    "deepstack_0": {
+      "shape": [
+        1,
+        308,
+        2048
+      ],
+      "max_abs_diff": 0.0078125,
+      "mean_abs_diff": 0.00043149341945536435,
+      "hf_abs_max": 12.7265625
+    },
+    "deepstack_1": {
+      "shape": [
+        1,
+        308,
+        2048
+      ],
+      "max_abs_diff": 0.56884765625,
+      "mean_abs_diff": 0.0015058241551741958,
+      "hf_abs_max": 7.8359375
+    },
+    "deepstack_2": {
+      "shape": [
+        1,
+        308,
+        2048
+      ],
+      "max_abs_diff": 0.99072265625,
+      "mean_abs_diff": 0.0028237649239599705,
+      "hf_abs_max": 17.828125
+    }
+  }
+}

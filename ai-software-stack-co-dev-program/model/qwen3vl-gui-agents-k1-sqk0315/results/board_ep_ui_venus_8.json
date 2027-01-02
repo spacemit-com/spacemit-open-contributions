@@ -1,0 +1,26 @@
+{
+  "text": "\n<think>To achieve the goal of clicking",
+  "tokens": [
+    198,
+    151667,
+    1249,
+    11075,
+    279,
+    5795,
+    315,
+    18458
+  ],
+  "timings": {
+    "prepare": 0.08407894399715587,
+    "vision": 45.97286411002278,
+    "embed": 0.07859670300967991,
+    "prefill": 184.64209517801646,
+    "first_token": 16.87205859401729,
+    "decode": 119.39466691098642,
+    "decode_tokens": 7
+  },
+  "prompt_tokens": 763,
+  "image_tokens": 308,
+  "rope_delta": -286,
+  "top1_logit": 32.6875
+}
